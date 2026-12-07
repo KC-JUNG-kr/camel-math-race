@@ -4,8 +4,6 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>Camel Math Race</title>
-  <link rel="manifest" href="./manifest.json" />
-  <meta name="theme-color" content="#1a73e8" />
   <style>
   :root {
     --bg-outer: #261205;
@@ -554,7 +552,7 @@
     border: 2px solid var(--panel-border);
     border-radius: 12px;
     padding: calc(6px + var(--tablet-vert-boost) * 0.12) 10px;
-    min-height: calc(38px + var(--tablet-vert-boost) * 0.25);
+    min-height: calc(13.65px * 1.25 * 2 + 16px);
     width: 100%;
     flex-shrink: 0;
   }
@@ -562,20 +560,25 @@
   .caster-badge {
     background: #dc2626;
     color: #ffffff;
-    font-size: 10px;
+    font-size: 10.92px;
     font-weight: 900;
-    padding: 2px 6px;
-    border-radius: 6px;
+    padding: 2.2px 6.6px;
+    border-radius: 6.6px;
     flex-shrink: 0;
   }
 
   #casterText {
-    font-size: 12.5px;
+    font-size: 13.65px;
     font-weight: 800;
     color: #2c1d0e;
     line-height: 1.25;
     flex: 1;
     min-width: 0;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    overflow-wrap: anywhere;
   }
 
   /* 최하단 조작 패널 (박스 4) */
@@ -721,7 +724,7 @@
     }
 
     .caster-box {
-      min-height: 42px;
+      min-height: calc(13.65px * 1.25 * 2 + 16px);
       padding: 6px 12px;
     }
 
@@ -1322,7 +1325,7 @@
     }
     .board-move-rule-note {
       margin-top: 8px;
-      font-size: 13px;
+      font-size: 18.75px;
       font-weight: 900;
       color: #dc2626;
       line-height: 1.35;
@@ -1432,6 +1435,7 @@
           <option value="pt">Português (포르투갈어)</option>
           <option value="ja">日本語 (일본어)</option>
         </select>
+        <div class="board-move-rule-note" id="voiceDataNote">* 음성 데이터가 설치되지 않은 경우 음성 중계가 정상작동하지 않습니다.</div>
       </div>
 
       <div class="setting-group">
@@ -1610,6 +1614,9 @@
       ttsLang: 'ko-KR',
       ttsOn: '🔊 중계 ON',
       ttsOff: '🔇 중계 OFF',
+      ttsVoiceMissingTitle: '음성 데이터 미설치',
+      ttsVoiceMissingBody: '선택한 언어의 중계 음성이 기기에 없습니다. 기기 설정에서 음성 데이터를 다운로드하거나 자막 중계를 이용해 주세요.',
+      ttsVoiceMissingOk: '확인',
       btnRestart: '🔄 처음부터',
       btnSettings: '⚙️ 설정',
       legBoost: '로켓',
@@ -1636,7 +1643,8 @@
       btnResetEvents: '초기화',
       btnRandomMaxEvents: '랜덤 최대',
       eventLimitExceededMsg: '이벤트 최대 개수를 초과하였습니다.',
-      boardMoveRuleNote: '이동 칸 수는 계산 결과의 일의 자리 수 만큼 이동, 단 일의 자리의 수가 0인 경우 10칸 이동',
+      boardMoveRuleNote: '* 이동 칸 수는 계산 결과의 일의 자리 수 만큼 이동, 단 일의 자리의 수가 0인 경우 10칸 이동',
+      voiceDataNote: '* 음성 데이터가 설치되지 않은 경우 음성 중계가 정상작동하지 않습니다.',
       lblMath: '3. 연산 모드 & 주사위 숫자 범위',
       optMathAdd: '덧셈',
       optMathSub: '뺄셈',
@@ -1757,6 +1765,9 @@
       ttsLang: 'en-US',
       ttsOn: '🔊 Voice ON',
       ttsOff: '🔇 Voice OFF',
+      ttsVoiceMissingTitle: 'Voice Data Not Installed',
+      ttsVoiceMissingBody: 'The narration voice for the selected language is not available on this device. Please download voice data in your device settings, or continue with on-screen captions.',
+      ttsVoiceMissingOk: 'OK',
       btnRestart: '🔄 Restart',
       btnSettings: '⚙️ Settings',
       legBoost: 'Rocket',
@@ -1783,7 +1794,8 @@
       btnResetEvents: 'Reset',
       btnRandomMaxEvents: 'Random Max',
       eventLimitExceededMsg: 'Exceeded the maximum number of events.',
-      boardMoveRuleNote: 'Moves by the ones digit of the calculation result; if the ones digit is 0, moves 10 spaces.',
+      boardMoveRuleNote: '* Moves by the ones digit of the calculation result; if the ones digit is 0, moves 10 spaces.',
+      voiceDataNote: '* If voice data is not installed, voice narration will not work properly.',
       lblMath: '3. Math Mode & Dice Range',
       optMathAdd: 'Addition',
       optMathSub: 'Subtraction',
@@ -1901,6 +1913,9 @@
       ttsLang: 'es-ES',
       ttsOn: '🔊 Voz ON',
       ttsOff: '🔇 Voz OFF',
+      ttsVoiceMissingTitle: 'Datos de voz no instalados',
+      ttsVoiceMissingBody: 'La voz de narración del idioma seleccionado no está disponible en este dispositivo. Descarga los datos de voz en los ajustes del dispositivo o continúa con subtítulos.',
+      ttsVoiceMissingOk: 'Aceptar',
       btnRestart: '🔄 Reiniciar',
       btnSettings: '⚙️ Ajustes',
       legBoost: 'Cohete',
@@ -1927,7 +1942,8 @@
       btnResetEvents: 'Reiniciar',
       btnRandomMaxEvents: 'Máx. Aleat.',
       eventLimitExceededMsg: 'Se ha superado el número máximo de eventos.',
-      boardMoveRuleNote: 'Avanza según la cifra de las unidades del resultado; si es 0, avanza 10 casillas.',
+      boardMoveRuleNote: '* Avanza según la cifra de las unidades del resultado; si es 0, avanza 10 casillas.',
+      voiceDataNote: '* Si los datos de voz no están instalados, la narración por voz no funcionará correctamente.',
       lblMath: '3. Modo Matemático y Rango',
       optMathAdd: 'Suma',
       optMathSub: 'Resta',
@@ -2045,6 +2061,9 @@
       ttsLang: 'pt-BR',
       ttsOn: '🔊 Voz ON',
       ttsOff: '🔇 Voz OFF',
+      ttsVoiceMissingTitle: 'Dados de voz não instalados',
+      ttsVoiceMissingBody: 'A voz de narração do idioma selecionado não está disponível neste dispositivo. Baixe os dados de voz nos ajustes do dispositivo ou continue com legendas.',
+      ttsVoiceMissingOk: 'OK',
       btnRestart: '🔄 Reiniciar',
       btnSettings: '⚙️ Ajustes',
       legBoost: 'Foguete',
@@ -2071,7 +2090,8 @@
       btnResetEvents: 'Reiniciar',
       btnRandomMaxEvents: 'Máx. Aleat.',
       eventLimitExceededMsg: 'O número máximo de eventos foi excedido.',
-      boardMoveRuleNote: 'Avança pelo dígito das unidades do resultado; se for 0, avança 10 casas.',
+      boardMoveRuleNote: '* Avança pelo dígito das unidades do resultado; se for 0, avança 10 casas.',
+      voiceDataNote: '* Se os dados de voz não estiverem instalados, a narração por voz não funcionará corretamente.',
       lblMath: '3. Modo Matemático e Faixa',
       optMathAdd: 'Adição',
       optMathSub: 'Subtração',
@@ -2189,6 +2209,9 @@
       ttsLang: 'ja-JP',
       ttsOn: '🔊 中継 ON',
       ttsOff: '🔇 中継 OFF',
+      ttsVoiceMissingTitle: '音声データ未インストール',
+      ttsVoiceMissingBody: '選択した言語の実況音声がこの端末にありません。端末の設定で音声データをダウンロードするか、字幕実況をご利用ください。',
+      ttsVoiceMissingOk: '確認',
       btnRestart: '🔄 最初から',
       btnSettings: '⚙️ 設定',
       legBoost: 'ロケット',
@@ -2215,7 +2238,8 @@
       btnResetEvents: 'リセット',
       btnRandomMaxEvents: 'ランダム最大',
       eventLimitExceededMsg: 'イベントの最大数を超えました。',
-      boardMoveRuleNote: '計算結果の一の位の数だけ進みます。一の位が0の場合は10マス進みます。',
+      boardMoveRuleNote: '* 計算結果の一の位の数だけ進みます。一の位が0の場合は10マス進みます。',
+      voiceDataNote: '* 音声データがインストールされていない場合、音声実況は正常に動作しません。',
       lblMath: '3. 計算モード＆サイコロ範囲',
       optMathAdd: 'たし算',
       optMathSub: 'ひき算',
@@ -2349,7 +2373,7 @@
     const L = t(langOverride || tempLang);
     const sizeSel = document.getElementById('boardSizeSelect');
     const size = sizeSel ? parseInt(sizeSel.value, 10) : ((typeof config !== 'undefined' && config.boardSize) || 6);
-    const maxEvents = typeof getMaxEventsForBoardSize === 'function' ? getMaxEventsForBoardSize(size) : (size * 2);
+    const maxEvents = typeof getMaxEventsForBoardSize === 'function' ? getMaxEventsForBoardSize(size) : (size * 3);
     const totalSelected = typeof getSelectedEventsTotal === 'function' ? getSelectedEventsTotal() : 0;
 
     const infoEl = document.getElementById('eventCountInfo');
@@ -2382,6 +2406,7 @@
     setTxt('btnResetEvents', L.btnResetEvents);
     setTxt('btnRandomMaxEvents', L.btnRandomMaxEvents);
     setTxt('boardMoveRuleNote', L.boardMoveRuleNote);
+    setTxt('voiceDataNote', L.voiceDataNote);
     setTxt('casterBadge', L.casterBadge);
 
     const casterEl = document.getElementById('casterText');
@@ -2467,7 +2492,6 @@
     renderPlayerInputs(tempLang);
   }
 </script>
-
   <script>
   (function injectGame3DiceLayoutStyles() {
     if (document.getElementById('game3dice-patch-styles')) return;
@@ -2753,7 +2777,7 @@
     const L = typeof t === 'function' ? t(langOverride || (typeof tempLang !== 'undefined' ? tempLang : 'ko')) : null;
     const sizeSel = document.getElementById('boardSizeSelect');
     const size = sizeSel ? parseInt(sizeSel.value, 10) : ((typeof config !== 'undefined' && config.boardSize) || 6);
-    const maxEvents = typeof getMaxEventsForBoardSize === 'function' ? getMaxEventsForBoardSize(size) : (size * 2);
+    const maxEvents = typeof getMaxEventsForBoardSize === 'function' ? getMaxEventsForBoardSize(size) : (size * 3);
     const totalSelected = typeof getSelectedEventsTotal === 'function' ? getSelectedEventsTotal() : 0;
 
     const infoEl = document.getElementById('eventCountInfo');
@@ -3695,7 +3719,7 @@
 
   function getMaxEventsForBoardSize(size) {
     const n = parseInt(size, 10) || 6;
-    return n * 2;
+    return n * 3;
   }
 
   function populateEventSelectOptions(selectEl, maxCount, selectedValue) {
@@ -3961,7 +3985,7 @@
     });
   }
 
-  let ttsEnabled = true;
+  let ttsEnabled = false;
   let ttsQueue = [];
   let isSpeakingQueue = false;
   let currentSpeakTimer = null;
@@ -3977,12 +4001,112 @@
     } catch (e) {}
   }
 
+  // === TTS 음성 데이터 확인 및 경고 팝업 (세션당 1회) ===
+  let ttsVoiceWarningShown = false;
+
+  function getTTSVoicesSafe() {
+    try {
+      if ('speechSynthesis' in window) return window.speechSynthesis.getVoices() || [];
+    } catch (e) {}
+    return [];
+  }
+
+  function hasTTSVoiceForLang(langCode) {
+    const prefix = String(langCode || 'en').toLowerCase().split(/[-_]/)[0];
+    return getTTSVoicesSafe().some(v =>
+      String((v && v.lang) || '').toLowerCase().split(/[-_]/)[0] === prefix
+    );
+  }
+
+  // 음성 목록이 늦게 채워지는 기기를 위해 최대 maxWaitMs 동안 대기
+  function waitForTTSVoicesList(maxWaitMs = 1500) {
+    return new Promise(resolve => {
+      if (getTTSVoicesSafe().length > 0) { resolve(true); return; }
+      const startTime = Date.now();
+      const timer = setInterval(() => {
+        if (getTTSVoicesSafe().length > 0) {
+          clearInterval(timer);
+          resolve(true);
+        } else if (Date.now() - startTime >= maxWaitMs) {
+          clearInterval(timer);
+          resolve(false);
+        }
+      }, 100);
+    });
+  }
+
+  function closeTTSVoiceWarningPopup() {
+    sfxClick();
+    const el = document.getElementById('ttsVoiceWarningModal');
+    if (el) el.classList.remove('show');
+  }
+
+  function showTTSVoiceMissingPopup() {
+    if (ttsVoiceWarningShown) return;
+    ttsVoiceWarningShown = true;
+
+    const L = t();
+    let overlay = document.getElementById('ttsVoiceWarningModal');
+    if (!overlay) {
+      overlay = document.createElement('div');
+      overlay.className = 'overlay';
+      overlay.id = 'ttsVoiceWarningModal';
+      overlay.innerHTML = `
+        <div class="modal-card big-popup">
+          <div style="font-size:46px;">⚠️</div>
+          <h2 class="modal-title" id="ttsVoiceWarningTitle" style="margin-top:4px;"></h2>
+          <p class="popup-msg" id="ttsVoiceWarningBody" style="margin:8px 0 14px;"></p>
+          <button type="button" class="action-btn" id="ttsVoiceWarningOkBtn" style="width:100%;"></button>
+        </div>
+      `;
+      document.body.appendChild(overlay);
+      document.getElementById('ttsVoiceWarningOkBtn').onclick = closeTTSVoiceWarningPopup;
+    }
+
+    document.getElementById('ttsVoiceWarningTitle').textContent = L.ttsVoiceMissingTitle;
+    document.getElementById('ttsVoiceWarningBody').textContent = L.ttsVoiceMissingBody;
+    document.getElementById('ttsVoiceWarningOkBtn').textContent = L.ttsVoiceMissingOk;
+    overlay.classList.add('show');
+  }
+
+  async function checkTTSVoiceAvailabilityAndWarn() {
+    try {
+      if (ttsVoiceWarningShown || !ttsEnabled) return;
+      const listReady = await waitForTTSVoicesList(1500);
+      if (ttsVoiceWarningShown || !ttsEnabled) return;
+      if (!listReady) return;
+      if (!hasTTSVoiceForLang(config.lang)) showTTSVoiceMissingPopup();
+    } catch (e) {}
+  }
+
+  function handleTTSPlaybackError(ev) {
+    const code = ev && ev.error ? String(ev.error) : '';
+    if (code === 'language-unavailable' || code === 'voice-unavailable' || code === 'synthesis-unavailable') {
+      showTTSVoiceMissingPopup();
+    }
+  }
+
+  // 중계 ON 버튼을 누르는 사용자 터치 안에서 음성 출력을 미리 준비 (첫 음성이 막히는 문제 방지)
+  function unlockTTSOnUserGesture() {
+    if (!('speechSynthesis' in window)) return;
+    try {
+      const warmup = new SpeechSynthesisUtterance(' ');
+      warmup.volume = 0;
+      window.speechSynthesis.speak(warmup);
+      isTTSWarmedUp = true;
+    } catch (e) {}
+  }
+
   function toggleTTS() {
     ttsEnabled = !ttsEnabled;
     const btn = document.getElementById('ttsToggleBtn');
     if (btn) btn.textContent = ttsEnabled ? t().ttsOn : t().ttsOff;
     scaleTopHeaderButtonsFont(0.7);
     if (!ttsEnabled) clearTTSQueue();
+    else {
+      unlockTTSOnUserGesture();
+      checkTTSVoiceAvailabilityAndWarn();
+    }
   }
 
   function clearTTSQueue() {
@@ -4043,7 +4167,7 @@
         if (sessionAtStart !== ttsSessionId) return;
         isSpeakingQueue = false;
         processTTSQueue();
-      }, 120);
+      }, 220);
       return;
     }
 
@@ -4071,11 +4195,14 @@
           if (sessionAtStart !== ttsSessionId) return;
           isSpeakingQueue = false;
           processTTSQueue();
-        }, 120);
+        }, 220);
       };
 
       utter.onend = onFinish;
-      utter.onerror = onFinish;
+      utter.onerror = (ev) => {
+        handleTTSPlaybackError(ev);
+        onFinish();
+      };
       setTimeout(onFinish, Math.max(1400, sentence.length * 130));
       window.speechSynthesis.speak(utter);
     } catch (e) {
