@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>Camel Math Race</title>
+  <!-- Styles 파일 시작 -->
   <style>
   :root {
     --bg-outer: #261205;
@@ -985,7 +986,7 @@
     display: flex;
     justify-content: center;
     width: 100%;
-    margin-top: 10px;
+    margin-top: 0px;
   }
 
   .quiz-submit-full {
@@ -1164,6 +1165,7 @@
     z-index: 150;
   }
 </style>
+  <!-- Stylevs 파일 종료 -->
   <style>
     #settingsModal .setting-group,
     #settingsModal .row-flex {
@@ -1605,7 +1607,7 @@
       </div>
     </div>
   </div>
-
+<!-- Lang 파일 시작 -->
   <script>
   const I18N = {
     ko: {
@@ -2492,6 +2494,7 @@
     renderPlayerInputs(tempLang);
   }
 </script>
+<!-- Lang 파일 종료, Game3Dice파일 시작 -->
   <script>
   (function injectGame3DiceLayoutStyles() {
     if (document.getElementById('game3dice-patch-styles')) return;
@@ -5992,7 +5995,12 @@
     document.getElementById('quizTitle').textContent = isAI ? L.quizTitleAI(p.name) : L.quizTitleUser;
     document.getElementById('quizEquationText').textContent = `${currentDice.eqText} = ?`;
     document.getElementById('quizInputDisplay').textContent = '';
-    document.getElementById('minusKeyBtn').style.visibility = ((config.mathMode === 'sub' || config.mathMode === 'addsub') && config.allowNegative) ? 'visible' : 'hidden';
+    const showMinusKey = ((config.mathMode === 'sub' || config.mathMode === 'addsub') && config.allowNegative);
+    const minusKeyEl = document.getElementById('minusKeyBtn');
+    minusKeyEl.style.display = showMinusKey ? '' : 'none';
+    minusKeyEl.style.visibility = showMinusKey ? 'visible' : 'hidden';
+    const submitWrapEl = document.querySelector('.quiz-submit-wrap');
+    if (submitWrapEl) submitWrapEl.style.marginTop = showMinusKey ? '' : '0px';
 
     const submitBtn = document.getElementById('quizSubmitBtn');
     if (submitBtn) submitBtn.disabled = isAI;
@@ -6630,5 +6638,6 @@
     }
   });
 </script>
+<!-- Game3Dice 파일 종료 -->
 </body>
 </html>
