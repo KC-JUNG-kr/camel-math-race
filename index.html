@@ -4,7 +4,6 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>Camel Math Race</title>
-  <!-- Styles 파일 시작 -->
   <style>
   :root {
     --bg-outer: #261205;
@@ -830,12 +829,310 @@
     font-size: 18px;
   }
 
-  #settingsModal #btnSettingsCancel {
-    font-size: 18px !important;
+  /* 설정 하단 버튼: [통계] [취소] [시작] (통계/시작이 취소보다 넓음) */
+  #settingsModal .settings-bottom-row {
+    display: flex;
+    align-items: stretch;
+    gap: 8px;
+    margin-top: 14px;
   }
 
+  #settingsModal .settings-bottom-row .action-btn,
+  #settingsModal .settings-bottom-row .icon-btn {
+    min-width: 0;
+    padding: 10px 4px;
+    text-align: center;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  #settingsModal #btnSettingsStats,
   #settingsModal #btnSettingsStart {
-    font-size: 21px !important;
+    flex: 1.4 1 0;
+    font-size: 19px !important;
+  }
+
+  #settingsModal #btnSettingsCancel {
+    flex: 1 1 0;
+    font-size: 17px !important;
+  }
+
+  @media (max-width: 380px) {
+    #settingsModal #btnSettingsStats,
+    #settingsModal #btnSettingsStart {
+      font-size: 16px !important;
+    }
+    #settingsModal #btnSettingsCancel {
+      font-size: 15px !important;
+    }
+  }
+
+  @media (max-width: 340px) {
+    #settingsModal #btnSettingsStats,
+    #settingsModal #btnSettingsStart {
+      font-size: 15px !important;
+    }
+    #settingsModal #btnSettingsCancel {
+      font-size: 13px !important;
+    }
+  }
+
+  /* 사용자 등록 */
+  .user-reg-input-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 6px;
+  }
+
+  .user-reg-input-row input {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .user-reg-add-btn {
+    width: auto;
+    flex-shrink: 0;
+    padding: 9px 14px;
+    font-size: 18px;
+  }
+
+  .user-reg-error {
+    color: #b91c1c;
+    font-weight: 800;
+    font-size: 15px;
+    margin-bottom: 6px;
+  }
+
+  .user-reg-error:empty {
+    display: none;
+  }
+
+  .user-reg-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: #fdf6e4;
+    border: 1px solid #e2c792;
+    border-radius: 10px;
+    padding: 6px 8px;
+    margin-bottom: 6px;
+  }
+
+  .user-reg-name {
+    flex: 1;
+    min-width: 0;
+    font-weight: 900;
+    font-size: 19px;
+    color: #3d2408;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .user-reg-row input {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .user-reg-mini-btn {
+    flex-shrink: 0;
+    padding: 7px 10px;
+    font-size: 16px;
+    border-radius: 10px;
+  }
+
+  .user-reg-mini-btn.danger {
+    background: #fee2e2;
+    border-color: #dc2626;
+    color: #991b1b;
+  }
+
+  /* 플레이어 이름 + 등록 사용자 선택 */
+  .player-name-wrap {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .player-name-wrap .player-name-input {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .player-name-input.registered-user {
+    border-color: #16a34a;
+    background: #f0fdf4;
+  }
+
+  .name-combo-btn {
+    width: 36px;
+    height: 40px;
+    flex-shrink: 0;
+    padding: 0;
+    border: 1.5px solid #b8924a;
+    border-radius: 8px;
+    background: #fff6df;
+    color: #3d2408;
+    font-size: 16px;
+    font-weight: 900;
+    cursor: pointer;
+  }
+
+  .name-combo-list {
+    margin: -3px 0 8px;
+    background: #fffbeb;
+    border: 1.5px solid #b8924a;
+    border-radius: 10px;
+    overflow: hidden;
+  }
+
+  .name-combo-item {
+    display: block;
+    width: 100%;
+    text-align: left;
+    padding: 10px 12px;
+    border: none;
+    border-bottom: 1px solid #ecd9ae;
+    background: transparent;
+    font-size: 19px;
+    font-weight: 800;
+    color: #3d2408;
+    cursor: pointer;
+  }
+
+  .name-combo-item:last-child {
+    border-bottom: none;
+  }
+
+  .name-combo-item.selected {
+    background: #dcfce7;
+  }
+
+  .name-combo-item.disabled {
+    opacity: 0.4;
+    cursor: default;
+  }
+
+  .name-combo-item.new-name {
+    color: #1d4ed8;
+  }
+
+  /* 학습 통계 */
+  .stats-user-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+    font-weight: 800;
+    font-size: 17px;
+    color: #3d2408;
+  }
+
+  .stats-user-row select {
+    flex: 1;
+    min-width: 0;
+    font-size: 18px;
+  }
+
+  .stats-table-title {
+    font-size: 17px;
+    font-weight: 900;
+    color: #4a2c0a;
+    margin: 8px 0 4px;
+  }
+
+  .stats-table {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+    font-size: 15px;
+    font-weight: 800;
+    color: #3d2408;
+    background: #fffbeb;
+  }
+
+  .stats-table th,
+  .stats-table td {
+    border: 1px solid #e2c792;
+    padding: 3px 2px;
+    text-align: center;
+    line-height: 1.15;
+  }
+
+  .stats-table th {
+    background: #f3e3bd;
+    font-size: 14px;
+  }
+
+  .stats-table th:first-child,
+  .stats-table td:first-child {
+    width: 20%;
+  }
+
+  .stats-table td small {
+    display: block;
+    font-size: 12.5px;
+    color: #6e5234;
+    font-weight: 800;
+  }
+
+  .stats-table td.c { color: #15803d; }
+  .stats-table td.w { color: #b45309; }
+  .stats-table tr.all td { background: #fdf0cf; }
+
+  .stats-chart-title {
+    font-size: 17px;
+    font-weight: 900;
+    color: #4a2c0a;
+    margin: 12px 0 4px;
+  }
+
+  #statsChartWrap svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    background: #fffbeb;
+    border: 1px solid #e2c792;
+    border-radius: 8px;
+  }
+
+  .stats-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 12px;
+    justify-content: center;
+    margin: 6px 0 2px;
+    font-size: 15px;
+    font-weight: 800;
+    color: #3d2408;
+  }
+
+  .stats-tabs {
+    display: flex;
+    gap: 6px;
+    margin: 6px 0 8px;
+  }
+
+  .stats-tab-btn {
+    flex: 1;
+    border: 1.5px solid #b8924a;
+    background: #fff6df;
+    color: #3d2408;
+    font-weight: 900;
+    font-size: 17px;
+    padding: 8px 4px;
+    border-radius: 10px;
+    cursor: pointer;
+  }
+
+  .stats-tab-btn.active {
+    background: #2563eb;
+    border-color: #1d4ed8;
+    color: #ffffff;
   }
 
   .modal-title {
@@ -986,7 +1283,7 @@
     display: flex;
     justify-content: center;
     width: 100%;
-    margin-top: 0px;
+    margin-top: 10px;
   }
 
   .quiz-submit-full {
@@ -1165,7 +1462,6 @@
     z-index: 150;
   }
 </style>
-  <!-- Stylevs 파일 종료 -->
   <style>
     #settingsModal .setting-group,
     #settingsModal .row-flex {
@@ -1441,7 +1737,20 @@
       </div>
 
       <div class="setting-group">
-        <label class="setting-label" id="lblPlayers">1. 참가자 설정 (낙타 색상 클릭 시 변경)</label>
+        <label class="setting-label" id="lblUserReg">1. 사용자 등록 (최대 6명, 별명만 저장)</label>
+        <div class="user-reg-input-row">
+          <input type="text" id="userRegInput" maxlength="10" autocomplete="off" placeholder="별명 입력" onkeydown="if(event.key==='Enter'){addRegisteredUser();}" />
+          <button type="button" class="action-btn user-reg-add-btn" id="userRegAddBtn" onclick="addRegisteredUser()">등록</button>
+        </div>
+        <div class="user-reg-error" id="userRegError"></div>
+        <div id="userRegList"></div>
+        <div class="board-move-rule-note" id="userRegNote" style="white-space:pre-line;">* 사용자 등록을 하지 않아도 게임을 할 수 있습니다.
+* 등록된 사용자의 기록은 기기에 저장됩니다.
+* 별명만 사용하세요.</div>
+      </div>
+
+      <div class="setting-group">
+        <label class="setting-label" id="lblPlayers">2. 참가자 설정 (낙타 색상 클릭 시 변경)</label>
         <div class="row-flex" style="margin-bottom:10px; min-width:0; max-width:100%;">
           <span style="font-size:14px; font-weight:800; flex-shrink:0;" id="lblMode">인원/모드:</span>
           <select id="playerModeSelect" onchange="renderPlayerInputs()" style="flex:1 1 auto; min-width:0; max-width:100%; width:100%;">
@@ -1458,7 +1767,7 @@
       </div>
 
       <div class="setting-group">
-        <label class="setting-label" id="lblBoard">2. 보드 크기 &amp; 이벤트 개수 (한 줄에 0~3개 랜덤)</label>
+        <label class="setting-label" id="lblBoard">3. 보드 크기 &amp; 이벤트 개수 (한 줄에 0~3개 랜덤)</label>
         <div class="row-flex" style="margin-bottom:8px;">
           <select id="boardSizeSelect" onchange="onBoardSizeChange()">
             <option value="10" id="optB10">10 × 10 (100칸)</option>
@@ -1501,7 +1810,7 @@
       </div>
 
       <div class="setting-group">
-        <label class="setting-label" id="lblMath">3. 연산 모드 &amp; 주사위 숫자 범위</label>
+        <label class="setting-label" id="lblMath">4. 연산 모드 &amp; 주사위 숫자 범위</label>
         <select id="mathModeSelect" onchange="toggleDiceRangeVisibility()" style="width:100%; margin-bottom:8px;">
           <option value="add" id="optMathAdd">덧셈</option>
           <option value="sub" id="optMathSub">뺄셈</option>
@@ -1537,7 +1846,7 @@
       </div>
 
       <div class="setting-group">
-        <label class="setting-label" id="lblRules">4. 특별 게임 규칙</label>
+        <label class="setting-label" id="lblRules">5. 특별 게임 규칙</label>
         <label class="checkbox-row">
           <input type="checkbox" id="exactGoalCheck" />
           <span id="lblExactGoal">정확히 마지막 피라미드 칸 도착 (초과 시 남은 칸만큼 뒤로 튕김)</span>
@@ -1552,10 +1861,34 @@
         </label>
       </div>
 
-      <div class="row-flex" style="justify-content:flex-end; margin-top:14px;">
-        <button type="button" class="icon-btn" id="btnSettingsCancel" style="color:#3b2613; background:#e7d5b5; padding:10px 16px;" onclick="closeSettings()">취소</button>
-        <button type="button" class="action-btn" id="btnSettingsStart" style="width:auto; padding:10px 20px;" onclick="applySettingsAndStart()">🐪 새 게임 시작</button>
+      <div class="settings-bottom-row">
+        <button type="button" class="action-btn" id="btnSettingsStats" onclick="openStatsModal()">통계</button>
+        <button type="button" class="icon-btn" id="btnSettingsCancel" style="color:#3b2613; background:#e7d5b5;" onclick="closeSettings()">취소</button>
+        <button type="button" class="action-btn" id="btnSettingsStart" onclick="applySettingsAndStart()">시작</button>
       </div>
+    </div>
+  </div>
+
+  <!-- 학습 통계 모달 -->
+  <div class="overlay" id="statsModal">
+    <div class="modal-card stats-card">
+      <h2 class="modal-title" id="statsModalTitle">학습 통계</h2>
+      <div class="stats-user-row">
+        <span id="statsUserLabel">사용자</span>
+        <select id="statsUserSelect" onchange="onStatsUserChange()"></select>
+      </div>
+      <div id="statsTables"></div>
+      <div class="stats-chart-title" id="statsChartTitle"></div>
+      <div id="statsChartWrap"></div>
+      <div id="statsLegend" class="stats-legend"></div>
+      <div class="stats-tabs">
+        <button type="button" class="stats-tab-btn active" id="statsTabDailyBtn" onclick="setStatsChartMode('daily')">일간</button>
+        <button type="button" class="stats-tab-btn" id="statsTabWeeklyBtn" onclick="setStatsChartMode('weekly')">주간</button>
+        <button type="button" class="stats-tab-btn" id="statsTabMonthlyBtn" onclick="setStatsChartMode('monthly')">월간</button>
+      </div>
+      <div class="board-move-rule-note" id="statsLossNote"></div>
+      <div class="board-move-rule-note" id="statsStorageWarn" style="display:none;"></div>
+      <button type="button" class="action-btn" id="btnStatsClose" style="width:100%; margin-top:10px;" onclick="closeStatsModal()">닫기</button>
     </div>
   </div>
 
@@ -1607,7 +1940,7 @@
       </div>
     </div>
   </div>
-<!-- Lang 파일 시작 -->
+
   <script>
   const I18N = {
     ko: {
@@ -1629,7 +1962,7 @@
       casterWelcome: '낙타 레이스에 오신 것을 환영합니다!',
       settingsTitle: '⚙️ 게임 설정',
       lblLang: '0. 언어 선택 (Language / TTS 음성)',
-      lblPlayers: '1. 참가자 설정 (낙타 색상 클릭 시 변경)',
+      lblPlayers: '2. 참가자 설정 (낙타 색상 클릭 시 변경)',
       lblMode: '인원/모드:',
       optSoloAi: '혼자 놀기 (상대 있음 - AI 자동 대전)',
       optSoloFree: '혼자 놀기 (상대 없음 - 혼자 기록 도전)',
@@ -1638,7 +1971,7 @@
       optP4: '4명 (함께 하기)',
       optP5: '5명 (함께 하기)',
       optP6: '6명 (함께 하기)',
-      lblBoard: '2. 보드 크기 & 이벤트 개수 (한 줄에 0~3개 랜덤)',
+      lblBoard: '3. 보드 크기 & 이벤트 개수 (한 줄에 0~3개 랜덤)',
       eventCountInfoPrefix: '선택 ',
       eventCountInfoMid: ' / 최대 ',
       eventCountInfoSuffix: '',
@@ -1647,7 +1980,7 @@
       eventLimitExceededMsg: '이벤트 최대 개수를 초과하였습니다.',
       boardMoveRuleNote: '* 이동 칸 수는 계산 결과의 일의 자리 수 만큼 이동, 단 일의 자리의 수가 0인 경우 10칸 이동',
       voiceDataNote: '* 음성 데이터가 설치되지 않은 경우 음성 중계가 정상작동하지 않습니다.',
-      lblMath: '3. 연산 모드 & 주사위 숫자 범위',
+      lblMath: '4. 연산 모드 & 주사위 숫자 범위',
       optMathAdd: '덧셈',
       optMathSub: '뺄셈',
       optMathAddSub: '덧셈+뺄셈',
@@ -1659,7 +1992,7 @@
       lblDie2: '주사위2',
       btnResetRange: '초기화',
       lblAllowNeg: '뺄셈 시 음수(-) 결과 허용 (음수가 나오면 뒤로 후퇴! 미체크 시 큰 수에서 작은 수 빼기)',
-      lblRules: '4. 특별 게임 규칙',
+      lblRules: '5. 특별 게임 규칙',
       lblExactGoal: '정확히 마지막 피라미드 칸 도착 (초과 시 남은 칸만큼 뒤로 튕김)',
       lblQuizMode: '계산 결과 직접 맞히기 (정답 시 정답 수만큼 이동 / 오답 시 선택한 패널티 적용)',
       lblEndOnFirstFinish: '1등이 결정되면 게임 종료',
@@ -1669,7 +2002,49 @@
       optPenaltyBack2: '뒤로 2칸 후퇴',
       optPenaltyBack3: '뒤로 3칸 후퇴',
       btnCancel: '취소',
-      btnStart: '🐪 새 게임 시작',
+      btnStart: '시작',
+      btnStats: '통계',
+      lblUserReg: '1. 사용자 등록 (최대 6명, 별명만 저장)',
+      userRegPlaceholder: '별명 입력',
+      userRegAdd: '등록',
+      userRegRename: '변경',
+      userRegDelete: '삭제',
+      userRegDeleteConfirm: '정말 삭제',
+      userRegNote: '* 사용자 등록을 하지 않아도 게임을 할 수 있습니다.\n* 등록된 사용자의 기록은 기기에 저장됩니다.\n* 별명만 사용하세요.',
+      userRegErrEmpty: '별명을 입력해 주세요.',
+      userRegErrDup: '이미 등록된 별명입니다.',
+      userRegErrMax: '최대 6명까지 등록할 수 있습니다.',
+      userRegErrStorage: '이 기기에서는 저장할 수 없어 앱을 종료하면 기록이 사라집니다.',
+      userNone: '등록된 사용자가 없습니다.',
+      nameNewOption: '새 이름',
+      nameComboTitle: '등록된 사용자 선택',
+      statsTitle: '학습 통계',
+      statsUserLabel: '사용자',
+      statsToday: '오늘',
+      statsWeek: '이번주',
+      statsAll: '누적',
+      statsColCorrect: '맞힘',
+      statsColWrong: '틀림',
+      statsColTotal: '총',
+      statsRowAll: '전체',
+      statsChartDaily: '일간 (오늘 기준 최근 7일)',
+      statsChartWeekly: '주간 (최근 8주)',
+      statsChartMonthly: '월간 (최근 12개월)',
+      statsYAxis: '푼 문제 수',
+      statsAccuracy: '정답률',
+      statsTabDaily: '일간',
+      statsTabWeekly: '주간',
+      statsTabMonthly: '월간',
+      statsNoData: '아직 기록이 없습니다.',
+      statsLossNote: '※ 저장된 학습 자료는 앱 데이터 삭제, 앱 재설치, 기기 변경 등으로 사라질 수 있습니다.',
+      statsClose: '닫기',
+      statsWeekdays: ['일', '월', '화', '수', '목', '금', '토'],
+      statsMonths: ['1월', '2월', '3월', '4월', '5월', '6월', '7월', '8월', '9월', '10월', '11월', '12월'],
+      ttsInfoTitle: '중계 안내',
+      ttsInfoLine1: '주사위를 굴리면 중계가 천천히 시작됩니다.',
+      ttsInfoLine2: '중계가 나오지 않으면, [처음부터] 버튼을 눌러 게임을 다시 시작해 보세요.',
+      ttsInfoLine3: '기기/설정에 따라 음성 데이터가 있어도 중계가 되지 않을 수 있습니다.',
+      ttsInfoOk: '확인',
       defaultNames: ['대왕', '여왕', '왕자', '공주', '장군', '의사'],
       defaultAIName: '사막봇',
       aiAutoTag: 'AI 자동',
@@ -1780,7 +2155,7 @@
       casterWelcome: 'Welcome to Camel Race!',
       settingsTitle: '⚙️ Game Settings',
       lblLang: '0. Language (Language / TTS Voice)',
-      lblPlayers: '1. Players (Tap camel to change color)',
+      lblPlayers: '2. Players (Tap camel to change color)',
       lblMode: 'Players / Mode:',
       optSoloAi: 'Solo Play (vs AI Auto)',
       optSoloFree: 'Solo Play (Free Record Run)',
@@ -1789,7 +2164,7 @@
       optP4: '4 Players',
       optP5: '5 Players',
       optP6: '6 Players',
-      lblBoard: '2. Board Size & Events (0–3 per row random)',
+      lblBoard: '3. Board Size & Events (0–3 per row random)',
       eventCountInfoPrefix: 'Pick ',
       eventCountInfoMid: ' / Max ',
       eventCountInfoSuffix: '',
@@ -1798,7 +2173,7 @@
       eventLimitExceededMsg: 'Exceeded the maximum number of events.',
       boardMoveRuleNote: '* Moves by the ones digit of the calculation result; if the ones digit is 0, moves 10 spaces.',
       voiceDataNote: '* If voice data is not installed, voice narration will not work properly.',
-      lblMath: '3. Math Mode & Dice Range',
+      lblMath: '4. Math Mode & Dice Range',
       optMathAdd: 'Addition',
       optMathSub: 'Subtraction',
       optMathAddSub: 'Addition+Subtraction',
@@ -1810,7 +2185,7 @@
       lblDie2: 'Die 2',
       btnResetRange: 'Reset',
       lblAllowNeg: 'Allow negative results in subtraction (negative moves backward; unchecked subtracts smaller from larger)',
-      lblRules: '4. Special Rules',
+      lblRules: '5. Special Rules',
       lblExactGoal: 'Exact pyramid finish (bounce back remaining steps if overshot)',
       lblQuizMode: 'Solve math answer directly (correct moves by answer; wrong applies selected penalty)',
       lblEndOnFirstFinish: 'End game when 1st place finishes',
@@ -1820,7 +2195,49 @@
       optPenaltyBack2: 'Back 2 steps',
       optPenaltyBack3: 'Back 3 steps',
       btnCancel: 'Cancel',
-      btnStart: '🐪 Start New Game',
+      btnStart: 'Start',
+      btnStats: 'Stats',
+      lblUserReg: '1. Register Users (up to 6, nickname only)',
+      userRegPlaceholder: 'Nickname',
+      userRegAdd: 'Add',
+      userRegRename: 'Rename',
+      userRegDelete: 'Delete',
+      userRegDeleteConfirm: 'Confirm',
+      userRegNote: '* You can play without registering a user.\n* Registered users\' records are saved on this device.\n* Use a nickname only.',
+      userRegErrEmpty: 'Please enter a nickname.',
+      userRegErrDup: 'This nickname is already registered.',
+      userRegErrMax: 'You can register up to 6 users.',
+      userRegErrStorage: 'This device cannot save data, so records will be lost when the app closes.',
+      userNone: 'No registered users.',
+      nameNewOption: 'New name',
+      nameComboTitle: 'Choose a registered user',
+      statsTitle: 'Learning Stats',
+      statsUserLabel: 'User',
+      statsToday: 'Today',
+      statsWeek: 'This week',
+      statsAll: 'All time',
+      statsColCorrect: 'Correct',
+      statsColWrong: 'Wrong',
+      statsColTotal: 'Total',
+      statsRowAll: 'All',
+      statsChartDaily: 'Daily (last 7 days)',
+      statsChartWeekly: 'Weekly (last 8 weeks)',
+      statsChartMonthly: 'Monthly (last 12 months)',
+      statsYAxis: 'Problems solved',
+      statsAccuracy: 'Accuracy',
+      statsTabDaily: 'Daily',
+      statsTabWeekly: 'Weekly',
+      statsTabMonthly: 'Monthly',
+      statsNoData: 'No records yet.',
+      statsLossNote: '* Saved learning data may be lost if you clear app data, reinstall the app, or change devices.',
+      statsClose: 'Close',
+      statsWeekdays: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'],
+      statsMonths: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
+      ttsInfoTitle: 'Commentary Tips',
+      ttsInfoLine1: 'When you roll the dice, the commentary starts slowly.',
+      ttsInfoLine2: 'If you don\'t hear the commentary, press the [Restart] button to start the game again.',
+      ttsInfoLine3: 'Depending on your device or settings, the commentary may not play even if voice data is installed.',
+      ttsInfoOk: 'OK',
       defaultNames: ['Great King', 'Queen', 'Prince', 'Princess', 'General', 'Doctor'],
       defaultAIName: 'SandBot',
       aiAutoTag: 'AI Auto',
@@ -1928,7 +2345,7 @@
       casterWelcome: '¡Bienvenido a Carrera de Camellos!',
       settingsTitle: '⚙️ Ajustes del Juego',
       lblLang: '0. Idioma (Idioma / Voz TTS)',
-      lblPlayers: '1. Jugadores (Toca el camello para cambiar color)',
+      lblPlayers: '2. Jugadores (Toca el camello para cambiar color)',
       lblMode: 'Jugadores / Modo:',
       optSoloAi: 'Jugar Solo (vs IA Automática)',
       optSoloFree: 'Jugar Solo (Reto Libre)',
@@ -1937,7 +2354,7 @@
       optP4: '4 Jugadores',
       optP5: '5 Jugadores',
       optP6: '6 Jugadores',
-      lblBoard: '2. Tablero y Eventos (0–3 por fila aleatorio)',
+      lblBoard: '3. Tablero y Eventos (0–3 por fila aleatorio)',
       eventCountInfoPrefix: 'Elig. ',
       eventCountInfoMid: ' / Máx. ',
       eventCountInfoSuffix: '',
@@ -1946,7 +2363,7 @@
       eventLimitExceededMsg: 'Se ha superado el número máximo de eventos.',
       boardMoveRuleNote: '* Avanza según la cifra de las unidades del resultado; si es 0, avanza 10 casillas.',
       voiceDataNote: '* Si los datos de voz no están instalados, la narración por voz no funcionará correctamente.',
-      lblMath: '3. Modo Matemático y Rango',
+      lblMath: '4. Modo Matemático y Rango',
       optMathAdd: 'Suma',
       optMathSub: 'Resta',
       optMathAddSub: 'Suma+Resta',
@@ -1958,7 +2375,7 @@
       lblDie2: 'Dado 2',
       btnResetRange: 'Reiniciar',
       lblAllowNeg: 'Permitir negativos en resta (si es negativo retrocede; sin marcar resta el menor al mayor)',
-      lblRules: '4. Reglas Especiales',
+      lblRules: '5. Reglas Especiales',
       lblExactGoal: 'Llegada exacta a la pirámide (rebota las casillas sobrantes si te pasas)',
       lblQuizMode: 'Responder el cálculo directamente (acierto avanza el resultado; fallo aplica penalización)',
       lblEndOnFirstFinish: 'Terminar al decidirse el 1.er lugar',
@@ -1968,7 +2385,49 @@
       optPenaltyBack2: 'Atrás 2 casillas',
       optPenaltyBack3: 'Atrás 3 casillas',
       btnCancel: 'Cancelar',
-      btnStart: '🐪 Iniciar Juego',
+      btnStart: 'Iniciar',
+      btnStats: 'Progreso',
+      lblUserReg: '1. Registrar usuarios (máx. 6, solo apodo)',
+      userRegPlaceholder: 'Apodo',
+      userRegAdd: 'Añadir',
+      userRegRename: 'Cambiar',
+      userRegDelete: 'Borrar',
+      userRegDeleteConfirm: 'Confirmar',
+      userRegNote: '* Puedes jugar sin registrar un usuario.\n* Los registros de los usuarios registrados se guardan en este dispositivo.\n* Usa solo un apodo.',
+      userRegErrEmpty: 'Escribe un apodo.',
+      userRegErrDup: 'Este apodo ya está registrado.',
+      userRegErrMax: 'Puedes registrar hasta 6 usuarios.',
+      userRegErrStorage: 'Este dispositivo no puede guardar datos; los registros se perderán al cerrar la app.',
+      userNone: 'No hay usuarios registrados.',
+      nameNewOption: 'Nuevo nombre',
+      nameComboTitle: 'Elegir un usuario registrado',
+      statsTitle: 'Estadísticas de aprendizaje',
+      statsUserLabel: 'Usuario',
+      statsToday: 'Hoy',
+      statsWeek: 'Esta semana',
+      statsAll: 'Acumulado',
+      statsColCorrect: 'Aciertos',
+      statsColWrong: 'Fallos',
+      statsColTotal: 'Total',
+      statsRowAll: 'Todas',
+      statsChartDaily: 'Diario (últimos 7 días)',
+      statsChartWeekly: 'Semanal (últimas 8 semanas)',
+      statsChartMonthly: 'Mensual (últimos 12 meses)',
+      statsYAxis: 'Problemas resueltos',
+      statsAccuracy: 'Precisión',
+      statsTabDaily: 'Diario',
+      statsTabWeekly: 'Semanal',
+      statsTabMonthly: 'Mensual',
+      statsNoData: 'Aún no hay registros.',
+      statsLossNote: '* Los datos guardados pueden perderse si borras los datos de la app, la reinstalas o cambias de dispositivo.',
+      statsClose: 'Cerrar',
+      statsWeekdays: ['Dom', 'Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb'],
+      statsMonths: ['Ene', 'Feb', 'Mar', 'Abr', 'May', 'Jun', 'Jul', 'Ago', 'Sep', 'Oct', 'Nov', 'Dic'],
+      ttsInfoTitle: 'Consejos de narración',
+      ttsInfoLine1: 'Al lanzar los dados, la narración empieza despacio.',
+      ttsInfoLine2: 'Si no se escucha la narración, pulsa el botón [Reiniciar] para empezar el juego de nuevo.',
+      ttsInfoLine3: 'Según el dispositivo o los ajustes, la narración puede no sonar aunque haya datos de voz instalados.',
+      ttsInfoOk: 'Aceptar',
       defaultNames: ['Gran Rey', 'Reina', 'Príncipe', 'Princesa', 'General', 'Doctor'],
       defaultAIName: 'BotArena',
       aiAutoTag: 'IA Auto',
@@ -2076,7 +2535,7 @@
       casterWelcome: 'Bem-vindo à Corrida de Camelos!',
       settingsTitle: '⚙️ Ajustes do Jogo',
       lblLang: '0. Idioma (Idioma / Voz TTS)',
-      lblPlayers: '1. Jogadores (Toque no camelo para mudar a cor)',
+      lblPlayers: '2. Jogadores (Toque no camelo para mudar a cor)',
       lblMode: 'Jogadores / Modo:',
       optSoloAi: 'Jogar Sozinho (vs IA Automática)',
       optSoloFree: 'Jogar Sozinho (Recorde Livre)',
@@ -2085,7 +2544,7 @@
       optP4: '4 Jogadores',
       optP5: '5 Jogadores',
       optP6: '6 Jogadores',
-      lblBoard: '2. Tabuleiro e Eventos (0–3 por linha aleatório)',
+      lblBoard: '3. Tabuleiro e Eventos (0–3 por linha aleatório)',
       eventCountInfoPrefix: 'Sel. ',
       eventCountInfoMid: ' / Máx. ',
       eventCountInfoSuffix: '',
@@ -2094,7 +2553,7 @@
       eventLimitExceededMsg: 'O número máximo de eventos foi excedido.',
       boardMoveRuleNote: '* Avança pelo dígito das unidades do resultado; se for 0, avança 10 casas.',
       voiceDataNote: '* Se os dados de voz não estiverem instalados, a narração por voz não funcionará corretamente.',
-      lblMath: '3. Modo Matemático e Faixa',
+      lblMath: '4. Modo Matemático e Faixa',
       optMathAdd: 'Adição',
       optMathSub: 'Subtração',
       optMathAddSub: 'Adição+Subtração',
@@ -2106,7 +2565,7 @@
       lblDie2: 'Dado 2',
       btnResetRange: 'Reiniciar',
       lblAllowNeg: 'Permitir negativos na subtração (se negativo recua; desmarcado subtrai o menor do maior)',
-      lblRules: '4. Regras Especiais',
+      lblRules: '5. Regras Especiais',
       lblExactGoal: 'Chegada exata na pirâmide (volta as casas restantes se passar)',
       lblQuizMode: 'Responder o cálculo diretamente (acerto avança o resultado; erro aplica penalidade)',
       lblEndOnFirstFinish: 'Encerrar ao decidir o 1.º lugar',
@@ -2116,7 +2575,49 @@
       optPenaltyBack2: 'Voltar 2 casas',
       optPenaltyBack3: 'Voltar 3 casas',
       btnCancel: 'Cancelar',
-      btnStart: '🐪 Iniciar Jogo',
+      btnStart: 'Iniciar',
+      btnStats: 'Progresso',
+      lblUserReg: '1. Cadastrar usuários (máx. 6, só apelido)',
+      userRegPlaceholder: 'Apelido',
+      userRegAdd: 'Adicionar',
+      userRegRename: 'Alterar',
+      userRegDelete: 'Excluir',
+      userRegDeleteConfirm: 'Confirmar',
+      userRegNote: '* Você pode jogar sem cadastrar um usuário.\n* Os registros dos usuários cadastrados são salvos neste dispositivo.\n* Use apenas um apelido.',
+      userRegErrEmpty: 'Digite um apelido.',
+      userRegErrDup: 'Este apelido já está cadastrado.',
+      userRegErrMax: 'Você pode cadastrar até 6 usuários.',
+      userRegErrStorage: 'Este dispositivo não consegue salvar dados; os registros serão perdidos ao fechar o app.',
+      userNone: 'Nenhum usuário cadastrado.',
+      nameNewOption: 'Novo nome',
+      nameComboTitle: 'Escolher um usuário cadastrado',
+      statsTitle: 'Estatísticas de aprendizado',
+      statsUserLabel: 'Usuário',
+      statsToday: 'Hoje',
+      statsWeek: 'Esta semana',
+      statsAll: 'Acumulado',
+      statsColCorrect: 'Acertos',
+      statsColWrong: 'Erros',
+      statsColTotal: 'Total',
+      statsRowAll: 'Todas',
+      statsChartDaily: 'Diário (últimos 7 dias)',
+      statsChartWeekly: 'Semanal (últimas 8 semanas)',
+      statsChartMonthly: 'Mensal (últimos 12 meses)',
+      statsYAxis: 'Problemas resolvidos',
+      statsAccuracy: 'Taxa de acerto',
+      statsTabDaily: 'Diário',
+      statsTabWeekly: 'Semanal',
+      statsTabMonthly: 'Mensal',
+      statsNoData: 'Ainda não há registros.',
+      statsLossNote: '* Os dados salvos podem ser perdidos ao limpar os dados do app, reinstalá-lo ou trocar de dispositivo.',
+      statsClose: 'Fechar',
+      statsWeekdays: ['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb'],
+      statsMonths: ['Jan', 'Fev', 'Mar', 'Abr', 'Mai', 'Jun', 'Jul', 'Ago', 'Set', 'Out', 'Nov', 'Dez'],
+      ttsInfoTitle: 'Dicas da narração',
+      ttsInfoLine1: 'Ao rolar os dados, a narração começa devagar.',
+      ttsInfoLine2: 'Se a narração não for reproduzida, toque no botão [Reiniciar] para começar o jogo de novo.',
+      ttsInfoLine3: 'Dependendo do dispositivo ou das configurações, a narração pode não funcionar mesmo com os dados de voz instalados.',
+      ttsInfoOk: 'OK',
       defaultNames: ['Grande Rei', 'Rainha', 'Príncipe', 'Princesa', 'General', 'Médico'],
       defaultAIName: 'BotAreia',
       aiAutoTag: 'IA Auto',
@@ -2224,7 +2725,7 @@
       casterWelcome: 'ラクダレースへようこそ！',
       settingsTitle: '⚙️ ゲーム設定',
       lblLang: '0. 言語選択（Language / 音声）',
-      lblPlayers: '1. 参加者設定（ラクダの色をタップで変更）',
+      lblPlayers: '2. 参加者設定（ラクダの色をタップで変更）',
       lblMode: '人数／モード：',
       optSoloAi: 'ひとりで遊ぶ（AI自動対戦）',
       optSoloFree: 'ひとりで遊ぶ（記録チャレンジ）',
@@ -2233,7 +2734,7 @@
       optP4: '4人で遊ぶ',
       optP5: '5人で遊ぶ',
       optP6: '6人で遊ぶ',
-      lblBoard: '2. ボードサイズ＆イベント数（1列0〜3個ランダム）',
+      lblBoard: '3. ボードサイズ＆イベント数（1列0〜3個ランダム）',
       eventCountInfoPrefix: '選択 ',
       eventCountInfoMid: ' ／ 最大 ',
       eventCountInfoSuffix: '',
@@ -2242,7 +2743,7 @@
       eventLimitExceededMsg: 'イベントの最大数を超えました。',
       boardMoveRuleNote: '* 計算結果の一の位の数だけ進みます。一の位が0の場合は10マス進みます。',
       voiceDataNote: '* 音声データがインストールされていない場合、音声実況は正常に動作しません。',
-      lblMath: '3. 計算モード＆サイコロ範囲',
+      lblMath: '4. 計算モード＆サイコロ範囲',
       optMathAdd: 'たし算',
       optMathSub: 'ひき算',
       optMathAddSub: 'たし算+ひき算',
@@ -2254,7 +2755,7 @@
       lblDie2: 'サイコロ2',
       btnResetRange: 'リセット',
       lblAllowNeg: 'ひき算で負の数（−）を許可（負の数なら後ろへ後退／未チェック時は大きい数から小さい数を引く）',
-      lblRules: '4. 特別ルール',
+      lblRules: '5. 特別ルール',
       lblExactGoal: 'ぴったりピラミッド到着（超えた分だけ後ろへ跳ね返る）',
       lblQuizMode: '計算の答えを直接入力（正解で答えの数だけ進む／不正解でペナルティ適用）',
       lblEndOnFirstFinish: '1位が決まったらゲーム終了',
@@ -2263,8 +2764,50 @@
       optPenaltyBack1: '後ろへ1マス後退',
       optPenaltyBack2: '後ろへ2マス後退',
       optPenaltyBack3: '後ろへ3マス後退',
-      btnCancel: 'キャンセル',
-      btnStart: '🐪 新しいゲーム開始',
+      btnCancel: 'やめる',
+      btnStart: '開始',
+      btnStats: '統計',
+      lblUserReg: '1. ユーザー登録（最大6人・ニックネームのみ）',
+      userRegPlaceholder: 'ニックネーム',
+      userRegAdd: '登録',
+      userRegRename: '変更',
+      userRegDelete: '削除',
+      userRegDeleteConfirm: '削除する',
+      userRegNote: '* ユーザー登録をしなくてもゲームができます。\n* 登録ユーザーの記録はこの端末に保存されます。\n* ニックネームのみを使ってください。',
+      userRegErrEmpty: 'ニックネームを入力してください。',
+      userRegErrDup: 'そのニックネームはすでに登録されています。',
+      userRegErrMax: '登録できるのは最大6人までです。',
+      userRegErrStorage: 'この端末では保存できないため、アプリを終了すると記録が消えます。',
+      userNone: '登録されたユーザーがいません。',
+      nameNewOption: '新しい名前',
+      nameComboTitle: '登録ユーザーを選ぶ',
+      statsTitle: '学習統計',
+      statsUserLabel: 'ユーザー',
+      statsToday: '今日',
+      statsWeek: '今週',
+      statsAll: '累計',
+      statsColCorrect: '正解',
+      statsColWrong: '不正解',
+      statsColTotal: '合計',
+      statsRowAll: '全体',
+      statsChartDaily: '日別（直近7日）',
+      statsChartWeekly: '週別（直近8週）',
+      statsChartMonthly: '月別（直近12か月）',
+      statsYAxis: '解いた問題数',
+      statsAccuracy: '正答率',
+      statsTabDaily: '日別',
+      statsTabWeekly: '週別',
+      statsTabMonthly: '月別',
+      statsNoData: 'まだ記録がありません。',
+      statsLossNote: '※ 保存した学習データは、アプリデータの削除・再インストール・端末の変更などで消えることがあります。',
+      statsClose: '閉じる',
+      statsWeekdays: ['日', '月', '火', '水', '木', '金', '土'],
+      statsMonths: ['1月', '2月', '3月', '4月', '5月', '6月', '7月', '8月', '9月', '10月', '11月', '12月'],
+      ttsInfoTitle: '実況のご案内',
+      ttsInfoLine1: 'サイコロを振ると、実況がゆっくり始まります。',
+      ttsInfoLine2: '実況が聞こえない場合は、[最初から]ボタンを押してゲームをやり直してください。',
+      ttsInfoLine3: '端末や設定によっては、音声データがあっても実況が流れないことがあります。',
+      ttsInfoOk: '確認',
       defaultNames: ['大王', '女王', '王子', '王女', '将軍', '医師'],
       defaultAIName: '砂漠ボット',
       aiAutoTag: 'AI 自動',
@@ -2375,7 +2918,7 @@
     const L = t(langOverride || tempLang);
     const sizeSel = document.getElementById('boardSizeSelect');
     const size = sizeSel ? parseInt(sizeSel.value, 10) : ((typeof config !== 'undefined' && config.boardSize) || 6);
-    const maxEvents = typeof getMaxEventsForBoardSize === 'function' ? getMaxEventsForBoardSize(size) : (size * 3);
+    const maxEvents = typeof getMaxEventsForBoardSize === 'function' ? getMaxEventsForBoardSize(size) : (size * 2);
     const totalSelected = typeof getSelectedEventsTotal === 'function' ? getSelectedEventsTotal() : 0;
 
     const infoEl = document.getElementById('eventCountInfo');
@@ -2452,6 +2995,14 @@
     setTxt('optPenaltyBack3', L.optPenaltyBack3);
     setTxt('btnSettingsCancel', L.btnCancel);
     setTxt('btnSettingsStart', L.btnStart);
+    setTxt('btnSettingsStats', L.btnStats);
+    setTxt('lblUserReg', L.lblUserReg);
+    setTxt('userRegAddBtn', L.userRegAdd);
+    setTxt('userRegNote', L.userRegNote);
+    setTxt('statsModalTitle', L.statsTitle);
+    setTxt('btnStatsClose', L.statsClose);
+    const userRegInputEl = document.getElementById('userRegInput');
+    if (userRegInputEl) userRegInputEl.placeholder = L.userRegPlaceholder;
     setTxt('keyClearBtn', L.keyClear);
     setTxt('keyClearBtnBelow3', L.keyClear);
     setTxt('quizSubmitBtn', L.quizSubmit);
@@ -2470,6 +3021,9 @@
     if (typeof syncDieRangeButtonsUI === 'function') {
       syncDieRangeButtonsUI();
     }
+    if (typeof renderUserRegistrationUI === 'function') {
+      renderUserRegistrationUI(langOverride);
+    }
 
     updateEventCountText(langOverride);
   }
@@ -2480,7 +3034,7 @@
     const nextPack = t(tempLang);
     tempSetupPlayers.forEach((p, idx) => {
       const curName = String(p.name || '').trim();
-      if (!curName || prevDefaults.includes(curName) || /^Camel \d+$/i.test(curName)) {
+      if (!p.userId && !p.blankName && (!curName || prevDefaults.includes(curName) || /^Camel \d+$/i.test(curName))) {
         p.name = p.isAI ? nextPack.defaultAIName : (nextPack.defaultNames[idx] || `Camel ${idx + 1}`);
       }
     });
@@ -2494,7 +3048,6 @@
     renderPlayerInputs(tempLang);
   }
 </script>
-<!-- Lang 파일 종료, Game3Dice파일 시작 -->
   <script>
   (function injectGame3DiceLayoutStyles() {
     if (document.getElementById('game3dice-patch-styles')) return;
@@ -3082,8 +3635,8 @@
   /* === PART 2 START === */
 
   const DIE_RANGE_OPTIONS = [
-    { key: '1~6',   label: '1~6',   min: 1,  max: 6 },
-    { key: '1~9',   label: '1~9',   min: 1,  max: 9 },
+    { key: '1~5',   label: '1~5',   min: 1,  max: 5 },
+    { key: '6~9',   label: '6~9',   min: 6,  max: 9 },
     { key: '10~19', label: '10~19', min: 10, max: 19 },
     { key: '20~29', label: '20~29', min: 20, max: 29 },
     { key: '30~39', label: '30~39', min: 30, max: 39 },
@@ -3096,12 +3649,12 @@
   ];
 
   // 순서대로 3개, 4개, 4개 (총 11개 버튼, 양쪽 끝 정렬)
-  const DIE_RANGE_COL1_KEYS = ['1~6', '1~9', '10~19'];
+  const DIE_RANGE_COL1_KEYS = ['1~5', '6~9', '10~19'];
   const DIE_RANGE_COL2_KEYS = ['20~29', '30~39', '40~49', '50~59'];
   const DIE_RANGE_COL3_KEYS = ['60~69', '70~79', '80~89', '90~99'];
 
-  let selectedDie1Keys = ['1~6'];
-  let selectedDie2Keys = ['1~6'];
+  let selectedDie1Keys = ['1~5'];
+  let selectedDie2Keys = ['1~5'];
   let settingsOpenedFromPodium = false;
 
   function findSettingsCancelButton() {
@@ -3135,7 +3688,7 @@
 
   function getMaxValueForRangeKeys(keys) {
     const valid = (Array.isArray(keys) ? keys : []).map(getDieOptionByKey);
-    if (valid.length === 0) return 6;
+    if (valid.length === 0) return 5;
     return Math.max(...valid.map(o => o.max));
   }
 
@@ -3165,7 +3718,7 @@
 
     const validKeysSet = new Set(DIE_RANGE_OPTIONS.map(o => o.key));
     selectedDie1Keys = (Array.isArray(selectedDie1Keys) ? selectedDie1Keys : []).filter(k => validKeysSet.has(k));
-    if (selectedDie1Keys.length === 0) selectedDie1Keys = ['1~6'];
+    if (selectedDie1Keys.length === 0) selectedDie1Keys = ['1~5'];
 
     selectedDie2Keys = (Array.isArray(selectedDie2Keys) ? selectedDie2Keys : []).filter(k =>
       validKeysSet.has(k) && isDie2KeyAllowedForCurrentState(k, mode, selectedDie1Keys, neg)
@@ -3173,29 +3726,21 @@
 
     if (selectedDie2Keys.length === 0) {
       const firstAllowed = DIE_RANGE_OPTIONS.find(o => isDie2KeyAllowedForCurrentState(o.key, mode, selectedDie1Keys, neg));
-      selectedDie2Keys = [firstAllowed ? firstAllowed.key : '1~6'];
+      selectedDie2Keys = [firstAllowed ? firstAllowed.key : '1~5'];
     }
   }
 
   function buildPoolFromRangeKeys(keys) {
     const valid = (Array.isArray(keys) ? keys : []).map(getDieOptionByKey);
-    const has1to6 = valid.some(o => o.key === '1~6');
-    const has1to9 = valid.some(o => o.key === '1~9');
-
     const numSet = new Set();
     valid.forEach(o => {
-      if (o.key === '1~6' && has1to9) return;
       for (let n = o.min; n <= o.max; n++) {
         numSet.add(n);
       }
     });
 
-    if (has1to6 && has1to9) {
-      for (let n = 1; n <= 9; n++) numSet.add(n);
-    }
-
     const arr = Array.from(numSet).sort((a, b) => a - b);
-    return arr.length > 0 ? arr : [1, 2, 3, 4, 5, 6];
+    return arr.length > 0 ? arr : [1, 2, 3, 4, 5];
   }
 
   function syncDieRangeButtonsUI() {
@@ -3300,9 +3845,9 @@
   function resetDieRange(dieNum) {
     sfxClick();
     if (dieNum === 1) {
-      selectedDie1Keys = ['1~6'];
+      selectedDie1Keys = ['1~5'];
     } else {
-      selectedDie2Keys = ['1~6'];
+      selectedDie2Keys = ['1~5'];
     }
     syncDieRangeButtonsUI();
   }
@@ -4006,6 +4551,9 @@
 
   // === TTS 음성 데이터 확인 및 경고 팝업 (세션당 1회) ===
   let ttsVoiceWarningShown = false;
+  let ttsInfoShown = false;
+  let ttsInfoOpen = false;
+  let ttsVoiceWarningPending = false;
 
   function getTTSVoicesSafe() {
     try {
@@ -4044,8 +4592,54 @@
     if (el) el.classList.remove('show');
   }
 
+  function closeTTSInfoPopup() {
+    sfxClick();
+    ttsInfoOpen = false;
+    const el = document.getElementById('ttsInfoModal');
+    if (el) el.classList.remove('show');
+    if (ttsVoiceWarningPending) {
+      ttsVoiceWarningPending = false;
+      showTTSVoiceMissingPopup();
+    }
+  }
+
+  // 중계 OFF -> ON 시 안내 팝업 (앱 실행 중 1회만)
+  function showTTSInfoPopup() {
+    if (ttsInfoShown) return;
+    ttsInfoShown = true;
+    ttsInfoOpen = true;
+
+    const L = t();
+    let overlay = document.getElementById('ttsInfoModal');
+    if (!overlay) {
+      overlay = document.createElement('div');
+      overlay.className = 'overlay';
+      overlay.id = 'ttsInfoModal';
+      overlay.innerHTML = `
+        <div class="modal-card big-popup">
+          <div style="font-size:46px;">🔊</div>
+          <h2 class="modal-title" id="ttsInfoTitle" style="margin-top:4px;"></h2>
+          <p class="popup-msg" id="ttsInfoLine1" style="font-size:18.75px; text-align:left; margin:8px 0 0;"></p>
+          <p class="popup-msg" id="ttsInfoLine2" style="font-size:18.75px; text-align:left; margin:8px 0 0;"></p>
+          <p class="popup-msg" id="ttsInfoLine3" style="font-size:18.75px; text-align:left; margin:8px 0 14px;"></p>
+          <button type="button" class="action-btn" id="ttsInfoOkBtn" style="width:100%;"></button>
+        </div>
+      `;
+      document.body.appendChild(overlay);
+      document.getElementById('ttsInfoOkBtn').onclick = closeTTSInfoPopup;
+    }
+
+    document.getElementById('ttsInfoTitle').textContent = L.ttsInfoTitle;
+    document.getElementById('ttsInfoLine1').textContent = '1. ' + L.ttsInfoLine1;
+    document.getElementById('ttsInfoLine2').textContent = '2. ' + L.ttsInfoLine2;
+    document.getElementById('ttsInfoLine3').textContent = '3. ' + L.ttsInfoLine3;
+    document.getElementById('ttsInfoOkBtn').textContent = L.ttsInfoOk;
+    overlay.classList.add('show');
+  }
+
   function showTTSVoiceMissingPopup() {
     if (ttsVoiceWarningShown) return;
+    if (ttsInfoOpen) { ttsVoiceWarningPending = true; return; }
     ttsVoiceWarningShown = true;
 
     const L = t();
@@ -4108,6 +4702,7 @@
     if (!ttsEnabled) clearTTSQueue();
     else {
       unlockTTSOnUserGesture();
+      showTTSInfoPopup();
       checkTTSVoiceAvailabilityAndWarn();
     }
   }
@@ -4608,8 +5203,8 @@
     eventCount: 4,
     mathMode: 'add',
     gugudanDans: [],
-    die1RangeKeys: ['1~6'],
-    die2RangeKeys: ['1~6'],
+    die1RangeKeys: ['1~5'],
+    die2RangeKeys: ['1~5'],
     allowNegative: false, exactGoal: false, quizMode: false, wrongPenalty: 1,
     endOnFirstWinner: false
   };
@@ -4706,6 +5301,10 @@
     clearTTSQueue();
     tempLang = config.lang;
     tempSetupPlayers = JSON.parse(JSON.stringify(players));
+    openNameComboIdx = -1;
+    userRegEditId = null;
+    userRegDeleteId = null;
+    userRegErrorKey = '';
     selectedGugudanDans = Array.isArray(config.gugudanDans)
       ? [...config.gugudanDans]
       : [];
@@ -4713,10 +5312,10 @@
 
     selectedDie1Keys = Array.isArray(config.die1RangeKeys) && config.die1RangeKeys.length > 0
       ? [...config.die1RangeKeys]
-      : ['1~6'];
+      : ['1~5'];
     selectedDie2Keys = Array.isArray(config.die2RangeKeys) && config.die2RangeKeys.length > 0
       ? [...config.die2RangeKeys]
-      : ['1~6'];
+      : ['1~5'];
 
     document.getElementById('languageSelect').value = config.lang;
     document.getElementById('playerModeSelect').value = config.playerMode;
@@ -4807,6 +5406,600 @@
     syncDiceCountAndMathUI();
   }
 
+  // =====================================================================
+  // 사용자 등록 / 학습 기록 / 학습 통계 (기기 안에만 저장, 서버 없음)
+  // =====================================================================
+  const USERS_KEY = 'camelMathRace.users';
+  const STATS_KEY = 'camelMathRace.stats';
+  const MAX_REGISTERED_USERS = 6;
+  const STATS_KEEP_DAYS = 400;
+  const STATS_OP_SYMBOLS = ['+', '−', '×', '÷'];
+  const STATS_OP_COLORS = ['#2563eb', '#ea580c', '#16a34a', '#7c3aed'];
+  const memStore = {};
+  let storageFailed = false;
+  let storageProbed = false;
+  let usersCache = null;
+  let statsCache = null;
+  let lastRecordedQuizDice = null;
+  let userRegEditId = null;
+  let userRegDeleteId = null;
+  let userRegErrorKey = '';
+  let openNameComboIdx = -1;
+  let statsSelectedUserId = null;
+  let statsChartMode = 'daily';
+
+  function escHtml(s) {
+    return String(s === undefined || s === null ? '' : s)
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+  }
+
+  function probeStorageOnce() {
+    if (storageProbed) return;
+    storageProbed = true;
+    try {
+      window.localStorage.setItem('__cmr_probe', '1');
+      window.localStorage.removeItem('__cmr_probe');
+    } catch (e) {
+      storageFailed = true;
+    }
+  }
+
+  function storageGet(key) {
+    probeStorageOnce();
+    if (Object.prototype.hasOwnProperty.call(memStore, key)) return memStore[key];
+    try {
+      const v = window.localStorage.getItem(key);
+      return v === null ? null : v;
+    } catch (e) {
+      storageFailed = true;
+      return null;
+    }
+  }
+
+  function storageSet(key, val) {
+    probeStorageOnce();
+    memStore[key] = val;
+    try {
+      window.localStorage.setItem(key, val);
+      return true;
+    } catch (e) {
+      storageFailed = true;
+      return false;
+    }
+  }
+
+  function loadUsers() {
+    if (usersCache) return usersCache;
+    let data = null;
+    try { data = JSON.parse(storageGet(USERS_KEY) || 'null'); } catch (e) { data = null; }
+    if (!data || !Array.isArray(data.list)) data = { next: 1, list: [] };
+    data.list = data.list
+      .filter(u => u && typeof u.id === 'string' && typeof u.name === 'string' && u.name)
+      .slice(0, MAX_REGISTERED_USERS);
+    let maxN = 0;
+    data.list.forEach(u => {
+      const n = parseInt(u.id.replace(/^u/, ''), 10);
+      if (n > maxN) maxN = n;
+    });
+    if (!(data.next > maxN)) data.next = maxN + 1;
+    usersCache = data;
+    return data;
+  }
+
+  function saveUsers() {
+    return storageSet(USERS_KEY, JSON.stringify(loadUsers()));
+  }
+
+  function getRegisteredUsers() {
+    return loadUsers().list;
+  }
+
+  function findRegisteredUser(id) {
+    if (!id) return null;
+    return loadUsers().list.find(u => u.id === id) || null;
+  }
+
+  function normalizeNickname(raw) {
+    return String(raw || '').replace(/\s+/g, ' ').trim().slice(0, 10);
+  }
+
+  function isNicknameTaken(name, exceptId) {
+    const key = name.toLowerCase();
+    return loadUsers().list.some(u => u.id !== exceptId && u.name.toLowerCase() === key);
+  }
+
+  function loadStats() {
+    if (statsCache) return statsCache;
+    let data = null;
+    try { data = JSON.parse(storageGet(STATS_KEY) || 'null'); } catch (e) { data = null; }
+    if (!data || typeof data !== 'object' || Array.isArray(data)) data = {};
+    statsCache = data;
+    return data;
+  }
+
+  function pad2(n) { return n < 10 ? '0' + n : '' + n; }
+  function dateKey(d) { return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()); }
+  function addDays(d, n) { return new Date(d.getFullYear(), d.getMonth(), d.getDate() + n); }
+
+  function saveStats() {
+    const stats = loadStats();
+    const cutoff = dateKey(addDays(new Date(), -STATS_KEEP_DAYS));
+    Object.keys(stats).forEach(uid => {
+      const days = stats[uid];
+      if (!days || typeof days !== 'object') { delete stats[uid]; return; }
+      Object.keys(days).forEach(k => { if (k < cutoff) delete days[k]; });
+    });
+    return storageSet(STATS_KEY, JSON.stringify(stats));
+  }
+
+  function opIndexFromSymbol(op) {
+    if (op === '+') return 0;
+    if (op === '-' || op === '−') return 1;
+    if (op === '×') return 2;
+    if (op === '÷') return 3;
+    return -1;
+  }
+
+  // 등록된 사용자가 "계산 결과 직접 입력" 문제를 풀었을 때만 기록 (임시 사용자와 AI는 저장하지 않음)
+  function recordQuizResultForStats(player, isCorrect) {
+    try {
+      if (!player || player.isAI || !player.userId || !config.quizMode) return;
+      if (!findRegisteredUser(player.userId)) return;
+      if (lastRecordedQuizDice === currentDice) return;
+      const oi = opIndexFromSymbol(currentDice && currentDice.op1);
+      if (oi < 0) return;
+      lastRecordedQuizDice = currentDice;
+      const stats = loadStats();
+      const uid = player.userId;
+      if (!stats[uid]) stats[uid] = {};
+      const key = dateKey(new Date());
+      let arr = stats[uid][key];
+      if (!Array.isArray(arr) || arr.length !== 8) arr = stats[uid][key] = [0, 0, 0, 0, 0, 0, 0, 0];
+      arr[oi * 2] += 1;
+      if (isCorrect) arr[oi * 2 + 1] += 1;
+      saveStats();
+    } catch (e) {}
+  }
+
+  // fromKey~toKey(포함) 범위의 합계 [add총,add정,sub총,sub정,mul총,mul정,div총,div정]
+  function sumStatsRange(uid, fromKey, toKey) {
+    const out = [0, 0, 0, 0, 0, 0, 0, 0];
+    const days = loadStats()[uid];
+    if (!days || typeof days !== 'object') return out;
+    Object.keys(days).forEach(k => {
+      if ((fromKey !== null && k < fromKey) || (toKey !== null && k > toKey)) return;
+      const a = days[k];
+      if (!Array.isArray(a) || a.length !== 8) return;
+      for (let i = 0; i < 8; i++) out[i] += (parseInt(a[i], 10) || 0);
+    });
+    return out;
+  }
+
+  function getWeekStart(d) {
+    return addDays(d, -d.getDay());
+  }
+
+  function buildStatsTableHTML(title, sums, L) {
+    const rows = [];
+    let allT = 0, allC = 0;
+    for (let oi = 0; oi < 4; oi++) {
+      const t0 = sums[oi * 2], c0 = sums[oi * 2 + 1];
+      allT += t0; allC += c0;
+      rows.push({ label: STATS_OP_SYMBOLS[oi], total: t0, correct: c0, cls: '' });
+    }
+    rows.push({ label: L.statsRowAll, total: allT, correct: allC, cls: 'all' });
+    let html = `<div class="stats-table-title">${escHtml(title)}</div><table class="stats-table"><thead><tr><th></th><th>${escHtml(L.statsColCorrect)}</th><th>${escHtml(L.statsColWrong)}</th><th>${escHtml(L.statsColTotal)}</th></tr></thead><tbody>`;
+    rows.forEach(r => {
+      const wrong = r.total - r.correct;
+      const cp = r.total > 0 ? Math.round(r.correct * 100 / r.total) : 0;
+      const wp = r.total > 0 ? 100 - cp : 0;
+      const tp = r.total > 0 ? 100 : 0;
+      html += `<tr class="${r.cls}"><td>${escHtml(r.label)}</td>`
+        + `<td class="c">${r.correct}<small>${cp}%</small></td>`
+        + `<td class="w">${wrong}<small>${wp}%</small></td>`
+        + `<td>${r.total}<small>${tp}%</small></td></tr>`;
+    });
+    return html + '</tbody></table>';
+  }
+
+  // 그래프용 데이터: labels + totals(푼 문제 수) + rates(정답률 %, 문제가 없으면 null)
+  function buildStatsSeries(uid, mode, L) {
+    const today = new Date();
+    const labels = [];
+    const totals = [];
+    const rates = [];
+    const pushRange = (from, to) => {
+      const sums = sumStatsRange(uid, dateKey(from), dateKey(to));
+      let tot = 0, cor = 0;
+      for (let oi = 0; oi < 4; oi++) { tot += sums[oi * 2]; cor += sums[oi * 2 + 1]; }
+      totals.push(tot);
+      rates.push(tot > 0 ? Math.round(cor * 100 / tot) : null);
+    };
+    if (mode === 'weekly') {
+      const thisWeek = getWeekStart(today);
+      for (let w = 7; w >= 0; w--) {
+        const start = addDays(thisWeek, -7 * w);
+        labels.push((start.getMonth() + 1) + '/' + start.getDate());
+        pushRange(start, addDays(start, 6));
+      }
+    } else if (mode === 'monthly') {
+      for (let m = 11; m >= 0; m--) {
+        const first = new Date(today.getFullYear(), today.getMonth() - m, 1);
+        const last = new Date(first.getFullYear(), first.getMonth() + 1, 0);
+        labels.push(L.statsMonths[first.getMonth()]);
+        pushRange(first, last);
+      }
+    } else {
+      for (let i = 6; i >= 0; i--) {
+        const d = addDays(today, -i);
+        labels.push(L.statsWeekdays[d.getDay()]);
+        pushRange(d, d);
+      }
+    }
+    return { labels, totals, rates };
+  }
+
+  // 4칸 눈금(0~yMax)에 맞는 왼쪽 축 간격
+  function niceAxisStep4(maxV) {
+    if (maxV <= 4) return 1;
+    const bases = [1, 2, 5];
+    for (let mag = 1; mag <= 1000000; mag *= 10) {
+      for (let i = 0; i < bases.length; i++) {
+        const step = bases[i] * mag;
+        if (Math.ceil(maxV / step) <= 4) return step;
+      }
+    }
+    return 1000000;
+  }
+
+  const STATS_BAR_COLOR = '#60a5fa';
+  const STATS_RATE_COLOR = '#16a34a';
+
+  function buildStatsChartSVG(labels, totals, rates, mode, L) {
+    const W = 336, H = 210, PL = 48, PR = 56, PT = 12, PB = 30;
+    const n = labels.length;
+    let maxV = 0;
+    totals.forEach(v => { if (v > maxV) maxV = v; });
+    const step = niceAxisStep4(maxV);
+    const yMax = step * 4;
+    const plotW = W - PL - PR, plotH = H - PT - PB;
+    const slot = plotW / n;
+    const xAt = i => PL + slot * (i + 0.5);
+    const yCount = v => PT + plotH * (1 - v / yMax);
+    const yRate = v => PT + plotH * (1 - v / 100);
+    const fs = n > 8 ? 9 : 11;
+    let svg = `<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" role="img">`;
+    if (mode === 'daily') {
+      svg += `<rect x="${(PL + slot * (n - 1)).toFixed(1)}" y="${PT}" width="${slot.toFixed(1)}" height="${plotH}" fill="#fde68a" opacity="0.45"/>`;
+    }
+    for (let k = 0; k <= 4; k++) {
+      const y = PT + plotH * (1 - k / 4);
+      svg += `<line x1="${PL}" y1="${y.toFixed(1)}" x2="${W - PR}" y2="${y.toFixed(1)}" stroke="#e2c792" stroke-width="1"/>`;
+      svg += `<text x="${PL - 5}" y="${(y + 3.5).toFixed(1)}" font-size="11" text-anchor="end" fill="#1d4ed8" font-weight="700">${step * k}</text>`;
+      svg += `<text x="${W - PR + 5}" y="${(y + 3.5).toFixed(1)}" font-size="11" text-anchor="start" fill="#15803d" font-weight="700">${k * 25}%</text>`;
+    }
+    svg += `<line x1="${PL}" y1="${PT}" x2="${PL}" y2="${H - PB}" stroke="#9c7232" stroke-width="1.2"/>`;
+    svg += `<line x1="${W - PR}" y1="${PT}" x2="${W - PR}" y2="${H - PB}" stroke="#9c7232" stroke-width="1.2"/>`;
+    svg += `<line x1="${PL}" y1="${H - PB}" x2="${W - PR}" y2="${H - PB}" stroke="#9c7232" stroke-width="1.2"/>`;
+    const barW = Math.min(slot * 0.55, 24);
+    totals.forEach((v, i) => {
+      if (v <= 0) return;
+      const y = yCount(v);
+      svg += `<rect x="${(xAt(i) - barW / 2).toFixed(1)}" y="${y.toFixed(1)}" width="${barW.toFixed(1)}" height="${(H - PB - y).toFixed(1)}" fill="${STATS_BAR_COLOR}" opacity="0.85"/>`;
+    });
+    labels.forEach((lb, i) => {
+      const isToday = mode === 'daily' && i === n - 1;
+      svg += `<text x="${xAt(i).toFixed(1)}" y="${H - PB + 15}" font-size="${fs}" text-anchor="middle" fill="${isToday ? '#b91c1c' : '#3d2408'}" font-weight="${isToday ? 900 : 700}">${escHtml(lb)}</text>`;
+    });
+    const midY = (PT + plotH / 2).toFixed(1);
+    svg += `<text x="15" y="${midY}" font-size="10" text-anchor="middle" fill="#1d4ed8" font-weight="700" transform="rotate(-90 15 ${midY})">${escHtml(L.statsYAxis)}</text>`;
+    svg += `<text x="${W - 15}" y="${midY}" font-size="10" text-anchor="middle" fill="#15803d" font-weight="700" transform="rotate(90 ${W - 15} ${midY})">${escHtml(L.statsAccuracy)}</text>`;
+    // 정답률 선 (문제를 푼 날만 점을 찍고, 기록이 없는 날에서는 선을 끊음)
+    let seg = [];
+    const flush = () => {
+      if (seg.length > 1) svg += `<polyline points="${seg.join(' ')}" fill="none" stroke="${STATS_RATE_COLOR}" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>`;
+      seg = [];
+    };
+    rates.forEach((r, i) => {
+      if (r === null) { flush(); return; }
+      seg.push(`${xAt(i).toFixed(1)},${yRate(r).toFixed(1)}`);
+    });
+    flush();
+    rates.forEach((r, i) => {
+      if (r === null) return;
+      svg += `<circle cx="${xAt(i).toFixed(1)}" cy="${yRate(r).toFixed(1)}" r="4.2" fill="${STATS_RATE_COLOR}" stroke="#fff" stroke-width="1"/>`;
+    });
+    return svg + '</svg>';
+  }
+
+  function statsLegendHTML(L) {
+    return `<span style="display:inline-flex;align-items:center;gap:5px;"><span style="display:inline-block;width:14px;height:12px;background:${STATS_BAR_COLOR};"></span><b>${escHtml(L.statsYAxis)}</b></span>`
+      + `<span style="display:inline-flex;align-items:center;gap:5px;"><span style="display:inline-block;width:18px;height:3px;background:${STATS_RATE_COLOR};border-radius:2px;"></span><b>${escHtml(L.statsAccuracy)} (%)</b></span>`;
+  }
+
+  function currentSettingsLang(langOverride) {
+    return langOverride || (typeof tempLang !== 'undefined' && tempLang) || config.lang;
+  }
+
+  function renderStats() {
+    const L = t(currentSettingsLang());
+    const sel = document.getElementById('statsUserSelect');
+    const uid = sel ? sel.value : null;
+    const setText = (id, txt) => { const el = document.getElementById(id); if (el) el.textContent = txt; };
+    setText('statsUserLabel', L.statsUserLabel);
+    setText('statsModalTitle', L.statsTitle);
+    setText('btnStatsClose', L.statsClose);
+    setText('statsTabDailyBtn', L.statsTabDaily);
+    setText('statsTabWeeklyBtn', L.statsTabWeekly);
+    setText('statsTabMonthlyBtn', L.statsTabMonthly);
+    setText('statsLossNote', L.statsLossNote);
+    const tabIds = { daily: 'statsTabDailyBtn', weekly: 'statsTabWeeklyBtn', monthly: 'statsTabMonthlyBtn' };
+    Object.keys(tabIds).forEach(m => {
+      const b = document.getElementById(tabIds[m]);
+      if (b) b.classList.toggle('active', m === statsChartMode);
+    });
+    setText('statsChartTitle', statsChartMode === 'weekly' ? L.statsChartWeekly : (statsChartMode === 'monthly' ? L.statsChartMonthly : L.statsChartDaily));
+
+    const warn = document.getElementById('statsStorageWarn');
+    if (warn) {
+      warn.textContent = storageFailed ? L.userRegErrStorage : '';
+      warn.style.display = storageFailed ? 'block' : 'none';
+    }
+    if (!uid) return;
+
+    const today = new Date();
+    const todayKey = dateKey(today);
+    const weekStart = getWeekStart(today);
+    const tablesEl = document.getElementById('statsTables');
+    if (tablesEl) {
+      tablesEl.innerHTML =
+        buildStatsTableHTML(L.statsToday, sumStatsRange(uid, todayKey, todayKey), L) +
+        buildStatsTableHTML(L.statsWeek, sumStatsRange(uid, dateKey(weekStart), dateKey(addDays(weekStart, 6))), L) +
+        buildStatsTableHTML(L.statsAll, sumStatsRange(uid, null, null), L);
+    }
+
+    const data = buildStatsSeries(uid, statsChartMode, L);
+    const wrap = document.getElementById('statsChartWrap');
+    if (wrap) {
+      const any = data.totals.some(v => v > 0);
+      wrap.innerHTML = buildStatsChartSVG(data.labels, data.totals, data.rates, statsChartMode, L) +
+        (any ? '' : `<div class="stats-table-title" style="text-align:center;">${escHtml(L.statsNoData)}</div>`);
+    }
+    const legend = document.getElementById('statsLegend');
+    if (legend) legend.innerHTML = statsLegendHTML(L);
+  }
+
+  function onStatsUserChange() {
+    const sel = document.getElementById('statsUserSelect');
+    if (sel) statsSelectedUserId = sel.value;
+    renderStats();
+  }
+
+  function setStatsChartMode(mode) {
+    sfxClick();
+    statsChartMode = (mode === 'weekly' || mode === 'monthly') ? mode : 'daily';
+    renderStats();
+  }
+
+  function openStatsModal() {
+    sfxClick();
+    const L = t(currentSettingsLang());
+    const users = getRegisteredUsers();
+    if (users.length === 0) {
+      showBigPopup('👤', L.userNone, '', '', 1800, null);
+      const bn = document.getElementById('popupBigNum');
+      if (bn) bn.style.display = 'none';
+      return;
+    }
+    const sel = document.getElementById('statsUserSelect');
+    sel.innerHTML = '';
+    users.forEach(u => {
+      const opt = document.createElement('option');
+      opt.value = u.id;
+      opt.textContent = u.name;
+      sel.appendChild(opt);
+    });
+    let pick = findRegisteredUser(statsSelectedUserId) ? statsSelectedUserId : null;
+    if (!pick) {
+      const fp = tempSetupPlayers.find(p => p && p.userId && findRegisteredUser(p.userId));
+      pick = fp ? fp.userId : users[0].id;
+    }
+    sel.value = pick;
+    statsSelectedUserId = pick;
+    statsChartMode = 'daily';
+    renderStats();
+    document.getElementById('statsModal').classList.add('show');
+    const card = document.querySelector('#statsModal .modal-card');
+    if (card) card.scrollTop = 0;
+  }
+
+  function closeStatsModal() {
+    sfxClick();
+    document.getElementById('statsModal').classList.remove('show');
+  }
+
+  // ---------- 설정 화면: 사용자 등록 ----------
+  function makeUserRegButton(text, cls, handler) {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'icon-btn user-reg-mini-btn' + (cls ? ' ' + cls : '');
+    b.textContent = text;
+    b.onclick = handler;
+    return b;
+  }
+
+  function renderUserRegistrationUI(langOverride) {
+    const list = document.getElementById('userRegList');
+    if (!list) return;
+    const L = t(currentSettingsLang(langOverride));
+    const users = getRegisteredUsers();
+    list.innerHTML = '';
+    users.forEach(u => {
+      const row = document.createElement('div');
+      row.className = 'user-reg-row';
+      if (userRegEditId === u.id) {
+        const inp = document.createElement('input');
+        inp.type = 'text';
+        inp.id = 'userRegEditInput';
+        inp.maxLength = 10;
+        inp.value = u.name;
+        inp.onkeydown = ev => { if (ev.key === 'Enter') saveRenamedUser(u.id); };
+        row.appendChild(inp);
+        row.appendChild(makeUserRegButton(L.userRegRename, '', () => saveRenamedUser(u.id)));
+        row.appendChild(makeUserRegButton(L.btnCancel, '', () => cancelRenameUser()));
+      } else {
+        const nameEl = document.createElement('span');
+        nameEl.className = 'user-reg-name';
+        nameEl.textContent = u.name;
+        row.appendChild(nameEl);
+        row.appendChild(makeUserRegButton(L.userRegRename, '', () => startRenameUser(u.id)));
+        const confirming = userRegDeleteId === u.id;
+        row.appendChild(makeUserRegButton(confirming ? L.userRegDeleteConfirm : L.userRegDelete, 'danger', () => deleteRegisteredUser(u.id)));
+      }
+      list.appendChild(row);
+    });
+    const errEl = document.getElementById('userRegError');
+    if (errEl) {
+      if (userRegErrorKey && L[userRegErrorKey]) errEl.textContent = L[userRegErrorKey];
+      else if (storageFailed) errEl.textContent = L.userRegErrStorage;
+      else errEl.textContent = '';
+    }
+  }
+
+  function afterUserRegistryChange() {
+    renderUserRegistrationUI();
+    if (tempSetupPlayers.length > 0) renderPlayerInputs();
+  }
+
+  function addRegisteredUser() {
+    sfxClick();
+    userRegDeleteId = null;
+    const inp = document.getElementById('userRegInput');
+    const name = normalizeNickname(inp ? inp.value : '');
+    const data = loadUsers();
+    if (!name) {
+      userRegErrorKey = 'userRegErrEmpty';
+    } else if (data.list.length >= MAX_REGISTERED_USERS) {
+      userRegErrorKey = 'userRegErrMax';
+    } else if (isNicknameTaken(name, null)) {
+      userRegErrorKey = 'userRegErrDup';
+    } else {
+      data.list.push({ id: 'u' + data.next, name });
+      data.next += 1;
+      saveUsers();
+      if (inp) inp.value = '';
+      userRegErrorKey = '';
+    }
+    afterUserRegistryChange();
+  }
+
+  function startRenameUser(id) {
+    sfxClick();
+    userRegEditId = id;
+    userRegDeleteId = null;
+    userRegErrorKey = '';
+    renderUserRegistrationUI();
+    const inp = document.getElementById('userRegEditInput');
+    if (inp) { inp.focus(); inp.select(); }
+  }
+
+  function cancelRenameUser() {
+    sfxClick();
+    userRegEditId = null;
+    userRegErrorKey = '';
+    renderUserRegistrationUI();
+  }
+
+  function saveRenamedUser(id) {
+    sfxClick();
+    const inp = document.getElementById('userRegEditInput');
+    const name = normalizeNickname(inp ? inp.value : '');
+    const user = findRegisteredUser(id);
+    if (!user) { userRegEditId = null; afterUserRegistryChange(); return; }
+    if (!name) {
+      userRegErrorKey = 'userRegErrEmpty';
+    } else if (isNicknameTaken(name, id)) {
+      userRegErrorKey = 'userRegErrDup';
+    } else {
+      user.name = name;
+      saveUsers();
+      tempSetupPlayers.forEach(p => { if (p && p.userId === id) p.name = name; });
+      userRegEditId = null;
+      userRegErrorKey = '';
+    }
+    afterUserRegistryChange();
+  }
+
+  function deleteRegisteredUser(id) {
+    sfxClick();
+    userRegEditId = null;
+    if (userRegDeleteId !== id) {
+      userRegDeleteId = id;
+      renderUserRegistrationUI();
+      return;
+    }
+    userRegDeleteId = null;
+    const data = loadUsers();
+    data.list = data.list.filter(u => u.id !== id);
+    saveUsers();
+    const stats = loadStats();
+    if (stats[id]) { delete stats[id]; saveStats(); }
+    tempSetupPlayers.forEach(p => { if (p && p.userId === id) p.userId = null; });
+    players.forEach(p => { if (p && p.userId === id) p.userId = null; });
+    if (statsSelectedUserId === id) statsSelectedUserId = null;
+    userRegErrorKey = '';
+    afterUserRegistryChange();
+  }
+
+  // ---------- 플레이어 이름칸: 등록 사용자 선택 ----------
+  function toggleNameCombo(idx) {
+    sfxClick();
+    openNameComboIdx = (openNameComboIdx === idx) ? -1 : idx;
+    renderPlayerInputs();
+  }
+
+  function chooseRegisteredUserForPlayer(idx, uid) {
+    sfxClick();
+    const p = tempSetupPlayers[idx];
+    const user = findRegisteredUser(uid);
+    if (!p || p.isAI || !user) return;
+    if (tempSetupPlayers.some((q, j) => j !== idx && q && q.userId === uid)) return;
+    p.userId = uid;
+    p.name = user.name;
+    p.blankName = false;
+    openNameComboIdx = -1;
+    renderPlayerInputs();
+  }
+
+  function chooseNewNameForPlayer(idx) {
+    sfxClick();
+    const p = tempSetupPlayers[idx];
+    if (!p || p.isAI) return;
+    p.userId = null;
+    p.name = '';
+    p.blankName = true;
+    openNameComboIdx = -1;
+    renderPlayerInputs();
+    const inputs = document.querySelectorAll('#playerInputsContainer .player-name-input');
+    if (inputs[idx]) inputs[idx].focus();
+  }
+
+  // 등록 사용자를 고른 뒤 이름을 직접 고치면 임시 사용자가 됨 (기록 저장 안 함)
+  function onPlayerNameInput(idx, el) {
+    const p = tempSetupPlayers[idx];
+    if (!p) return;
+    p.name = el.value;
+    p.blankName = (el.value === '');
+    if (p.userId) {
+      const u = findRegisteredUser(p.userId);
+      if (!u || u.name !== el.value) {
+        p.userId = null;
+        el.classList.remove('registered-user');
+      }
+    }
+  }
+
   function renderPlayerInputs(langOverride) {
     clampPlayerModeSelectWidth();
     const L = t(langOverride || tempLang);
@@ -4815,8 +6008,10 @@
 
     if (mode === 'solo_free') {
       const first = tempSetupPlayers[0] || { id: 0, name: defaults[0], colorIdx: 0 };
-      const cleanName = (first.name === L.defaultAIName || isDefaultName(first.name)) ? defaults[0] : first.name;
-      tempSetupPlayers = [{ id: 0, name: cleanName, colorIdx: first.colorIdx, isAI: false }];
+      const cleanName = (first.userId || first.blankName)
+        ? first.name
+        : ((first.name === L.defaultAIName || isDefaultName(first.name)) ? defaults[0] : first.name);
+      tempSetupPlayers = [{ id: 0, name: cleanName, colorIdx: first.colorIdx, isAI: false, userId: first.userId || null, blankName: !!first.blankName }];
     } else if (mode === 'solo_ai') {
       const first = tempSetupPlayers[0] || { id: 0, name: defaults[0], colorIdx: 0 };
       const aiColor = (first.colorIdx + 1) % CAMEL_PALETTE.length;
@@ -4824,20 +6019,38 @@
         ? tempSetupPlayers[1]
         : { id: 1, name: L.defaultAIName, colorIdx: aiColor, isAI: true };
       tempSetupPlayers = [
-        { id: 0, name: first.name, colorIdx: first.colorIdx, isAI: false },
+        { id: 0, name: first.name, colorIdx: first.colorIdx, isAI: false, userId: first.userId || null, blankName: !!first.blankName },
         { id: 1, name: second.name || L.defaultAIName, colorIdx: second.colorIdx, isAI: true }
       ];
     } else {
       const count = parseInt(mode, 10);
       tempSetupPlayers.forEach((p, idx) => {
         p.isAI = false;
-        if (isDefaultName(p.name)) p.name = defaults[idx] || `Camel ${idx + 1}`;
+        if (!p.userId && !p.blankName && isDefaultName(p.name)) p.name = defaults[idx] || `Camel ${idx + 1}`;
       });
       while (tempSetupPlayers.length < count) {
         const idx = tempSetupPlayers.length;
         tempSetupPlayers.push({ id: idx, name: defaults[idx] || `Camel ${idx + 1}`, colorIdx: idx % CAMEL_PALETTE.length, isAI: false });
       }
       tempSetupPlayers = tempSetupPlayers.slice(0, count);
+    }
+
+    const usedUserIds = {};
+    tempSetupPlayers.forEach(p => {
+      if (!p.userId) return;
+      const u = findRegisteredUser(p.userId);
+      if (!u || p.isAI || usedUserIds[p.userId]) {
+        p.userId = null;
+      } else {
+        usedUserIds[p.userId] = true;
+        p.name = u.name;
+        p.blankName = false;
+      }
+    });
+    const registeredUsers = getRegisteredUsers();
+    if (openNameComboIdx >= tempSetupPlayers.length || registeredUsers.length === 0 ||
+        (tempSetupPlayers[openNameComboIdx] && tempSetupPlayers[openNameComboIdx].isAI)) {
+      openNameComboIdx = -1;
     }
 
     const container = document.getElementById('playerInputsContainer');
@@ -4851,14 +6064,42 @@
         ? `<span style="font-size:18.75px; font-weight:900; color:#4f46e5; background:#eef2ff; padding:3px 7px; border-radius:6px; border:1px solid #c7d2fe; flex-shrink:0; white-space:nowrap;">${L.aiAutoTag}</span>`
         : `<span class="player-color-label">${colorName}</span>`;
 
+      const nameCell = p.isAI
+        ? `<input type="text" class="player-name-input" value="${escHtml(p.name)}" maxlength="10" oninput="tempSetupPlayers[${idx}].name = this.value" />`
+        : `<div class="player-name-wrap">
+             <input type="text" class="player-name-input${p.userId ? ' registered-user' : ''}" value="${escHtml(p.name)}" maxlength="10" oninput="onPlayerNameInput(${idx}, this)" />
+             ${registeredUsers.length > 0 ? `<button type="button" class="name-combo-btn" title="${escHtml(L.nameComboTitle)}" onclick="toggleNameCombo(${idx})">${openNameComboIdx === idx ? '▲' : '▼'}</button>` : ''}
+           </div>`;
+
       row.innerHTML = `
         <button type="button" class="color-select-btn" title="${L.colorTitle}" onclick="cyclePlayerColor(${idx})">
           ${getCamelSVG(colorObj, 38)}
         </button>
-        <input type="text" class="player-name-input" value="${p.name}" maxlength="10" oninput="tempSetupPlayers[${idx}].name = this.value" />
+        ${nameCell}
         ${roleTag}
       `;
       container.appendChild(row);
+
+      if (!p.isAI && openNameComboIdx === idx && registeredUsers.length > 0) {
+        const listEl = document.createElement('div');
+        listEl.className = 'name-combo-list';
+        registeredUsers.forEach(u => {
+          const usedByOther = tempSetupPlayers.some((q, j) => j !== idx && q && q.userId === u.id);
+          const item = document.createElement('button');
+          item.type = 'button';
+          item.className = 'name-combo-item' + (p.userId === u.id ? ' selected' : '') + (usedByOther ? ' disabled' : '');
+          item.textContent = u.name;
+          if (!usedByOther) item.onclick = () => chooseRegisteredUserForPlayer(idx, u.id);
+          listEl.appendChild(item);
+        });
+        const newItem = document.createElement('button');
+        newItem.type = 'button';
+        newItem.className = 'name-combo-item new-name';
+        newItem.textContent = L.nameNewOption;
+        newItem.onclick = () => chooseNewNameForPlayer(idx);
+        listEl.appendChild(newItem);
+        container.appendChild(listEl);
+      }
     });
   }
 
@@ -4923,8 +6164,10 @@
       id: i,
       name: p.name.trim() || (p.isAI ? L.defaultAIName : (defaults[i] || `Camel ${i + 1}`)),
       colorIdx: p.colorIdx, pos: 1, skip: false, rank: null,
-      arrivalOrder: arrivalCounter++, isAI: !!p.isAI, turns: 0
+      arrivalOrder: arrivalCounter++, isAI: !!p.isAI, turns: 0,
+      userId: (!p.isAI && p.userId && findRegisteredUser(p.userId)) ? p.userId : null
     }));
+    openNameComboIdx = -1;
 
     applyStaticTranslations();
     scaleTopHeaderButtonsFont(0.7);
@@ -6061,6 +7304,7 @@
     const userVal = parseInt(quizInput, 10);
     document.getElementById('quizModal').classList.remove('show');
     const correctVal = currentDice.answer;
+    recordQuizResultForStats(p, userVal === correctVal);
 
     if (userVal === correctVal) {
       sfxGood();
@@ -6638,6 +7882,5 @@
     }
   });
 </script>
-<!-- Game3Dice 파일 종료 -->
 </body>
 </html>
