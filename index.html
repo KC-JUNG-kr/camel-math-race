@@ -1629,6 +1629,71 @@
       line-height: 1.35;
     }
   </style>
+<!-- Google AdSense H5 게임 광고 테스트용 스크립트 -->
+<script async
+  data-adbreak-test="on"
+  src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-0000000000000000"
+  crossorigin="anonymous">
+</script>
+<script>
+  window.adsbygoogle = window.adsbygoogle || [];
+  const adBreak = adConfig = function(o) { adsbygoogle.push(o); };
+  
+  // 게임 사운드 음소거 및 광고 사전 로드 설정
+  adConfig({
+    preloadAdBreaks: 'on',
+    sound: 'on' // 게임 내 효과음·TTS가 있다면 'on'으로 설정해 광고 중 자동 음소거 지원
+  });
+</script>
+// 전면 광고 실행 함수
+function showGameInterstitialAd(onAfterAdCallback) {
+  // 1. 유료 결제(광고 제거) 사용자라면 광고 건너뛰기
+  if (localStorage.getItem('camel_math_pro') === 'true') {
+    if (onAfterAdCallback) onAfterAdCallback();
+    return;
+  }
+
+  // 2. 오프라인(비행기 모드)이거나 광고 스크립트 로드 실패 시 멈추지 않고 통과
+  if (!navigator.onLine || typeof adBreak !== 'function') {
+    if (onAfterAdCallback) onAfterAdCallback();
+    return;
+  }
+
+  // 3. 구글 H5 전면 광고 호출
+  adBreak({
+    type: 'next',  // 판과 판 사이 전환 광고
+    name: 'game-end-interstitial',
+    beforeAd: () => {
+      // 광고가 뜨기 직전: 게임 배경음이나 TTS 일시정지
+      if (window.speechSynthesis) window.speechSynthesis.cancel();
+    },
+    afterAd: () => {
+      // 광고가 닫힌 직후: 다음 동작(결과창 열기 또는 새 게임 시작) 실행
+      if (onAfterAdCallback) onAfterAdCallback();
+    },
+    adBreakDone: (placementInfo) => {
+      // 광고가 준비되지 않았거나 스킵된 경우에도 게임이 멈추지 않도록 보장
+      console.log('광고 상태:', placementInfo.breakStatus);
+      if (placementInfo.breakStatus !== 'viewed' && onAfterAdCallback) {
+        onAfterAdCallback();
+      }
+    }
+  });
+}
+let completedGames = 0;
+
+function handleGameComplete() {
+  completedGames++;
+
+  // 처음 2판은 무료(광고 없음), 3판째부터 전면 광고 노출
+  if (completedGames > 2) {
+    showGameInterstitialAd(() => {
+      openResultOrRestart(); // 기존에 실행하던 결과 처리 함수
+    });
+  } else {
+    openResultOrRestart();
+  }
+}
 </head>
 <body>
   <canvas id="confettiCanvas"></canvas>
