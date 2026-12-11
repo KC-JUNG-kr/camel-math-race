@@ -2097,11 +2097,11 @@
       quizCorrectTitle: '정답입니다!',
       quizCorrectPopup: (steps) => steps > 0 ? `앞으로 ${steps}칸 이동!` : (steps < 0 ? `뒤로 ${Math.abs(steps)}칸 이동!` : '0칸 이동!'),
       quizCorrectSpoken: () => '정답입니다',
-      quizWrongTitle: '아쉬워요!',
+      quizWrongTitle: '정답은 아니지만 괜찮아요!',
       quizWrongSpoken: (ans, penalty, hasPenalty) => !hasPenalty
-        ? `아쉽네요, 정답은 ${ans}입니다. 제자리에 머뭅니다.`
-        : `아쉽네요, 정답은 ${ans}입니다. 뒤로 ${penalty}칸 이동합니다.`,
-      quizWrongSpokenApplied: (ans) => `아쉽네요, 정답은 ${ans}입니다. 출발점까지 뒤로 이동합니다.`,
+        ? `괜찮아요. 정답은 ${ans}입니다. 제자리에 머뭅니다.`
+        : `괜찮아요. 정답은 ${ans}입니다. 뒤로 ${penalty}칸 이동합니다.`,
+      quizWrongSpokenApplied: (ans) => `괜찮아요. 정답은 ${ans}입니다. 출발점까지 뒤로 이동합니다.`,
       keyClear: '지움',
       quizSubmit: '✅ 정답 확인',
       bounceMsg: (remain) => `골인 지점을 지나쳐 남은 ${remain}칸만큼 뒤로 튕깁니다!`,
@@ -2289,9 +2289,9 @@
       quizCorrectSpoken: () => 'Correct',
       quizWrongTitle: 'Not quite!',
       quizWrongSpoken: (ans, penalty, hasPenalty) => !hasPenalty
-        ? `Too bad, the answer is ${ans}. Staying in place.`
-        : `Too bad, the answer is ${ans}. Moving back ${penalty} ${penalty === 1 ? 'space' : 'spaces'}.`,
-      quizWrongSpokenApplied: (ans) => `Too bad, the answer is ${ans}. Moving back to the start.`,
+        ? `Almost! The answer is ${ans}. Staying in place.`
+        : `Almost! The answer is ${ans}. Moving back ${penalty} ${penalty === 1 ? 'space' : 'spaces'}.`,
+      quizWrongSpokenApplied: (ans) => `Almost! The answer is ${ans}. Moving back to the start.`,
       keyClear: 'Clr',
       quizSubmit: '✅ Check Answer',
       bounceMsg: (remain) => `Passed the goal! Bouncing back ${remain} ${remain === 1 ? 'space' : 'spaces'}.`,
@@ -2479,9 +2479,9 @@
       quizCorrectSpoken: () => 'Correcto',
       quizWrongTitle: '¡Casi!',
       quizWrongSpoken: (ans, penalty, hasPenalty) => !hasPenalty
-        ? `Qué pena, la respuesta es ${ans}. Se queda en su lugar.`
-        : `Qué pena, la respuesta es ${ans}. Retrocede ${penalty} ${penalty === 1 ? 'casilla' : 'casillas'}.`,
-      quizWrongSpokenApplied: (ans) => `Qué pena, la respuesta es ${ans}. Retrocede hasta la salida.`,
+        ? `¡Casi! La respuesta es ${ans}. Se queda en su lugar.`
+        : `¡Casi! La respuesta es ${ans}. Retrocede ${penalty} ${penalty === 1 ? 'casilla' : 'casillas'}.`,
+      quizWrongSpokenApplied: (ans) => `¡Casi! La respuesta es ${ans}. Retrocede hasta la salida.`,
       keyClear: 'Borrar',
       quizSubmit: '✅ Comprobar',
       bounceMsg: (remain) => `¡Pasaste la meta! Rebotas ${remain} ${remain === 1 ? 'casilla' : 'casillas'} hacia atrás.`,
@@ -2669,9 +2669,9 @@
       quizCorrectSpoken: () => 'Correto',
       quizWrongTitle: 'Quase lá!',
       quizWrongSpoken: (ans, penalty, hasPenalty) => !hasPenalty
-        ? `Que pena, a resposta é ${ans}. Fica no lugar.`
-        : `Que pena, a resposta é ${ans}. Volta ${penalty} ${penalty === 1 ? 'casa' : 'casas'}.`,
-      quizWrongSpokenApplied: (ans) => `Que pena, a resposta é ${ans}. Volta até a largada.`,
+        ? `Quase! A resposta é ${ans}. Fica no lugar.`
+        : `Quase! A resposta é ${ans}. Volta ${penalty} ${penalty === 1 ? 'casa' : 'casas'}.`,
+      quizWrongSpokenApplied: (ans) => `Quase! A resposta é ${ans}. Volta até a largada.`,
       keyClear: 'Limpar',
       quizSubmit: '✅ Conferir',
       bounceMsg: (remain) => `Passou da chegada! Volta ${remain} ${remain === 1 ? 'casa' : 'casas'}.`,
@@ -2857,11 +2857,11 @@
       quizCorrectTitle: '正解です！',
       quizCorrectPopup: (steps) => steps > 0 ? `前へ${steps}マス移動！` : (steps < 0 ? `後ろへ${Math.abs(steps)}マス移動！` : '0マス移動！'),
       quizCorrectSpoken: () => '正解です',
-      quizWrongTitle: '残念！',
+      quizWrongTitle: 'おしい！',
       quizWrongSpoken: (ans, penalty, hasPenalty) => !hasPenalty
-        ? `残念、答えは ${ans} です。その場にとどまります。`
-        : `残念、答えは ${ans} です。後ろへ ${penalty} マス移動します。`,
-      quizWrongSpokenApplied: (ans) => `残念、答えは ${ans} です。スタート地点まで後ろへ移動します。`,
+        ? `おしい！答えは ${ans} です。その場にとどまります。`
+        : `おしい！答えは ${ans} です。後ろへ ${penalty} マス移動します。`,
+      quizWrongSpokenApplied: (ans) => `おしい！答えは ${ans} です。スタート地点まで後ろへ移動します。`,
       keyClear: '消去',
       quizSubmit: '✅ 答え合わせ',
       bounceMsg: (remain) => `ゴールを通り過ぎて残り ${remain} マス分後ろへ跳ね返ります！`,
