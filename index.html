@@ -1621,6 +1621,72 @@
       opacity: 0.42;
       cursor: not-allowed;
     }
+    #settingsModal .rule-divider {
+      height: 0;
+      border-top: 1px dashed #dec696;
+      margin: 6px 26px 8px 22px;
+    }
+    #settingsModal #evCountTimeMachine {
+      width: 15% !important;
+      max-width: 15% !important;
+      min-width: 56px !important;
+      flex: 0 0 15% !important;
+      font-size: 19.5px;
+    }
+    .legend-bar .legend-icon {
+      font-size: 20px;
+    }
+    .start-events-strip {
+      grid-template-columns: repeat(5, 1fr);
+    }
+    .start-ev-chip .ev-ico {
+      font-size: 22px;
+    }
+    body.tm-rewinding #app {
+      filter: sepia(0.85) saturate(1.1) contrast(1.05);
+    }
+    .rocket-flight-overlay.tm-rewind-flyer {
+      filter: sepia(0.6) drop-shadow(0 6px 10px rgba(0, 0, 0, 0.3));
+    }
+    #tmFilmOverlay {
+      position: fixed;
+      inset: 0;
+      z-index: 9998;
+      pointer-events: none;
+      background: repeating-linear-gradient(90deg,
+        rgba(60, 40, 20, 0) 0px, rgba(60, 40, 20, 0) 37px,
+        rgba(60, 40, 20, 0.2) 37px, rgba(60, 40, 20, 0.2) 39px,
+        rgba(60, 40, 20, 0) 39px, rgba(60, 40, 20, 0) 97px);
+      animation: tmFilmFlicker 0.12s steps(2) infinite;
+    }
+    @keyframes tmFilmFlicker {
+      0%   { opacity: 0.55; background-position: 0 0; }
+      50%  { opacity: 0.95; background-position: 23px 0; }
+      100% { opacity: 0.7;  background-position: -17px 0; }
+    }
+    .tm-film-badge {
+      position: absolute;
+      top: 14px;
+      right: 16px;
+      font-size: 44px;
+      line-height: 1;
+      animation: tmBadgeBlink 0.5s steps(2) infinite;
+    }
+    @keyframes tmBadgeBlink {
+      0%   { opacity: 1; }
+      50%  { opacity: 0.35; }
+    }
+    .tm-choice-actions {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .tm-choice-actions .action-btn {
+      margin-top: 0;
+      min-height: 52px;
+      font-size: 17px;
+    }
     .board-move-rule-note {
       margin-top: 8px;
       font-size: 18.75px;
@@ -1648,22 +1714,11 @@
         <div id="startCamelsRow" class="start-camels-row"></div>
 
         <div class="start-events-strip">
-          <div class="start-ev-chip">
-            <span class="ev-ico">🚀</span>
-            <span>Rocket</span>
-          </div>
-          <div class="start-ev-chip">
-            <span class="ev-ico">🌪️</span>
-            <span>Sandstorm</span>
-          </div>
-          <div class="start-ev-chip">
-            <span class="ev-ico">⛺</span>
-            <span>Oasis</span>
-          </div>
-          <div class="start-ev-chip">
-            <span class="ev-ico">🔄</span>
-            <span>Swap</span>
-          </div>
+          <div class="start-ev-chip"><span class="ev-ico">🚀</span></div>
+          <div class="start-ev-chip"><span class="ev-ico">🌪️</span></div>
+          <div class="start-ev-chip"><span class="ev-ico">⛺</span></div>
+          <div class="start-ev-chip"><span class="ev-ico">🔄</span></div>
+          <div class="start-ev-chip"><span class="ev-ico">⏳</span></div>
         </div>
       </div>
 
@@ -1690,10 +1745,11 @@
     <div class="board-wrapper">
       <div class="board-grid" id="boardGrid"></div>
       <div class="legend-bar">
-        <span class="legend-item"><span class="legend-icon">🚀</span><span id="legBoost">로켓</span></span>
-        <span class="legend-item"><span class="legend-icon">🌪️</span><span id="legStorm">모래폭풍</span></span>
-        <span class="legend-item"><span class="legend-icon">⛺</span><span id="legOasis">휴식</span></span>
-        <span class="legend-item"><span class="legend-icon">🔄</span><span id="legSwap">자리바꿈</span></span>
+        <span class="legend-item"><span class="legend-icon">🚀</span></span>
+        <span class="legend-item"><span class="legend-icon">🌪️</span></span>
+        <span class="legend-item"><span class="legend-icon">⛺</span></span>
+        <span class="legend-item"><span class="legend-icon">🔄</span></span>
+        <span class="legend-item"><span class="legend-icon">⏳</span></span>
       </div>
     </div>
 
@@ -1804,6 +1860,10 @@
             <div class="event-picker-left"><span>🔄</span><span id="pickLblSwap">자리바꿈</span></div>
             <select class="event-picker-select" id="evCountSwap" data-ev="swap" onchange="onEventDropdownChange('swap')"></select>
           </div>
+          <div class="event-picker-item" id="evPickerTimeMachine" style="grid-column: 1 / -1;">
+            <div class="event-picker-left"><span>⏳</span><span id="pickLblTimeMachine">타임머신</span></div>
+            <select class="event-picker-select" id="evCountTimeMachine" data-ev="timemachine" onchange="onEventDropdownChange('timemachine')"></select>
+          </div>
         </div>
 
         <div class="board-move-rule-note" id="boardMoveRuleNote">이동 칸 수는 계산 결과의 일의 자리 수 만큼 이동, 단 일의 자리의 수가 0인 경우 10칸 이동</div>
@@ -1841,7 +1901,7 @@
 
         <label class="checkbox-row" id="negativeOptionRow">
           <input type="checkbox" id="allowNegativeCheck" onchange="onAllowNegativeChange()" />
-          <span id="lblAllowNeg">뺄셈 시 음수(-) 결과 허용 (음수가 나오면 뒤로 후퇴! 미체크 시 큰 수에서 작은 수 빼기)</span>
+          <span id="lblAllowNeg">뺄셈 시 음수(-) 결과 허용 (미체크 시 큰 수에서 작은 수 빼기)</span>
         </label>
       </div>
 
@@ -1959,6 +2019,7 @@
       legStorm: '모래폭풍',
       legOasis: '휴식',
       legSwap: '자리바꿈',
+      legTimeMachine: '타임머신',
       casterBadge: 'LIVE 중계',
       casterWelcome: '낙타 레이스에 오신 것을 환영합니다!',
       settingsTitle: '⚙️ 게임 설정',
@@ -1992,7 +2053,7 @@
       lblDie1: '주사위1',
       lblDie2: '주사위2',
       btnResetRange: '초기화',
-      lblAllowNeg: '뺄셈 시 음수(-) 결과 허용 (음수가 나오면 뒤로 후퇴! 미체크 시 큰 수에서 작은 수 빼기)',
+      lblAllowNeg: '뺄셈 시 음수(-) 결과 허용 (미체크 시 큰 수에서 작은 수 빼기)',
       lblRules: '5. 특별 게임 규칙',
       lblExactGoal: '정확히 마지막 피라미드 칸 도착 (초과 시 남은 칸만큼 뒤로 튕김)',
       lblQuizMode: '계산 결과 직접 맞히기 (정답 시 정답 수만큼 이동 / 오답 시 선택한 패널티 적용)',
@@ -2121,6 +2182,15 @@
       evOasisSoloBadge: '+1회 소모',
       evSwapTitle: '자리바꿈!',
       evSwapNoTarget: '자리를 바꿀 낙타가 없습니다!',
+      evTimeMachineTitle: '타임머신!',
+      tmFound: (name) => `${name} 님이 타임머신을 발견했습니다!`,
+      tmAsk: (name) => `${name} 님, 타임머신을 작동할까요? 모든 낙타가 직전 주사위를 굴리기 전 자리로 돌아갑니다.`,
+      tmRun: '실행',
+      tmSkip: '안 함',
+      tmAiThinking: (name) => `🤖 ${name} 고민 중...`,
+      tmRewindStart: '시간을 되돌립니다!',
+      tmRewindDone: '모든 낙타가 이전 자리로 돌아갔습니다!',
+      tmSkipped: (name) => `${name} 님이 타임머신을 사용하지 않았습니다.`,
       nextTurnAI: (name) => `🤖 ${name} (AI) 차례입니다.`,
       nextTurnHuman: (name) => `${name} 님 차례입니다! 주사위를 굴려 보세요.`,
       nextTurnShort: (name) => `${name} 님 차례입니다.`,
@@ -2152,6 +2222,7 @@
       legStorm: 'Sandstorm',
       legOasis: 'Oasis Rest',
       legSwap: 'Swap',
+      legTimeMachine: 'Time Machine',
       casterBadge: 'LIVE',
       casterWelcome: 'Welcome to Camel Race!',
       settingsTitle: '⚙️ Game Settings',
@@ -2185,7 +2256,7 @@
       lblDie1: 'Die 1',
       lblDie2: 'Die 2',
       btnResetRange: 'Reset',
-      lblAllowNeg: 'Allow negative results in subtraction (negative moves backward; unchecked subtracts smaller from larger)',
+      lblAllowNeg: 'Allow negative results in subtraction (unchecked subtracts smaller from larger)',
       lblRules: '5. Special Rules',
       lblExactGoal: 'Exact pyramid finish (bounce back remaining steps if overshot)',
       lblQuizMode: 'Solve math answer directly (correct moves by answer; wrong applies selected penalty)',
@@ -2311,6 +2382,15 @@
       evOasisSoloBadge: '+1 Time',
       evSwapTitle: 'Position Swap!',
       evSwapNoTarget: 'There are no camels to swap with!',
+      evTimeMachineTitle: 'Time Machine!',
+      tmFound: (name) => `${name} found a time machine!`,
+      tmAsk: (name) => `${name}, use the time machine? Every camel goes back to where it was before its last dice roll.`,
+      tmRun: 'Use',
+      tmSkip: 'Skip',
+      tmAiThinking: (name) => `🤖 ${name} is thinking...`,
+      tmRewindStart: 'Rewinding time!',
+      tmRewindDone: 'All camels are back where they were!',
+      tmSkipped: (name) => `${name} did not use the time machine.`,
       nextTurnAI: (name) => `🤖 ${name} (AI) is up.`,
       nextTurnHuman: (name) => `${name}'s turn! Roll the dice.`,
       nextTurnShort: (name) => `${name}'s turn.`,
@@ -2342,6 +2422,7 @@
       legStorm: 'Tormenta',
       legOasis: 'Oasis',
       legSwap: 'Intercambio',
+      legTimeMachine: 'Máquina del tiempo',
       casterBadge: 'EN VIVO',
       casterWelcome: '¡Bienvenido a Carrera de Camellos!',
       settingsTitle: '⚙️ Ajustes del Juego',
@@ -2375,7 +2456,7 @@
       lblDie1: 'Dado 1',
       lblDie2: 'Dado 2',
       btnResetRange: 'Reiniciar',
-      lblAllowNeg: 'Permitir negativos en resta (si es negativo retrocede; sin marcar resta el menor al mayor)',
+      lblAllowNeg: 'Permitir negativos en resta (sin marcar resta el menor al mayor)',
       lblRules: '5. Reglas Especiales',
       lblExactGoal: 'Llegada exacta a la pirámide (rebota las casillas sobrantes si te pasas)',
       lblQuizMode: 'Responder el cálculo directamente (acierto avanza el resultado; fallo aplica penalización)',
@@ -2501,6 +2582,15 @@
       evOasisSoloBadge: '+1 Vez',
       evSwapTitle: '¡Cambio de Lugar!',
       evSwapNoTarget: '¡No hay camellos para intercambiar!',
+      evTimeMachineTitle: '¡Máquina del Tiempo!',
+      tmFound: (name) => `¡${name} encontró una máquina del tiempo!`,
+      tmAsk: (name) => `${name}, ¿usar la máquina del tiempo? Todos los camellos vuelven a donde estaban antes de su última tirada.`,
+      tmRun: 'Usar',
+      tmSkip: 'No usar',
+      tmAiThinking: (name) => `🤖 ${name} está pensando...`,
+      tmRewindStart: '¡Retrocediendo el tiempo!',
+      tmRewindDone: '¡Todos los camellos volvieron a su lugar anterior!',
+      tmSkipped: (name) => `${name} no usó la máquina del tiempo.`,
       nextTurnAI: (name) => `🤖 Turno de ${name} (IA).`,
       nextTurnHuman: (name) => `¡Turno de ${name}! Lanza los dados.`,
       nextTurnShort: (name) => `Turno de ${name}.`,
@@ -2532,6 +2622,7 @@
       legStorm: 'Tempestade',
       legOasis: 'Oásis',
       legSwap: 'Troca',
+      legTimeMachine: 'Máquina do tempo',
       casterBadge: 'AO VIVO',
       casterWelcome: 'Bem-vindo à Corrida de Camelos!',
       settingsTitle: '⚙️ Ajustes do Jogo',
@@ -2565,7 +2656,7 @@
       lblDie1: 'Dado 1',
       lblDie2: 'Dado 2',
       btnResetRange: 'Reiniciar',
-      lblAllowNeg: 'Permitir negativos na subtração (se negativo recua; desmarcado subtrai o menor do maior)',
+      lblAllowNeg: 'Permitir negativos na subtração (desmarcado subtrai o menor do maior)',
       lblRules: '5. Regras Especiais',
       lblExactGoal: 'Chegada exata na pirâmide (volta as casas restantes se passar)',
       lblQuizMode: 'Responder o cálculo diretamente (acerto avança o resultado; erro aplica penalidade)',
@@ -2691,6 +2782,15 @@
       evOasisSoloBadge: '+1 Vez',
       evSwapTitle: 'Troca de Posição!',
       evSwapNoTarget: 'Não há camelos para trocar!',
+      evTimeMachineTitle: 'Máquina do Tempo!',
+      tmFound: (name) => `${name} encontrou uma máquina do tempo!`,
+      tmAsk: (name) => `${name}, usar a máquina do tempo? Todos os camelos voltam para onde estavam antes da última rolagem.`,
+      tmRun: 'Usar',
+      tmSkip: 'Não usar',
+      tmAiThinking: (name) => `🤖 ${name} está pensando...`,
+      tmRewindStart: 'Voltando no tempo!',
+      tmRewindDone: 'Todos os camelos voltaram ao lugar anterior!',
+      tmSkipped: (name) => `${name} não usou a máquina do tempo.`,
       nextTurnAI: (name) => `🤖 Vez de ${name} (IA).`,
       nextTurnHuman: (name) => `Vez de ${name}! Role os dados.`,
       nextTurnShort: (name) => `Vez de ${name}.`,
@@ -2722,6 +2822,7 @@
       legStorm: '砂嵐',
       legOasis: '休憩',
       legSwap: '位置入替',
+      legTimeMachine: 'タイムマシン',
       casterBadge: 'LIVE 実況',
       casterWelcome: 'ラクダレースへようこそ！',
       settingsTitle: '⚙️ ゲーム設定',
@@ -2755,7 +2856,7 @@
       lblDie1: 'サイコロ1',
       lblDie2: 'サイコロ2',
       btnResetRange: 'リセット',
-      lblAllowNeg: 'ひき算で負の数（−）を許可（負の数なら後ろへ後退／未チェック時は大きい数から小さい数を引く）',
+      lblAllowNeg: 'ひき算で負の数（−）を許可（未チェック時は大きい数から小さい数を引く）',
       lblRules: '5. 特別ルール',
       lblExactGoal: 'ぴったりピラミッド到着（超えた分だけ後ろへ跳ね返る）',
       lblQuizMode: '計算の答えを直接入力（正解で答えの数だけ進む／不正解でペナルティ適用）',
@@ -2881,6 +2982,15 @@
       evOasisSoloBadge: '+1回',
       evSwapTitle: '位置入替！',
       evSwapNoTarget: '場所を入れ替えるラクダがいません！',
+      evTimeMachineTitle: 'タイムマシン！',
+      tmFound: (name) => `${name}さんがタイムマシンを見つけました！`,
+      tmAsk: (name) => `${name}さん、タイムマシンを使いますか？すべてのラクダが直前にサイコロを振る前の場所に戻ります。`,
+      tmRun: '使う',
+      tmSkip: '使わない',
+      tmAiThinking: (name) => `🤖 ${name} 考え中...`,
+      tmRewindStart: '時間を巻き戻します！',
+      tmRewindDone: 'すべてのラクダが前の場所に戻りました！',
+      tmSkipped: (name) => `${name}さんはタイムマシンを使いませんでした。`,
       nextTurnAI: (name) => `🤖 ${name}（AI）の番です。`,
       nextTurnHuman: (name) => `${name} さんの番です！サイコロを振ってみましょう。`,
       nextTurnShort: (name) => `${name} さんの番です。`,
@@ -2949,6 +3059,7 @@
     setTxt('pickLblStorm', L.legStorm);
     setTxt('pickLblOasis', L.legOasis);
     setTxt('pickLblSwap', L.legSwap);
+    setTxt('pickLblTimeMachine', L.legTimeMachine);
     setTxt('btnResetEvents', L.btnResetEvents);
     setTxt('btnRandomMaxEvents', L.btnRandomMaxEvents);
     setTxt('boardMoveRuleNote', L.boardMoveRuleNote);
@@ -3359,7 +3470,7 @@
     { id: 'pink',   body: '#ec4899', dark: '#831843' }
   ];
 
-  const EVENT_CYCLE_ICONS = ['🚀', '🌪️', '⛺', '🔄'];
+  const EVENT_CYCLE_ICONS = ['🚀', '🌪️', '⛺', '🔄', '⏳'];
   const ROLL_DICE_ICON = '🎲';
   let eventCycleTimer = null;
   let eventCycleIdx = 0;
@@ -3381,23 +3492,33 @@
   function clearRocketFlightOverlays() {
     suppressedRocketCells.clear();
     document.querySelectorAll('.rocket-flight-overlay').forEach(el => el.remove());
+    if (typeof stopTimeMachineFilmEffect === 'function') stopTimeMachineFilmEffect();
+    const tmModal = document.getElementById('tmChoiceModal');
+    if (tmModal) tmModal.classList.remove('show');
   }
 
   const EVENT_SELECT_IDS = {
     boost: 'evCountBoost',
     storm: 'evCountStorm',
     oasis: 'evCountOasis',
-    swap: 'evCountSwap'
+    swap: 'evCountSwap',
+    timemachine: 'evCountTimeMachine'
   };
 
-  let prevEventCounts = { boost: 1, storm: 1, oasis: 1, swap: 1 };
+  let prevEventCounts = { boost: 1, storm: 1, oasis: 1, swap: 1, timemachine: 0 };
 
-  function buildRandomEventsUpToMax(maxAllowed) {
+  // 전체 최대(maxAllowed)까지 이벤트별 상한(무료/유료)을 지키며 랜덤 분배
+  function buildRandomEventsUpToMax(maxAllowed, size) {
     const cap = Math.max(0, parseInt(maxAllowed, 10) || 0);
-    const keys = ['boost', 'storm', 'oasis', 'swap'];
-    const dist = { boost: 0, storm: 0, oasis: 0, swap: 0 };
+    const sizeSel = document.getElementById('boardSizeSelect');
+    const n = parseInt(size, 10) || (sizeSel ? parseInt(sizeSel.value, 10) : 0) || ((typeof config !== 'undefined' && config.boardSize) || 6);
+    const keys = Object.keys(EVENT_SELECT_IDS);
+    const dist = {};
+    keys.forEach(k => { dist[k] = 0; });
     for (let i = 0; i < cap; i++) {
-      const picked = keys[Math.floor(Math.random() * keys.length)];
+      const avail = keys.filter(k => dist[k] < getEventCapForBoard(k, n));
+      if (avail.length === 0) break;
+      const picked = avail[Math.floor(Math.random() * avail.length)];
       dist[picked] += 1;
     }
     return dist;
@@ -3409,12 +3530,14 @@
     const size = sizeSel ? parseInt(sizeSel.value, 10) : ((typeof config !== 'undefined' && config.boardSize) || 6);
     const maxAllowed = getMaxEventsForBoardSize(size);
     const resetVal = maxAllowed >= 4 ? 1 : 0;
-    syncAllEventSelects(size, {
+    const resetCounts = reduceEventCountsToMax({
       boost: resetVal,
       storm: resetVal,
       oasis: resetVal,
-      swap: resetVal
-    });
+      swap: resetVal,
+      timemachine: isProUser() ? 1 : 0
+    }, size, null);
+    syncAllEventSelects(size, resetCounts);
     updateEventCountText(tempLang);
   }
 
@@ -3423,7 +3546,7 @@
     const sizeSel = document.getElementById('boardSizeSelect');
     const size = sizeSel ? parseInt(sizeSel.value, 10) : ((typeof config !== 'undefined' && config.boardSize) || 6);
     const maxAllowed = getMaxEventsForBoardSize(size);
-    const dist = buildRandomEventsUpToMax(maxAllowed);
+    const dist = buildRandomEventsUpToMax(maxAllowed, size);
     syncAllEventSelects(size, dist);
     updateEventCountText(tempLang);
   }
@@ -4024,16 +4147,31 @@
     if (i18nRow.parentElement !== container) {
       container.appendChild(i18nRow);
     }
+
+    // 순서: 계산 결과 직접 맞히기(+오답 패널티) / 점선 / 1등 결정 시 종료 / 점선 / 정확히 도착
+    const getRuleDivider = (id) => {
+      let el = document.getElementById(id);
+      if (!el) {
+        el = document.createElement('div');
+        el.id = id;
+        el.className = 'rule-divider';
+      }
+      return el;
+    };
+    const ruleDivider1 = getRuleDivider('ruleDivider1');
+    const ruleDivider2 = getRuleDivider('ruleDivider2');
+
     if (quizRow && quizRow.parentElement === container) {
-      container.insertBefore(i18nRow, quizRow);
+      let anchor = quizRow;
       if (penaltyRow && penaltyRow.parentElement === container) {
         quizRow.insertAdjacentElement('afterend', penaltyRow);
+        anchor = penaltyRow;
       }
-    }
-    if (exactRow && exactRow.parentElement === container) {
-      const afterQuizAnchor = (penaltyRow && penaltyRow.parentElement === container) ? penaltyRow : quizRow;
-      if (afterQuizAnchor) {
-        afterQuizAnchor.insertAdjacentElement('afterend', exactRow);
+      anchor.insertAdjacentElement('afterend', ruleDivider1);
+      ruleDivider1.insertAdjacentElement('afterend', i18nRow);
+      i18nRow.insertAdjacentElement('afterend', ruleDivider2);
+      if (exactRow && exactRow.parentElement === container) {
+        ruleDivider2.insertAdjacentElement('afterend', exactRow);
       }
     }
   }
@@ -4271,35 +4409,98 @@
     return n * 3;
   }
 
-  function populateEventSelectOptions(selectEl, maxCount, selectedValue) {
+  // 이벤트 종류 (타임머신 포함)
+  const EVENT_KEYS = ['boost', 'storm', 'oasis', 'swap', 'timemachine'];
+
+    // 유료 버전 = 광고 제거 구매와 같은 키 사용
+  // ★ 테스트용: true = 항상 유료 버전으로 동작 / 출시 전 반드시 false로 되돌릴 것
+  const TEST_FORCE_PRO = true;
+  function isProUser() {
+    return TEST_FORCE_PRO || isNoAdsUser();
+  }
+
+  // 유료 버전 기준 이벤트별 최대 개수 (x = 보드 한 변)
+  function getEventPaidCap(type, size) {
+    const n = parseInt(size, 10) || 6;
+    if (type === 'boost' || type === 'storm') return n * 3;
+    if (type === 'oasis' || type === 'swap') return n * 2;
+    if (type === 'timemachine') return 3;
+    return 0;
+  }
+
+  // 현재 사용자(무료/유료)가 실제로 선택할 수 있는 이벤트별 최대 개수
+  function getEventCapForBoard(type, size) {
+    const n = parseInt(size, 10) || 6;
+    const pro = isProUser();
+    let cap = 0;
+    if (type === 'boost' || type === 'storm') cap = pro ? n * 3 : Math.round(n * 1.5);
+    else if (type === 'oasis' || type === 'swap') cap = n * 2;
+    else if (type === 'timemachine') cap = pro ? 3 : 0;
+    return Math.min(cap, getMaxEventsForBoardSize(n));
+  }
+
+  function clampEventCountsToCaps(counts, size) {
+    const out = {};
+    EVENT_KEYS.forEach(k => {
+      const v = Math.max(0, parseInt((counts || {})[k], 10) || 0);
+      out[k] = Math.min(v, getEventCapForBoard(k, size));
+    });
+    return out;
+  }
+
+  // 이벤트별 상한을 적용한 뒤, 전체 최대를 넘으면 keepKey(마지막으로 선택한 이벤트)는 유지하고
+  // 나머지 이벤트를 1개씩 랜덤으로 줄여 전체 최대에 맞춤 (keepKey가 없으면 모든 이벤트 대상)
+  function reduceEventCountsToMax(counts, size, keepKey) {
+    const n = parseInt(size, 10) || 6;
+    const out = clampEventCountsToCaps(counts, n);
+    const maxAllowed = getMaxEventsForBoardSize(n);
+    let total = EVENT_KEYS.reduce((a, k) => a + out[k], 0);
+    while (total > maxAllowed) {
+      const cands = EVENT_KEYS.filter(k => k !== keepKey && out[k] > 0);
+      if (cands.length === 0) {
+        if (keepKey && out[keepKey] > 0) { out[keepKey] -= 1; total -= 1; continue; }
+        break;
+      }
+      const k = cands[Math.floor(Math.random() * cands.length)];
+      out[k] -= 1;
+      total -= 1;
+    }
+    return out;
+  }
+
+  function populateEventSelectOptions(selectEl, type, size, selectedValue) {
     if (!selectEl) return;
-    const cap = Math.max(0, parseInt(maxCount, 10) || 0);
+    const paidCap = getEventPaidCap(type, size);
+    const cap = getEventCapForBoard(type, size);
     selectEl.innerHTML = '';
-    for (let i = 0; i <= cap; i++) {
+    for (let i = 0; i <= paidCap; i++) {
       const opt = document.createElement('option');
       opt.value = String(i);
-      opt.textContent = `${i}`;
+      if (i > cap) {
+        opt.disabled = true;
+        opt.textContent = `${i} 🔒`;
+      } else {
+        opt.textContent = `${i}`;
+      }
       selectEl.appendChild(opt);
     }
     const safeVal = Math.max(0, Math.min(cap, parseInt(selectedValue, 10) || 0));
     selectEl.value = String(safeVal);
-    selectEl.style.width = '30%';
-    selectEl.style.maxWidth = '30%';
-    selectEl.style.flex = '0 0 30%';
+    if (type !== 'timemachine') {
+      selectEl.style.width = '30%';
+      selectEl.style.maxWidth = '30%';
+      selectEl.style.flex = '0 0 30%';
+    }
   }
 
-  function syncAllEventSelects(maxCount, countsObj) {
-    const cap = getMaxEventsForBoardSize(maxCount);
-    Object.keys(EVENT_SELECT_IDS).forEach(key => {
+  function syncAllEventSelects(size, countsObj) {
+    const n = parseInt(size, 10) || 6;
+    const safe = clampEventCountsToCaps(countsObj || {}, n);
+    EVENT_KEYS.forEach(key => {
       const el = document.getElementById(EVENT_SELECT_IDS[key]);
-      populateEventSelectOptions(el, cap, countsObj ? countsObj[key] : 0);
+      populateEventSelectOptions(el, key, n, safe[key]);
     });
-    prevEventCounts = {
-      boost: parseInt((document.getElementById(EVENT_SELECT_IDS.boost) || {}).value || '0', 10),
-      storm: parseInt((document.getElementById(EVENT_SELECT_IDS.storm) || {}).value || '0', 10),
-      oasis: parseInt((document.getElementById(EVENT_SELECT_IDS.oasis) || {}).value || '0', 10),
-      swap:  parseInt((document.getElementById(EVENT_SELECT_IDS.swap)  || {}).value || '0', 10)
-    };
+    prevEventCounts = getCurrentEventCountsFromUI();
   }
 
   function getSelectedEventsTotal() {
@@ -4310,12 +4511,11 @@
   }
 
   function getCurrentEventCountsFromUI() {
-    return {
-      boost: parseInt((document.getElementById(EVENT_SELECT_IDS.boost) || {}).value || '0', 10),
-      storm: parseInt((document.getElementById(EVENT_SELECT_IDS.storm) || {}).value || '0', 10),
-      oasis: parseInt((document.getElementById(EVENT_SELECT_IDS.oasis) || {}).value || '0', 10),
-      swap:  parseInt((document.getElementById(EVENT_SELECT_IDS.swap)  || {}).value || '0', 10)
-    };
+    const out = {};
+    EVENT_KEYS.forEach(k => {
+      out[k] = parseInt((document.getElementById(EVENT_SELECT_IDS[k]) || {}).value || '0', 10) || 0;
+    });
+    return out;
   }
 
   function onEventDropdownChange(changedKey) {
@@ -4325,8 +4525,9 @@
     const total = getSelectedEventsTotal();
 
     if (total > maxAllowed) {
-      const autoRandomDist = buildRandomEventsUpToMax(maxAllowed);
-      syncAllEventSelects(size, autoRandomDist);
+      // 마지막으로 선택한 이벤트 개수는 유지하고, 다른 이벤트를 랜덤으로 줄여 최대치에 맞춤
+      const reduced = reduceEventCountsToMax(getCurrentEventCountsFromUI(), size, changedKey);
+      syncAllEventSelects(size, reduced);
       updateEventCountText(tempLang);
       return;
     }
@@ -5274,13 +5475,13 @@
 
   let config = {
     lang: initialLang, playerMode: '2', boardSize: 6,
-    eventCounts: { boost: 1, storm: 1, oasis: 1, swap: 1 },
-    eventCount: 4,
+    eventCounts: { boost: 1, storm: 1, oasis: 1, swap: 1, timemachine: 1 },
+    eventCount: 5,
     mathMode: 'add',
     gugudanDans: [],
     die1RangeKeys: ['1~5'],
     die2RangeKeys: ['1~5'],
-    allowNegative: false, exactGoal: false, quizMode: false, wrongPenalty: 1,
+    allowNegative: false, exactGoal: false, quizMode: true, wrongPenalty: 1,
     endOnFirstWinner: false
   };
   tempLang = config.lang;
@@ -5363,7 +5564,7 @@
       } else {
         becomeRollDiceButton();
       }
-    }, 240);
+    }, 192);
   }
 
   function openSettings() {
@@ -5396,8 +5597,8 @@
     document.getElementById('playerModeSelect').value = config.playerMode;
     document.getElementById('boardSizeSelect').value = config.boardSize;
 
-    const baseCounts = config.eventCounts || { boost: 1, storm: 1, oasis: 1, swap: 1 };
-    syncAllEventSelects(config.boardSize, baseCounts);
+    const baseCounts = config.eventCounts || { boost: 1, storm: 1, oasis: 1, swap: 1, timemachine: 1 };
+    syncAllEventSelects(config.boardSize, reduceEventCountsToMax(baseCounts, config.boardSize, null));
     onBoardSizeChange(tempLang);
     document.getElementById('mathModeSelect').value = config.mathMode;
 
@@ -5434,12 +5635,8 @@
 
   function onBoardSizeChange(langOverride) {
     const size = parseInt(document.getElementById('boardSizeSelect').value, 10);
-    const maxAllowed = getMaxEventsForBoardSize(size);
-    let curCounts = getCurrentEventCountsFromUI();
-    const sumCur = Object.values(curCounts).reduce((a, b) => a + (parseInt(b, 10) || 0), 0);
-    if (sumCur > maxAllowed) {
-      curCounts = buildRandomEventsUpToMax(maxAllowed);
-    }
+    // 새 보드의 이벤트별 상한으로 먼저 낮춘 뒤, 전체 최대를 넘으면 모든 이벤트에서 1개씩 랜덤으로 줄임
+    const curCounts = reduceEventCountsToMax(getCurrentEventCountsFromUI(), size, null);
     syncAllEventSelects(size, curCounts);
 
     updateEventCountText(langOverride);
@@ -6199,8 +6396,8 @@
     const maxAllowed = getMaxEventsForBoardSize(config.boardSize);
     let chosenCounts = getCurrentEventCountsFromUI();
     const totalChosen = Object.values(chosenCounts).reduce((a, b) => a + (parseInt(b, 10) || 0), 0);
+    chosenCounts = reduceEventCountsToMax(chosenCounts, config.boardSize, null);
     if (totalChosen > maxAllowed) {
-      chosenCounts = buildRandomEventsUpToMax(maxAllowed);
       syncAllEventSelects(config.boardSize, chosenCounts);
       updateEventCountText(config.lang);
     }
@@ -6217,7 +6414,7 @@
     }
 
     config.eventCounts = chosenCounts;
-    config.eventCount = chosenCounts.boost + chosenCounts.storm + chosenCounts.oasis + chosenCounts.swap;
+    config.eventCount = EVENT_KEYS.reduce((a, k) => a + (chosenCounts[k] || 0), 0);
 
     config.mathMode = chosenMathMode;
     config.allowNegative = document.getElementById('allowNegativeCheck').checked;
@@ -6346,6 +6543,8 @@
       turnPhase = 'ROLL';
       quizPromptAnnounced = false;
       rollPromptAnnounced = false;
+      players.forEach(pl => { pl.tmRewinding = false; });
+      resetAllTrails();
 
       applyStaticTranslations();
       scaleTopHeaderButtonsFont(0.7);
@@ -6386,10 +6585,12 @@
     const size = config.boardSize;
     const goal = size * size;
     const maxAllowed = getMaxEventsForBoardSize(size);
-    const counts = config.eventCounts || { boost: 1, storm: 1, oasis: 1, swap: 1 };
+    const counts = reduceEventCountsToMax(config.eventCounts || { boost: 1, storm: 1, oasis: 1, swap: 1, timemachine: 1 }, size, null);
 
     const pool = [];
-    ['boost', 'storm', 'oasis', 'swap'].forEach(type => {
+    EVENT_KEYS.forEach(type => {
+      // 타임머신은 혼자 기록 도전 모드에는 배치하지 않음
+      if (type === 'timemachine' && config.playerMode === 'solo_free') return;
       const cnt = Math.max(0, parseInt(counts[type], 10) || 0);
       for (let k = 0; k < cnt; k++) pool.push(type);
     });
@@ -6521,7 +6722,7 @@
         } else if (cellNum === goal) {
           innerHTML += `<div class="cell-goal-art">${getPyramidSVG()}</div>`;
         } else if (eventsMap[cellNum]) {
-          const iconMap = { boost: '🚀', storm: '🌪️', oasis: '⛺', swap: '🔄' };
+          const iconMap = { boost: '🚀', storm: '🌪️', oasis: '⛺', swap: '🔄', timemachine: '⏳' };
           const hideRocket = eventsMap[cellNum].type === 'boost' && suppressedRocketCells.has(cellNum);
           const evIcon = hideRocket ? '' : iconMap[eventsMap[cellNum].type];
           innerHTML += `<div class="cell-event-icon">${evIcon}</div>`;
@@ -6625,6 +6826,7 @@
           span.style.transform = 'translate(-50%, -50%)';
         }
         span.innerHTML = getCamelSVG(CAMEL_PALETTE[p.colorIdx], tokenSize);
+        if (p.tmRewinding) span.style.visibility = 'hidden';
         wrap.appendChild(span);
       });
     });
@@ -7186,6 +7388,8 @@
     const p = players[currentTurnIdx];
     if (!p) return;
     p.turns = (p.turns || 0) + 1;
+    p.trail = [{ pos: p.pos }];
+    p.trailOasis = false;
     renderPlayers();
 
     turnPhase = 'BUSY';
@@ -7570,6 +7774,7 @@
 
     playerObj.pos = targetPos;
     playerObj.arrivalOrder = arrivalCounter++;
+    recordTrail(playerObj, 'rocket');
     suppressedRocketCells.delete(launchCellNum);
     buildBoardGrid();
     renderPlayers();
@@ -7603,6 +7808,7 @@
           if (playerObj.pos < goal) {
             playerObj.pos++;
             playerObj.arrivalOrder = arrivalCounter++;
+            recordTrail(playerObj, 'storm');
             renderPlayers();
             setSpinState(true);
             await sleep(stepDelay);
@@ -7616,6 +7822,7 @@
           if (playerObj.pos > 1) {
             playerObj.pos--;
             playerObj.arrivalOrder = arrivalCounter++;
+            recordTrail(playerObj, 'storm');
             renderPlayers();
             setSpinState(true);
             await sleep(stepDelay);
@@ -7647,13 +7854,13 @@
       for (let s = 0; s < steps; s++) {
         if (sessionAtStart !== gameSessionId) return;
         if (p.pos < goal) {
-          p.pos++; p.arrivalOrder = arrivalCounter++; sfxHop(); renderPlayers(); hopToken(p.id); await sleep(200);
+          p.pos++; p.arrivalOrder = arrivalCounter++; recordTrail(p, 'hop'); sfxHop(); renderPlayers(); hopToken(p.id); await sleep(200);
         } else if (config.exactGoal) {
           const remain = steps - s;
           announce(L.bounceMsg(remain), true, false);
           for (let b = 0; b < remain; b++) {
             if (sessionAtStart !== gameSessionId) return;
-            if (p.pos > 1) { p.pos--; p.arrivalOrder = arrivalCounter++; sfxHop(); renderPlayers(); hopToken(p.id); await sleep(200); }
+            if (p.pos > 1) { p.pos--; p.arrivalOrder = arrivalCounter++; recordTrail(p, 'hop'); sfxHop(); renderPlayers(); hopToken(p.id); await sleep(200); }
           }
           break;
         } else break;
@@ -7662,7 +7869,7 @@
       const backSteps = Math.abs(steps);
       for (let s = 0; s < backSteps; s++) {
         if (sessionAtStart !== gameSessionId) return;
-        if (p.pos > 1) { p.pos--; p.arrivalOrder = arrivalCounter++; sfxHop(); renderPlayers(); hopToken(p.id); await sleep(200); }
+        if (p.pos > 1) { p.pos--; p.arrivalOrder = arrivalCounter++; recordTrail(p, 'hop'); sfxHop(); renderPlayers(); hopToken(p.id); await sleep(200); }
       }
     }
 
@@ -7750,7 +7957,9 @@
       playerA.pos += dirA; playerB.pos += dirB; playerA.arrivalOrder = arrivalCounter++;
       sfxHop(); renderPlayers(); hopToken(playerA.id); hopToken(playerB.id); await sleep(stepDelay);
     }
-    playerA.pos = startB; playerB.pos = startA; playerA.arrivalOrder = arrivalCounter++; renderPlayers();
+    playerA.pos = startB; playerB.pos = startA; playerA.arrivalOrder = arrivalCounter++;
+    recordTrail(playerA, 'swap'); recordTrail(playerB, 'swap');
+    renderPlayers();
   }
 
   async function triggerEventImmediately(p, ev, chainDepth = 1, eventCellPos = null) {
@@ -7787,7 +7996,7 @@
         showBigPopup('⛺', L.evOasisTitle, L.evOasisSoloBadge, phrase, 2500, () => nextTurn());
         return;
       }
-      p.skip = true; renderPlayers(); sfxBad();
+      p.skip = true; p.trailOasis = true; renderPlayers(); sfxBad();
       announce(phrase, true, false);
       showBigPopup('⛺', L.evOasisTitle, L.evOasisBadge, phrase, 2500, () => nextTurn());
     } else if (ev.type === 'swap') {
@@ -7823,7 +8032,308 @@
         }
         nextTurn();
       });
+    } else if (ev.type === 'timemachine') {
+      await handleTimeMachineEvent(p, sessionAtStart);
     }
+  }
+
+  // =====================================================================
+  // 타임머신: 모든 낙타가 각자 직전 주사위를 굴리기 전 위치로 왔던 길을 되돌아감
+  // =====================================================================
+  // 낙타별 이동 기록: trail[0] = 마지막 주사위 굴리기 전 위치, 이후 {pos, mode}
+  function recordTrail(pl, mode) {
+    if (!pl) return;
+    if (!Array.isArray(pl.trail) || pl.trail.length === 0) pl.trail = [{ pos: pl.pos }];
+    const last = pl.trail[pl.trail.length - 1];
+    if (last.pos === pl.pos) return;
+    pl.trail.push({ pos: pl.pos, mode: mode || 'hop' });
+  }
+
+  function resetAllTrails() {
+    players.forEach(pl => {
+      pl.trail = [{ pos: pl.pos }];
+      pl.trailOasis = false;
+    });
+  }
+
+  async function sfxRewind(durationSec = 2.6) {
+    try {
+      const ctx = await resumeAudioContextSafe();
+      if (!ctx || ctx.state !== 'running') return;
+      const dur = Math.max(0.5, Math.min(4, Number(durationSec) || 2.6));
+      const now = ctx.currentTime;
+
+      const osc = ctx.createOscillator();
+      osc.type = 'sawtooth';
+      osc.frequency.setValueAtTime(1300, now);
+      osc.frequency.exponentialRampToValueAtTime(170, now + dur);
+
+      const lfo = ctx.createOscillator();
+      lfo.type = 'sine';
+      lfo.frequency.setValueAtTime(13, now);
+      const lfoGain = ctx.createGain();
+      lfoGain.gain.setValueAtTime(70, now);
+      lfo.connect(lfoGain);
+      lfoGain.connect(osc.frequency);
+
+      const filter = ctx.createBiquadFilter();
+      filter.type = 'lowpass';
+      filter.frequency.setValueAtTime(2200, now);
+
+      const gain = ctx.createGain();
+      gain.gain.setValueAtTime(0.001, now);
+      gain.gain.linearRampToValueAtTime(0.08, now + 0.12);
+      gain.gain.setValueAtTime(0.08, now + dur * 0.8);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + dur);
+
+      osc.connect(filter);
+      filter.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(now);
+      lfo.start(now);
+      osc.stop(now + dur + 0.05);
+      lfo.stop(now + dur + 0.05);
+    } catch (e) {}
+  }
+
+  function startTimeMachineFilmEffect() {
+    document.body.classList.add('tm-rewinding');
+    if (!document.getElementById('tmFilmOverlay')) {
+      const ov = document.createElement('div');
+      ov.id = 'tmFilmOverlay';
+      ov.innerHTML = '<span class="tm-film-badge">⏪</span>';
+      document.body.appendChild(ov);
+    }
+  }
+
+  function stopTimeMachineFilmEffect() {
+    document.body.classList.remove('tm-rewinding');
+    const ov = document.getElementById('tmFilmOverlay');
+    if (ov) ov.remove();
+  }
+
+  // 발동한 낙타의 현재 순위와 되감기 후 예상 순위
+  function computeTimeMachineRanks(p) {
+    const active = players.filter(x => !x.rank);
+    const posAfter = x => (Array.isArray(x.trail) && x.trail.length > 0) ? x.trail[0].pos : x.pos;
+    const rankBy = getPos => 1 + active.filter(o => o.id !== p.id && getPos(o) > getPos(p)).length;
+    return { current: rankBy(x => x.pos), after: rankBy(posAfter) };
+  }
+
+  // [실행]/[안 함] 선택 팝업. AI는 순위가 나아지면 실행
+  function askTimeMachineChoice(p, sessionAtStart) {
+    return new Promise(resolve => {
+      const L = t();
+      let overlay = document.getElementById('tmChoiceModal');
+      if (!overlay) {
+        overlay = document.createElement('div');
+        overlay.className = 'overlay';
+        overlay.id = 'tmChoiceModal';
+        overlay.innerHTML = `
+          <div class="modal-card big-popup">
+            <div style="font-size:46px;">⏳</div>
+            <h2 class="modal-title" id="tmChoiceTitle" style="margin-top:4px;"></h2>
+            <p class="popup-msg" id="tmChoiceMsg" style="font-size:16px; margin:6px 0 0;"></p>
+            <div class="tm-choice-actions">
+              <button type="button" class="action-btn" id="tmChoiceRunBtn"></button>
+              <button type="button" class="action-btn secondary" id="tmChoiceSkipBtn"></button>
+            </div>
+          </div>
+        `;
+        document.body.appendChild(overlay);
+      }
+      const runBtn = document.getElementById('tmChoiceRunBtn');
+      const skipBtn = document.getElementById('tmChoiceSkipBtn');
+      document.getElementById('tmChoiceTitle').textContent = L.evTimeMachineTitle;
+      document.getElementById('tmChoiceMsg').innerText = p.isAI
+        ? `${L.tmAsk(p.name)}\n${L.tmAiThinking(p.name)}`
+        : L.tmAsk(p.name);
+      runBtn.textContent = L.tmRun;
+      skipBtn.textContent = L.tmSkip;
+
+      let done = false;
+      const finish = (choice) => {
+        if (done) return;
+        done = true;
+        runBtn.onclick = null;
+        skipBtn.onclick = null;
+        overlay.classList.remove('show');
+        resolve(choice);
+      };
+
+      overlay.classList.add('show');
+
+      if (p.isAI) {
+        runBtn.disabled = true;
+        skipBtn.disabled = true;
+        (async () => {
+          await waitForTTSFinish();
+          await sleep(900);
+          if (sessionAtStart !== gameSessionId) return;
+          const r = computeTimeMachineRanks(p);
+          const choice = r.after < r.current;
+          const btn = choice ? runBtn : skipBtn;
+          btn.classList.add('ai-btn-pressed');
+          sfxClick();
+          await sleep(450);
+          btn.classList.remove('ai-btn-pressed');
+          if (sessionAtStart !== gameSessionId) return;
+          finish(choice);
+        })();
+      } else {
+        runBtn.disabled = false;
+        skipBtn.disabled = false;
+        runBtn.onclick = () => { sfxClick(); clearTTSQueue(); finish(true); };
+        skipBtn.onclick = () => { sfxClick(); clearTTSQueue(); finish(false); };
+      }
+    });
+  }
+
+  // 필름을 거꾸로 돌리듯 모든 낙타가 같은 시간 동안 왔던 길 그대로 되돌아감
+  async function runTimeMachineRewind(sessionAtStart) {
+    const L = t();
+    const TOTAL_MS = 2600;
+    const rewinders = players.filter(x => !x.rank && Array.isArray(x.trail) && x.trail.length > 1);
+
+    announce(L.tmRewindStart, true, false);
+    startTimeMachineFilmEffect();
+    sfxRewind(TOTAL_MS / 1000);
+    rewinders.forEach(x => { x.tmRewinding = true; });
+    renderPlayers();
+
+    const grid = document.getElementById('boardGrid');
+    const gridWidth = grid ? (grid.clientWidth || 320) : 320;
+    const cellPx = gridWidth / config.boardSize;
+    const tokenSize = Math.round(cellPx * 0.92);
+    const rocketFontPx = Math.max(24, Math.round(cellPx * 0.85));
+    const UNIT = { hop: 1, storm: 1, rocket: 5 };
+
+    const plans = rewinders.map(x => {
+      const legs = [];
+      for (let i = x.trail.length - 1; i >= 1; i--) {
+        const fromCell = x.trail[i].pos;
+        const toCell = x.trail[i - 1].pos;
+        const mode = x.trail[i].mode || 'hop';
+        const a = getCellCenterViewportCoords(fromCell);
+        const b = getCellCenterViewportCoords(toCell);
+        const units = mode === 'swap'
+          ? Math.max(2, Math.abs(fromCell - toCell) * 0.35)
+          : (UNIT[mode] || 1);
+        let ctrl = null;
+        if (mode === 'rocket') {
+          const dist = Math.hypot(b.x - a.x, b.y - a.y);
+          const lift = Math.max(36, Math.min(115, dist * 0.32 + 28));
+          ctrl = { x: (a.x + b.x) * 0.5, y: Math.min(a.y, b.y) - lift };
+        }
+        legs.push({ a, b, mode, units, ctrl });
+      }
+      const totalUnits = legs.reduce((sum, l) => sum + l.units, 0) || 1;
+      const flyer = document.createElement('div');
+      flyer.className = 'rocket-flight-overlay tm-rewind-flyer';
+      flyer.innerHTML = `
+        <span class="rocket-flight-stack">
+          <span class="rocket-flight-ship" style="font-size:${rocketFontPx}px; visibility:hidden;">🚀</span>
+          <span class="rocket-flight-camel">${getCamelSVG(CAMEL_PALETTE[x.colorIdx], tokenSize)}</span>
+        </span>
+      `;
+      const startPt = legs.length ? legs[0].a : getCellCenterViewportCoords(x.pos);
+      flyer.style.left = `${startPt.x}px`;
+      flyer.style.top = `${startPt.y}px`;
+      document.body.appendChild(flyer);
+      return {
+        legs, totalUnits, flyer,
+        ship: flyer.querySelector('.rocket-flight-ship'),
+        camel: flyer.querySelector('.rocket-flight-camel')
+      };
+    });
+
+    const startTime = performance.now();
+    await new Promise(resolve => {
+      function frame(now) {
+        if (sessionAtStart !== gameSessionId) { resolve(); return; }
+        const tNorm = Math.min(1, Math.max(0, (now - startTime) / TOTAL_MS));
+        plans.forEach(pl => {
+          if (pl.legs.length === 0) return;
+          let target = tNorm * pl.totalUnits;
+          let leg = pl.legs[pl.legs.length - 1];
+          let u = 1;
+          for (const l of pl.legs) {
+            if (target <= l.units) { leg = l; u = l.units > 0 ? target / l.units : 1; break; }
+            target -= l.units;
+          }
+          let cx, cy;
+          let scale = 1;
+          let shipAngle = null;
+          let camelRot = 0;
+          if (leg.mode === 'rocket' && leg.ctrl) {
+            const iv = 1 - u;
+            cx = iv * iv * leg.a.x + 2 * iv * u * leg.ctrl.x + u * u * leg.b.x;
+            cy = iv * iv * leg.a.y + 2 * iv * u * leg.ctrl.y + u * u * leg.b.y;
+            const tx = 2 * iv * (leg.ctrl.x - leg.a.x) + 2 * u * (leg.b.x - leg.ctrl.x);
+            const ty = 2 * iv * (leg.ctrl.y - leg.a.y) + 2 * u * (leg.b.y - leg.ctrl.y);
+            shipAngle = (Math.atan2(ty, tx) * 180) / Math.PI + 38;
+            scale = 1 + 0.3 * Math.sin(Math.PI * u);
+          } else {
+            cx = leg.a.x + (leg.b.x - leg.a.x) * u;
+            cy = leg.a.y + (leg.b.y - leg.a.y) * u;
+            if (leg.mode === 'hop') cy -= Math.sin(Math.PI * u) * cellPx * 0.3;
+            else if (leg.mode === 'swap') cy -= Math.sin(Math.PI * u) * cellPx * 0.2;
+            else if (leg.mode === 'storm') camelRot = -360 * u;
+          }
+          pl.flyer.style.left = `${cx}px`;
+          pl.flyer.style.top = `${cy}px`;
+          pl.flyer.style.transform = `translate(-50%, -50%) scale(${scale.toFixed(4)})`;
+          if (shipAngle !== null) {
+            pl.ship.style.visibility = 'visible';
+            pl.ship.style.transform = `rotate(${shipAngle.toFixed(1)}deg)`;
+            pl.camel.style.top = '38%';
+          } else {
+            pl.ship.style.visibility = 'hidden';
+            pl.camel.style.top = '50%';
+          }
+          pl.camel.style.transform = `translate(-50%, -50%) rotate(${camelRot.toFixed(1)}deg)`;
+        });
+        if (tNorm < 1) requestAnimationFrame(frame);
+        else resolve();
+      }
+      requestAnimationFrame(frame);
+    });
+
+    plans.forEach(pl => pl.flyer.remove());
+    if (sessionAtStart !== gameSessionId) return;
+
+    rewinders.forEach(x => {
+      x.pos = x.trail[0].pos;
+      x.arrivalOrder = arrivalCounter++;
+      if (x.trailOasis && x.skip) x.skip = false;
+      x.tmRewinding = false;
+    });
+    resetAllTrails();
+    renderPlayers();
+    stopTimeMachineFilmEffect();
+    sfxGood();
+    announce(L.tmRewindDone, true, false);
+    await sleep(600);
+    await waitForTTSFinish();
+  }
+
+  async function handleTimeMachineEvent(p, sessionAtStart) {
+    const L = t();
+    sfxGood();
+    announce(`${L.tmFound(p.name)} ${L.tmAsk(p.name)}`, true, false);
+    const useIt = await askTimeMachineChoice(p, sessionAtStart);
+    if (sessionAtStart !== gameSessionId) return;
+    if (!useIt) {
+      announce(L.tmSkipped(p.name), true, false);
+      await sleep(500);
+      await waitForTTSFinish();
+      if (sessionAtStart !== gameSessionId) return;
+      nextTurn();
+      return;
+    }
+    await runTimeMachineRewind(sessionAtStart);
+    if (sessionAtStart !== gameSessionId) return;
+    nextTurn();
   }
 
   function nextTurn() {
