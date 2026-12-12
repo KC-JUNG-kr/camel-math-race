@@ -4413,8 +4413,10 @@
   const EVENT_KEYS = ['boost', 'storm', 'oasis', 'swap', 'timemachine'];
 
   // 유료 버전 = 광고 제거 구매와 같은 키 사용
+  // ★ 테스트용: true = 항상 유료 버전으로 동작 / 출시 전 반드시 false로 되돌릴 것
+  const TEST_FORCE_PRO = true;
   function isProUser() {
-    return isNoAdsUser();
+    return TEST_FORCE_PRO || isNoAdsUser();
   }
 
   // 유료 버전 기준 이벤트별 최대 개수 (x = 보드 한 변)
