@@ -2184,7 +2184,7 @@
       evSwapNoTarget: '자리를 바꿀 낙타가 없습니다!',
       evTimeMachineTitle: '타임머신!',
       tmFound: (name) => `${name} 님이 타임머신을 발견했습니다!`,
-      tmAsk: (name) => `${name} 님, 타임머신을 작동할까요? 모든 낙타가 직전 주사위를 굴리기 전 자리로 돌아갑니다.`,
+      tmAsk: (name) => '타임머신을 작동할까요? 모든 낙타가 직전 주사위를 굴리기 전으로 돌아갑니다.',
       tmRun: '실행',
       tmSkip: '안 함',
       tmAiThinking: (name) => `🤖 ${name} 고민 중...`,
@@ -2384,7 +2384,7 @@
       evSwapNoTarget: 'There are no camels to swap with!',
       evTimeMachineTitle: 'Time Machine!',
       tmFound: (name) => `${name} found a time machine!`,
-      tmAsk: (name) => `${name}, use the time machine? Every camel goes back to where it was before its last dice roll.`,
+      tmAsk: (name) => 'Use the time machine? All camels go back to before their last dice roll.',
       tmRun: 'Use',
       tmSkip: 'Skip',
       tmAiThinking: (name) => `🤖 ${name} is thinking...`,
@@ -2584,7 +2584,7 @@
       evSwapNoTarget: '¡No hay camellos para intercambiar!',
       evTimeMachineTitle: '¡Máquina del Tiempo!',
       tmFound: (name) => `¡${name} encontró una máquina del tiempo!`,
-      tmAsk: (name) => `${name}, ¿usar la máquina del tiempo? Todos los camellos vuelven a donde estaban antes de su última tirada.`,
+      tmAsk: (name) => '¿Usar la máquina del tiempo? Todos los camellos vuelven a antes de su última tirada.',
       tmRun: 'Usar',
       tmSkip: 'No usar',
       tmAiThinking: (name) => `🤖 ${name} está pensando...`,
@@ -2784,7 +2784,7 @@
       evSwapNoTarget: 'Não há camelos para trocar!',
       evTimeMachineTitle: 'Máquina do Tempo!',
       tmFound: (name) => `${name} encontrou uma máquina do tempo!`,
-      tmAsk: (name) => `${name}, usar a máquina do tempo? Todos os camelos voltam para onde estavam antes da última rolagem.`,
+      tmAsk: (name) => 'Usar a máquina do tempo? Todos os camelos voltam para antes da última rolagem.',
       tmRun: 'Usar',
       tmSkip: 'Não usar',
       tmAiThinking: (name) => `🤖 ${name} está pensando...`,
@@ -2984,7 +2984,7 @@
       evSwapNoTarget: '場所を入れ替えるラクダがいません！',
       evTimeMachineTitle: 'タイムマシン！',
       tmFound: (name) => `${name}さんがタイムマシンを見つけました！`,
-      tmAsk: (name) => `${name}さん、タイムマシンを使いますか？すべてのラクダが直前にサイコロを振る前の場所に戻ります。`,
+      tmAsk: (name) => 'タイムマシンを使いますか？すべてのラクダが直前にサイコロを振る前に戻ります。',
       tmRun: '使う',
       tmSkip: '使わない',
       tmAiThinking: (name) => `🤖 ${name} 考え中...`,
@@ -4412,11 +4412,9 @@
   // 이벤트 종류 (타임머신 포함)
   const EVENT_KEYS = ['boost', 'storm', 'oasis', 'swap', 'timemachine'];
 
-    // 유료 버전 = 광고 제거 구매와 같은 키 사용
-  // ★ 테스트용: true = 항상 유료 버전으로 동작 / 출시 전 반드시 false로 되돌릴 것
-  const TEST_FORCE_PRO = true;
+  // 유료 버전 = 광고 제거 구매와 같은 키 사용
   function isProUser() {
-    return TEST_FORCE_PRO || isNoAdsUser();
+    return isNoAdsUser();
   }
 
   // 유료 버전 기준 이벤트별 최대 개수 (x = 보드 한 변)
