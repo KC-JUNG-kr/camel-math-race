@@ -5567,7 +5567,8 @@
     clearEventCycleTimer();
     eventCycleIdx = 0;
     buttonCycleMode = 'READY_ROLL';
-    applyButtonIconState(ROLL_DICE_ICON, false);
+    // 주사위 아이콘으로 바뀌어도 이동이 완전히 끝나 다음 차례(ROLL)가 될 때까지는 누를 수 없음
+    applyButtonIconState(ROLL_DICE_ICON, turnPhase !== 'ROLL');
   }
 
   function runOnceEventCycleThenBecomeRollButton() {
@@ -7042,7 +7043,7 @@
     }
 
     if (buttonCycleMode === 'READY_ROLL') {
-      applyButtonIconState(ROLL_DICE_ICON, false);
+      applyButtonIconState(ROLL_DICE_ICON, turnPhase !== 'ROLL');
       return;
     }
 
@@ -7306,16 +7307,11 @@
     if (!p) return;
     if (p.isAI && !fromAI) return;
     if (!p.isAI && fromAI) return;
-    if (turnPhase !== 'ROLL' && turnPhase !== 'CALC' && buttonCycleMode !== 'READY_ROLL') return;
+    // 낙타 이동·이벤트·팝업이 모두 끝나고 다음 차례가 시작된 상태(ROLL)에서만 주사위를 굴릴 수 있음
+    if (turnPhase !== 'ROLL') return;
 
     if (!fromAI) clearTTSQueue();
-    if (buttonCycleMode === 'READY_ROLL') {
-      turnPhase = 'ROLL';
-      rollDiceStep();
-      return;
-    }
-    if (turnPhase === 'ROLL') rollDiceStep();
-    else if (turnPhase === 'CALC') resolveOperationStep();
+    rollDiceStep();
   }
 
   function buildDiceFacesPopupHTML(nums) {
