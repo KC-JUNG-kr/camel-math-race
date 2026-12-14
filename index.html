@@ -8370,7 +8370,8 @@
       return;
     }
 
-    for (let i = 1; i <= total; i++) {
+    // 모든 낙타가 '쉼' 상태여도 멈추지 않도록 최대 두 바퀴 확인 (첫 바퀴에서 쉼 해제)
+    for (let i = 1; i <= total * 2; i++) {
       const candidateIdx = (currentTurnIdx + i) % total;
       const cand = players[candidateIdx];
       if (!cand || cand.rank) continue;
