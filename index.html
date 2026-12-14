@@ -1642,6 +1642,25 @@
     .start-ev-chip .ev-ico {
       font-size: 22px;
     }
+    /* 시작 화면 낙타 4마리: 서로 다른 높이·빠르기로 슬슬 점프 */
+    .start-camel-item {
+      transform-origin: 50% 100%;
+      animation: startCamelHop var(--hop-dur, 2.6s) var(--hop-delay, 0s) infinite;
+    }
+    .start-camel-item.c-far-left   { --hop-h: 7px;  --hop-dur: 2.6s; --hop-delay: 0.3s; }
+    .start-camel-item.c-far-right  { --hop-h: 9px;  --hop-dur: 3.1s; --hop-delay: 1.2s; }
+    .start-camel-item.c-near-left  { --hop-h: 14px; --hop-dur: 2.2s; --hop-delay: 0.7s; }
+    .start-camel-item.c-near-right { --hop-h: 11px; --hop-dur: 2.9s; --hop-delay: 1.8s; }
+    @keyframes startCamelHop {
+      0%   { transform: translateY(0) scale(1, 1); animation-timing-function: ease-out; }
+      18%  { transform: translateY(calc(-1 * var(--hop-h, 10px))) scale(0.98, 1.03); animation-timing-function: ease-in; }
+      34%  { transform: translateY(0) scale(1.04, 0.95); animation-timing-function: ease-out; }
+      42%  { transform: translateY(0) scale(1, 1); }
+      100% { transform: translateY(0) scale(1, 1); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .start-camel-item { animation: none; }
+    }
     body.tm-rewinding #app {
       filter: sepia(0.85) saturate(1.1) contrast(1.05);
     }
