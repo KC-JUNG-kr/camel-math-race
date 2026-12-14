@@ -6672,7 +6672,9 @@
         if (child === wrapper) return;
         const cs = window.getComputedStyle(child);
         if (cs.display === 'none' || cs.position === 'fixed' || cs.position === 'absolute') return;
-        siblingsH += child.offsetHeight || 0;
+        siblingsH += (child.offsetHeight || 0)
+          + (parseFloat(cs.marginTop) || 0)
+          + (parseFloat(cs.marginBottom) || 0);
         gapCount += 1;
       });
     }
@@ -6767,6 +6769,8 @@
     bar.style.overflow = 'hidden';
     // 칸 위로 튀어나온 순위/휴식/AI 배지가 잘리지 않도록 위쪽 여백 확보
     bar.style.paddingTop = '7px';
+    // 늘어난 여백만큼 위로 당겨서 보이는 간격과 보드 크기는 이전과 동일하게 유지
+    bar.style.marginTop = '-7px';
 
     const minChipW = Math.min(baseChipW, lastChipW);
     const isNarrowChip = minChipW < 96;
