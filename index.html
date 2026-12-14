@@ -6765,6 +6765,8 @@
     bar.style.gap = `${gapPx}px`;
     bar.style.boxSizing = 'border-box';
     bar.style.overflow = 'hidden';
+    // 칸 위로 튀어나온 순위/휴식/AI 배지가 잘리지 않도록 위쪽 여백 확보
+    bar.style.paddingTop = '7px';
 
     const minChipW = Math.min(baseChipW, lastChipW);
     const isNarrowChip = minChipW < 96;
