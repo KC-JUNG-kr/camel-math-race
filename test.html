@@ -1751,57 +1751,30 @@
       to   { left: 0;    transform: translate(-100%, -50%); }
     }
 
-    /* ===== 3D 보드 (원근 40°, 2D 그림은 세워서 표시) ===== */
+    /* ===== 3D 보드 (원근 40°) =====
+       보드 판만 기울이고, 낙타·아이콘·피라미드는 보드 위 별도 층(#boardSpriteLayer)에 세워서 그림
+       (브라우저 3D 앞뒤 계산을 쓰지 않아 아이폰 사파리에서도 깨지지 않음) */
     .board-wrapper {
+      position: relative;
       overflow: visible !important;
       perspective: 1500px;
       perspective-origin: 50% 0%;
     }
     #boardGrid {
       overflow: visible !important;
-      transform-style: preserve-3d;
       transform-origin: 50% 60%;
       transform: rotateX(40deg) scale(0.97);
       box-shadow: 0 10px 0 #6b4a1d, 0 26px 30px rgba(60, 30, 0, 0.45);
     }
-    #boardGrid .cell,
-    #boardGrid .tokens-wrap {
-      transform-style: preserve-3d;
-    }
-    #boardGrid .cell-event-icon {
-      position: absolute;
-      left: 50%;
-      top: 50%;
-      transform: translate(-50%, -88%) rotateX(-40deg);
-      transform-origin: 50% 100%;
-      opacity: 1;
-      filter: drop-shadow(0 3px 2px rgba(0, 0, 0, 0.35));
-    }
-    /* 자리바꿈 아이콘은 70% 크기 */
-    #boardGrid .cell-event-icon.ev-swap {
-      transform: translate(-50%, -88%) rotateX(-40deg) scale(0.7);
-    }
-    /* 모래폭풍만 동전처럼 회전 */
-    #boardGrid .cell-event-icon.ev-storm {
-      animation: boardCoinSpin 3s linear infinite;
-    }
-    @keyframes boardCoinSpin {
-      from { transform: translate(-50%, -88%) rotateX(-40deg) rotateY(0deg); }
-      to   { transform: translate(-50%, -88%) rotateX(-40deg) rotateY(360deg); }
-    }
+    /* 보드 판 안의 원래 아이콘은 위치 기준으로만 쓰고 화면에는 숨김 (세운 그림은 별도 층에 그림) */
+    #boardGrid .cell-event-icon,
     #boardGrid .cell-goal-art {
-      inset: auto;
-      left: 50%;
-      top: 50%;
-      width: 100%;
-      height: 100%;
-      transform: translate(-50%, -78%) rotateX(-40deg) scale(1.15);
-      transform-origin: 50% 100%;
+      visibility: hidden;
     }
     #boardGrid .stand-shadow {
       position: absolute;
       left: 50%;
-      top: 50%;
+      top: 58%;
       width: 56%;
       height: 22%;
       transform: translate(-50%, -50%);
@@ -1809,16 +1782,61 @@
       pointer-events: none;
       z-index: 1;
     }
-    #boardGrid .camel-token {
+    #boardSpriteLayer {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 6;
+      overflow: visible;
+    }
+    #boardSpriteLayer .board-sprite {
+      position: absolute;
+      line-height: 1;
+      transform: translate(-50%, -100%);
       transform-origin: 50% 100%;
+      filter: drop-shadow(0 3px 2px rgba(0, 0, 0, 0.35));
+      white-space: nowrap;
     }
-    #boardGrid .camel-token.hop {
-      animation: camelHop3d 0.22s ease;
+    #boardSpriteLayer .board-sprite svg {
+      display: block;
+      width: 100%;
+      height: 100%;
     }
-    @keyframes camelHop3d {
-      0%   { transform: translate(calc(-50% + var(--tx, 0px)), calc(-92% + var(--ty, 0px))) rotateX(-40deg) scale(var(--tsc, 1.05)); }
-      50%  { transform: translate(calc(-50% + var(--tx, 0px)), calc(-92% + var(--ty, 0px) - 9px)) rotateX(-40deg) scale(calc(var(--tsc, 1.05) * 1.12)); }
-      100% { transform: translate(calc(-50% + var(--tx, 0px)), calc(-92% + var(--ty, 0px))) rotateX(-40deg) scale(var(--tsc, 1.05)); }
+    /* 모래폭풍만 동전처럼 회전 */
+    #boardSpriteLayer .board-sprite.ev-storm {
+      animation: boardCoinSpin 3s linear infinite;
+    }
+    @keyframes boardCoinSpin {
+      from { transform: translate(-50%, -100%) perspective(240px) rotateY(0deg); }
+      to   { transform: translate(-50%, -100%) perspective(240px) rotateY(360deg); }
+    }
+    /* 세워진 낙타 */
+    #boardSpriteLayer .camel-token {
+      transform: translate(-50%, -100%) scale(var(--tsc, 1));
+      transform-origin: 50% 100%;
+      transition: none;
+    }
+    #boardSpriteLayer .camel-token::before {
+      content: '';
+      position: absolute;
+      left: 50%;
+      bottom: -3px;
+      width: 70%;
+      height: 9px;
+      transform: translateX(-50%);
+      background: radial-gradient(ellipse, rgba(60, 30, 0, 0.42), rgba(60, 30, 0, 0) 70%);
+      z-index: -1;
+    }
+    #boardSpriteLayer .camel-token.hop {
+      animation: camelHopStand 0.22s ease;
+    }
+    @keyframes camelHopStand {
+      0%   { transform: translate(-50%, -100%) scale(var(--tsc, 1)); }
+      50%  { transform: translate(-50%, calc(-100% - 9px)) scale(calc(var(--tsc, 1) * 1.1)); }
+      100% { transform: translate(-50%, -100%) scale(var(--tsc, 1)); }
     }
     .board-move-rule-note {
       margin-top: 8px;
@@ -6910,6 +6928,83 @@
       }
     }
     sync3DBoardFit();
+    renderBoardSprites();
+  }
+
+  // ===== 세운 그림 층 (낙타·아이콘·피라미드) =====
+  // 칸 위에서의 비율 위치 (0=칸 위쪽/먼 쪽, 1=칸 아래쪽/가까운 쪽)
+  const STAND_ICON_FY = 0.58;      // 이벤트 아이콘·깃발·피라미드 발 위치
+  const STAND_CAMEL_FRONT_FY = 0.8; // 앞줄 낙타 (아이콘 앞)
+  const STAND_CAMEL_BACK_FY = 0.34; // 뒷줄 낙타 (아이콘 뒤)
+
+  function getBoardSpriteLayer() {
+    const wrapper = document.querySelector('.board-wrapper');
+    if (!wrapper) return null;
+    let layer = document.getElementById('boardSpriteLayer');
+    if (!layer) {
+      layer = document.createElement('div');
+      layer.id = 'boardSpriteLayer';
+      wrapper.appendChild(layer);
+    }
+    return layer;
+  }
+
+  // 기울어진 칸 위의 한 점을 그림 층 좌표로 변환. scale = 그 칸이 화면에서 보이는 크기 비율
+  function projectCellPoint(cellNum, fx, fy) {
+    const cell = document.getElementById(`cell-${cellNum}`);
+    const layer = getBoardSpriteLayer();
+    const grid = document.getElementById('boardGrid');
+    if (!cell || !layer || !grid) return null;
+    const r = cell.getBoundingClientRect();
+    const lr = layer.getBoundingClientRect();
+    const cellPx = (grid.clientWidth || 320) / (config.boardSize || 6);
+    return {
+      x: r.left + r.width * fx - lr.left,
+      y: r.top + r.height * fy - lr.top,
+      scale: r.width / cellPx
+    };
+  }
+
+  function renderBoardSprites() {
+    const layer = getBoardSpriteLayer();
+    const grid = document.getElementById('boardGrid');
+    if (!layer || !grid) return;
+    layer.querySelectorAll('.board-sprite').forEach(el => el.remove());
+    const cellPx = (grid.clientWidth || 320) / (config.boardSize || 6);
+    grid.querySelectorAll('.cell').forEach(cell => {
+      const cellNum = parseInt(cell.id.replace('cell-', ''), 10);
+      const icon = cell.querySelector('.cell-event-icon');
+      const goalArt = cell.querySelector('.cell-goal-art');
+      if (goalArt) {
+        const pt = projectCellPoint(cellNum, 0.5, 0.62);
+        if (!pt) return;
+        const sz = cellPx * 1.15 * pt.scale;
+        const el = document.createElement('div');
+        el.className = 'board-sprite goal-sprite';
+        el.style.left = `${pt.x.toFixed(1)}px`;
+        el.style.top = `${pt.y.toFixed(1)}px`;
+        el.style.width = `${sz.toFixed(1)}px`;
+        el.style.height = `${sz.toFixed(1)}px`;
+        el.style.zIndex = String(Math.round(pt.y));
+        el.innerHTML = goalArt.innerHTML;
+        layer.appendChild(el);
+      }
+      if (icon && icon.textContent.trim()) {
+        const pt = projectCellPoint(cellNum, 0.5, STAND_ICON_FY);
+        if (!pt) return;
+        const baseFont = parseFloat(getComputedStyle(icon).fontSize) || cellPx * 0.5;
+        const isSwap = icon.classList.contains('ev-swap');
+        const el = document.createElement('div');
+        el.className = 'board-sprite';
+        icon.classList.forEach(c => { if (c.indexOf('ev-') === 0) el.classList.add(c); });
+        el.style.left = `${pt.x.toFixed(1)}px`;
+        el.style.top = `${pt.y.toFixed(1)}px`;
+        el.style.fontSize = `${(baseFont * pt.scale * (isSwap ? 0.7 : 1)).toFixed(1)}px`;
+        el.style.zIndex = String(Math.round(pt.y));
+        el.textContent = icon.textContent;
+        layer.appendChild(el);
+      }
+    });
   }
 
   // ===== 3D 보드 크기·위치 맞춤 =====
@@ -7039,6 +7134,8 @@
       const wrap = document.getElementById(`tokens-${i}`);
       if (wrap) wrap.innerHTML = '';
     }
+    const spriteLayer = getBoardSpriteLayer();
+    if (spriteLayer) spriteLayer.querySelectorAll('.camel-token').forEach(el => el.remove());
 
     const grid = document.getElementById('boardGrid');
     if (!grid) return;
@@ -7053,7 +7150,7 @@
 
     Object.keys(cellGroups).forEach(posKey => {
       const group = cellGroups[posKey].sort((a, b) => a.arrivalOrder - b.arrivalOrder);
-      const wrap = document.getElementById(`tokens-${posKey}`);
+      const wrap = spriteLayer || document.getElementById(`tokens-${posKey}`);
       if (!wrap) return;
       group.forEach((p, idx) => {
         const span = document.createElement('span');
@@ -7065,7 +7162,7 @@
         {
           const n = group.length;
           const cellPx = gridWidth / config.boardSize;
-          let ox = 0, oy = cellPx * 0.18, sc = 1.05;
+          let ox = 0, fy = STAND_CAMEL_FRONT_FY, sc = 1.05;
           if (n >= 2 && n <= 3) {
             const step = cellPx * 0.12;
             sc = 0.92;
@@ -7075,19 +7172,22 @@
             sc = 0.74;
             if (idx < 3) {
               ox = (idx - 1) * step;            // 앞줄 3마리
-              oy = cellPx * 0.18;
+              fy = STAND_CAMEL_FRONT_FY;
             } else {
               const j = idx - 3;                // 뒷줄 1~3마리 (앞줄 사이로 보이게 반 칸 어긋남)
               const m = n - 3;
               const backPos = m === 1 ? [-0.5] : (m === 2 ? [-0.5, 0.5] : [-1, 0, 1]);
               ox = backPos[j] * step;
-              oy = -cellPx * 0.22;
+              fy = STAND_CAMEL_BACK_FY;
             }
           }
-          span.style.setProperty('--tx', `${ox.toFixed(1)}px`);
-          span.style.setProperty('--ty', `${oy.toFixed(1)}px`);
-          span.style.setProperty('--tsc', String(sc));
-          span.style.transform = `translate(calc(-50% + ${ox.toFixed(1)}px), calc(-92% + ${oy.toFixed(1)}px)) rotateX(-${BOARD_TILT_DEG}deg) scale(${sc})`;
+          const pt = projectCellPoint(parseInt(posKey, 10), 0.5 + ox / cellPx, fy);
+          if (pt) {
+            span.style.left = `${pt.x.toFixed(1)}px`;
+            span.style.top = `${pt.y.toFixed(1)}px`;
+            span.style.setProperty('--tsc', (sc * pt.scale).toFixed(3));
+            span.style.zIndex = String(Math.round(pt.y) + 1);
+          }
         }
         span.innerHTML = getCamelSVG(CAMEL_PALETTE[p.colorIdx], tokenSize);
         if (p.tmRewinding) span.style.visibility = 'hidden';
@@ -7937,11 +8037,13 @@
     const cellEl = document.getElementById(`cell-${cellNum}`);
     if (cellEl) {
       const r = cellEl.getBoundingClientRect();
-      // 3D 보드: 세워진 낙타의 중심은 칸 중심보다 위쪽
+      // 3D 보드: 세워진 낙타(앞줄 발 위치)의 몸 중심
       const grid = document.getElementById('boardGrid');
       const cellPx = grid ? (grid.clientWidth || 320) / (config.boardSize || 6) : r.width;
-      const lift = cellPx * 0.42 * (typeof board3dScale === 'number' ? board3dScale : 1);
-      return { x: r.left + r.width / 2, y: r.top + r.height / 2 - lift };
+      const scale = r.width / cellPx;
+      const baseY = r.top + r.height * (typeof STAND_CAMEL_FRONT_FY === 'number' ? STAND_CAMEL_FRONT_FY : 0.8);
+      const lift = cellPx * 0.92 * 1.05 * scale * 0.5;
+      return { x: r.left + r.width / 2, y: baseY - lift };
     }
     const vw = window.innerWidth || 390;
     const vh = window.innerHeight || 844;
