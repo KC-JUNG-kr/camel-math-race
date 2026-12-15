@@ -1777,6 +1777,10 @@
       opacity: 1;
       filter: drop-shadow(0 3px 2px rgba(0, 0, 0, 0.35));
     }
+    /* 자리바꿈 아이콘은 70% 크기 */
+    #boardGrid .cell-event-icon.ev-swap {
+      transform: translate(-50%, -88%) rotateX(-40deg) scale(0.7);
+    }
     /* 모래폭풍만 동전처럼 회전 */
     #boardGrid .cell-event-icon.ev-storm {
       animation: boardCoinSpin 3s linear infinite;
@@ -1812,9 +1816,9 @@
       animation: camelHop3d 0.22s ease;
     }
     @keyframes camelHop3d {
-      0%   { transform: translate(-50%, -92%) rotateX(-40deg) scale(1.05); }
-      50%  { transform: translate(-50%, calc(-92% - 9px)) rotateX(-40deg) scale(1.18); }
-      100% { transform: translate(-50%, -92%) rotateX(-40deg) scale(1.05); }
+      0%   { transform: translate(calc(-50% + var(--tx, 0px)), calc(-92% + var(--ty, 0px))) rotateX(-40deg) scale(var(--tsc, 1.05)); }
+      50%  { transform: translate(calc(-50% + var(--tx, 0px)), calc(-92% + var(--ty, 0px) - 9px)) rotateX(-40deg) scale(calc(var(--tsc, 1.05) * 1.12)); }
+      100% { transform: translate(calc(-50% + var(--tx, 0px)), calc(-92% + var(--ty, 0px))) rotateX(-40deg) scale(var(--tsc, 1.05)); }
     }
     .board-move-rule-note {
       margin-top: 8px;
@@ -7057,11 +7061,11 @@
         span.id = `token-${p.id}`;
         span.style.zIndex = 35 + idx;
         // 3D 보드: 낙타를 칸 위에 세워서 표시
-        // 1~3마리: 한 줄 / 4마리 이상: 먼저 온 3마리는 앞줄, 4번째부터는 뒷줄 (칸 밖으로 나가지 않게)
+        // 먼저 온 3마리까지는 이벤트 아이콘(깃발 포함) 앞줄, 4번째부터는 아이콘 뒤쪽 뒷줄
         {
           const n = group.length;
           const cellPx = gridWidth / config.boardSize;
-          let ox = 0, oy = 0, sc = 1.05;
+          let ox = 0, oy = cellPx * 0.18, sc = 1.05;
           if (n >= 2 && n <= 3) {
             const step = cellPx * 0.12;
             sc = 0.92;
@@ -7071,15 +7075,18 @@
             sc = 0.74;
             if (idx < 3) {
               ox = (idx - 1) * step;            // 앞줄 3마리
-              oy = cellPx * 0.14;
+              oy = cellPx * 0.18;
             } else {
               const j = idx - 3;                // 뒷줄 1~3마리 (앞줄 사이로 보이게 반 칸 어긋남)
               const m = n - 3;
               const backPos = m === 1 ? [-0.5] : (m === 2 ? [-0.5, 0.5] : [-1, 0, 1]);
               ox = backPos[j] * step;
-              oy = -cellPx * 0.2;
+              oy = -cellPx * 0.22;
             }
           }
+          span.style.setProperty('--tx', `${ox.toFixed(1)}px`);
+          span.style.setProperty('--ty', `${oy.toFixed(1)}px`);
+          span.style.setProperty('--tsc', String(sc));
           span.style.transform = `translate(calc(-50% + ${ox.toFixed(1)}px), calc(-92% + ${oy.toFixed(1)}px)) rotateX(-${BOARD_TILT_DEG}deg) scale(${sc})`;
         }
         span.innerHTML = getCamelSVG(CAMEL_PALETTE[p.colorIdx], tokenSize);
