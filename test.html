@@ -7239,12 +7239,13 @@
         if (!pt) return;
         const baseFont = parseFloat(getComputedStyle(icon).fontSize) || cellPx * 0.5;
         const isSwap = icon.classList.contains('ev-swap');
+        const isTimeMachine = icon.classList.contains('ev-timemachine'); // 타임머신 아이콘도 70% 크기
         const el = document.createElement('div');
         el.className = 'board-sprite';
         icon.classList.forEach(c => { if (c.indexOf('ev-') === 0) el.classList.add(c); });
         el.style.left = `${pt.x.toFixed(1)}px`;
         el.style.top = `${pt.y.toFixed(1)}px`;
-        el.style.fontSize = `${(baseFont * pt.scale * (isSwap ? 0.7 : 1)).toFixed(1)}px`;
+        el.style.fontSize = `${(baseFont * pt.scale * ((isSwap || isTimeMachine) ? 0.7 : 1)).toFixed(1)}px`;
         el.style.zIndex = String(Math.round(pt.y));
         el.textContent = icon.textContent;
         layer.appendChild(el);
