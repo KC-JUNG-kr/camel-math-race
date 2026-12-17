@@ -4561,6 +4561,29 @@
     ensureSpecialRulesOrder(langOverride);
   }
 
+  // 실시간 순위: 최종 순위와 같은 규칙
+  //   도착한 플레이어는 도착 순위 그대로, 나머지는 앞선 위치 순으로 이어서 매기고
+  //   같은 칸이면 같은 순위 (예: 1, 2, 2, 4)
+  function computeLiveRanks() {
+    const out = {};
+    const finished = players.filter(pl => pl.rank);
+    finished.forEach(pl => { out[pl.id] = pl.rank; });
+    const remaining = players
+      .filter(pl => !pl.rank)
+      .sort((a, b) => (b.pos - a.pos) || (a.arrivalOrder - b.arrivalOrder));
+    let nextRank = finished.length + 1;
+    let idx = 0;
+    while (idx < remaining.length) {
+      const currentPos = remaining[idx].pos;
+      let tieCount = 0;
+      while (idx + tieCount < remaining.length && remaining[idx + tieCount].pos === currentPos) tieCount++;
+      for (let k = 0; k < tieCount; k++) out[remaining[idx + k].id] = nextRank;
+      nextRank += tieCount;
+      idx += tieCount;
+    }
+    return out;
+  }
+
   function assignRanksOnFirstWinnerFinish() {
     const remaining = players
       .filter(pl => !pl.rank)
@@ -7239,13 +7262,13 @@
         if (!pt) return;
         const baseFont = parseFloat(getComputedStyle(icon).fontSize) || cellPx * 0.5;
         const isSwap = icon.classList.contains('ev-swap');
-        const isTimeMachine = icon.classList.contains('ev-timemachine'); // 타임머신 아이콘도 70% 크기
+        const isTimeMachine = icon.classList.contains('ev-timemachine'); // 타임머신 아이콘 77% 크기 (70%에서 10% 키움)
         const el = document.createElement('div');
         el.className = 'board-sprite';
         icon.classList.forEach(c => { if (c.indexOf('ev-') === 0) el.classList.add(c); });
         el.style.left = `${pt.x.toFixed(1)}px`;
         el.style.top = `${pt.y.toFixed(1)}px`;
-        el.style.fontSize = `${(baseFont * pt.scale * ((isSwap || isTimeMachine) ? 0.7 : 1)).toFixed(1)}px`;
+        el.style.fontSize = `${(baseFont * pt.scale * (isSwap ? 0.7 : (isTimeMachine ? 0.77 : 1))).toFixed(1)}px`;
         el.style.zIndex = String(Math.round(pt.y));
         el.textContent = icon.textContent;
         layer.appendChild(el);
@@ -7460,6 +7483,7 @@
             ? Math.min(32, Math.max(20, Math.floor(estChipW * 0.28)))
             : Math.min(26, Math.max(18, Math.floor(estChipW * 0.32))))));
 
+    const liveRanks = count > 1 ? computeLiveRanks() : {};
     players.forEach((p, idx) => {
       const chip = document.createElement('div');
       chip.className = 'player-chip ' + (isRowLayout ? 'layout-row' : 'layout-col') +
@@ -7474,7 +7498,7 @@
         : (p.isAI ? `<span class="ai-badge">${L.aiChipTag}</span>` : '');
 
       chip.innerHTML = `
-        ${p.rank ? `<span class="rank-badge">${count === 1 ? L.soloDoneBadge : L.rankText(p.rank)}</span>` : ''}
+        ${p.rank ? `<span class="rank-badge">${count === 1 ? L.soloDoneBadge : L.rankText(p.rank)}</span>` : (liveRanks[p.id] ? `<span class="rank-badge">${L.rankText(liveRanks[p.id])}</span>` : '')}
         ${rightBadge}
         <div class="p-camel-wrap">${getCamelSVG(CAMEL_PALETTE[p.colorIdx], chipCamelSize)}</div>
         <div class="p-info">
