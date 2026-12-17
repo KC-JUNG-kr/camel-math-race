@@ -1830,6 +1830,23 @@
       from { transform: translate(-50%, -100%) perspective(240px) rotateY(0deg); }
       to   { transform: translate(-50%, -100%) perspective(240px) rotateY(360deg); }
     }
+    /* 로켓: 1초 동안 살짝 떨리고 2초 쉬기를 반복 (발사 준비 느낌, 과하지 않게) */
+    #boardSpriteLayer .board-sprite.ev-boost {
+      animation: boardRocketShake 3s linear infinite;
+    }
+    @keyframes boardRocketShake {
+      0%     { transform: translate(-50%, -100%) rotate(0deg); }
+      3.3%   { transform: translate(calc(-50% - 1px), -100%) rotate(-2deg); }
+      6.6%   { transform: translate(calc(-50% + 1px), -100%) rotate(2deg); }
+      10%    { transform: translate(calc(-50% - 1px), -100%) rotate(-2deg); }
+      13.3%  { transform: translate(calc(-50% + 1px), -100%) rotate(2deg); }
+      16.6%  { transform: translate(calc(-50% - 1px), -100%) rotate(-1.5deg); }
+      20%    { transform: translate(calc(-50% + 1px), -100%) rotate(1.5deg); }
+      23.3%  { transform: translate(calc(-50% - 0.5px), -100%) rotate(-1deg); }
+      26.6%  { transform: translate(calc(-50% + 0.5px), -100%) rotate(1deg); }
+      30%    { transform: translate(-50%, -100%) rotate(-0.5deg); }
+      33.3%, 100% { transform: translate(-50%, -100%) rotate(0deg); }
+    }
     /* 세워진 낙타 */
     #boardSpriteLayer .camel-token {
       transform: translate(-50%, -100%) scale(var(--tsc, 1));
