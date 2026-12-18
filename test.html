@@ -9990,7 +9990,8 @@
         const dy = startY - e.clientY;
         if (Math.abs(dy) > 6) moved = true;
         if (!moved) return;
-        const lv = Math.max(1, Math.min(CH_TOTAL_LEVELS, startLv + Math.round(dy / rowPx)));
+        // 손가락을 아래로 당기면 위층, 위로 올리면 아래층 (계단이 손가락을 따라 움직이는 느낌)
+        const lv = Math.max(1, Math.min(CH_TOTAL_LEVELS, startLv - Math.round(dy / rowPx)));
         if (lv !== CH.level) { chSetLevel(lv); pickTone(lv); }
       }
     });
