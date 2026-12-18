@@ -1267,6 +1267,7 @@
   .chm-zoom { flex: 1 1 auto; min-width: 0; touch-action: none; cursor: grab; border-radius: 12px; overflow: hidden; border: 1px solid #3b2f55; }
   .chm-zoom-svg { width: 100%; height: auto; display: block; }
   .chm-zoom-num { font: 900 13px Arial, 'Noto Sans KR', sans-serif; text-anchor: middle; dominant-baseline: central; }
+  .chm-cap-ar { font: 700 11px 'Noto Naskh Arabic', 'Amiri', 'Geeza Pro', 'Traditional Arabic', serif; text-anchor: middle; dominant-baseline: central; direction: rtl; }
   .chm-base-num { font: 800 5.5px Arial, sans-serif; fill: rgba(74,44,10,0.75); }
   .chm-base-ic { text-anchor: middle; dominant-baseline: auto; }
   .chm-zoom-ic { font-size: 12px; text-anchor: middle; dominant-baseline: central; }
@@ -9838,6 +9839,45 @@
     sprites.sort((a, b) => a.y - b.y).forEach(o => { s += o.svg; });
     return s;
   }
+  // A안: 100층 위 금색 캡스톤 (왕의 상징 + 아랍어 '대왕'을 은은하게 새김)
+  function renderPyramidCapstone(baseY, baseW) {
+    const H = 128, cx = 100, ty = baseY - H;
+    const wAt = y => baseW * (y - ty) / H;
+    const ink = '#9a6a14';
+    let s = `<defs>
+      <linearGradient id="chCapGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff4b8"/><stop offset="0.45" stop-color="#f2c24a"/><stop offset="1" stop-color="#b27a16"/></linearGradient>
+      <radialGradient id="chCapGlow"><stop offset="0" stop-color="#ffe08a" stop-opacity="0.45"/><stop offset="1" stop-color="#ffe08a" stop-opacity="0"/></radialGradient>
+    </defs>`;
+    s += `<ellipse cx="${cx}" cy="${chF1(baseY - H * 0.45)}" rx="${chF1(baseW * 0.85)}" ry="${chF1(H * 0.75)}" fill="url(#chCapGlow)"/>`;
+    s += `<polygon points="${cx},${chF1(ty)} ${chF1(cx + baseW / 2)},${baseY} ${chF1(cx - baseW / 2)},${baseY}" fill="url(#chCapGold)" stroke="#8a5a0e" stroke-width="1.5" stroke-linejoin="round"/>`;
+    // 오른쪽 면 약간 어둡게 (입체감)
+    s += `<polygon points="${cx},${chF1(ty)} ${chF1(cx + baseW / 2)},${baseY} ${chF1(cx + baseW * 0.12)},${baseY}" fill="#8a5a0e" opacity="0.18"/>`;
+    s += `<g fill="none" stroke="${ink}" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" opacity="0.55">`;
+    // 날개 달린 태양 원반
+    const sy = ty + H * 0.36;
+    s += `<circle cx="${cx}" cy="${chF1(sy)}" r="4.2" fill="${ink}" fill-opacity="0.35"/>`;
+    s += `<path d="M${cx - 5} ${chF1(sy)} Q${cx - 12} ${chF1(sy - 5)} ${cx - 19} ${chF1(sy - 2)} M${cx - 5} ${chF1(sy + 2)} Q${cx - 12} ${chF1(sy - 1)} ${cx - 17} ${chF1(sy + 2)}"/>`;
+    s += `<path d="M${cx + 5} ${chF1(sy)} Q${cx + 12} ${chF1(sy - 5)} ${cx + 19} ${chF1(sy - 2)} M${cx + 5} ${chF1(sy + 2)} Q${cx + 12} ${chF1(sy - 1)} ${cx + 17} ${chF1(sy + 2)}"/>`;
+    // 호루스의 눈
+    const ey = ty + H * 0.62, ex = cx;
+    s += `<path d="M${ex - 14} ${chF1(ey - 9)} Q${ex} ${chF1(ey - 15)} ${ex + 16} ${chF1(ey - 9)}"/>`;
+    s += `<path d="M${ex - 14} ${chF1(ey)} Q${ex - 2} ${chF1(ey - 9)} ${ex + 14} ${chF1(ey - 1)} Q${ex} ${chF1(ey + 6)} ${ex - 14} ${chF1(ey)} Z"/>`;
+    s += `<circle cx="${ex + 1}" cy="${chF1(ey - 1.8)}" r="3.2" fill="${ink}" fill-opacity="0.5"/>`;
+    s += `<path d="M${ex - 4} ${chF1(ey + 4)} L${ex - 6} ${chF1(ey + 13)}"/>`;
+    s += `<path d="M${ex + 2} ${chF1(ey + 4)} Q${ex + 8} ${chF1(ey + 12)} ${ex + 14} ${chF1(ey + 10)} Q${ex + 17} ${chF1(ey + 6)} ${ex + 13} ${chF1(ey + 5.5)}"/>`;
+    // 양쪽 앙크 (생명·왕권)
+    [-1, 1].forEach(d => {
+      const ax = cx + d * Math.min(36, wAt(ey) / 2 - 12), ay = ey - 2;
+      s += `<ellipse cx="${chF1(ax)}" cy="${chF1(ay - 6)}" rx="3" ry="4"/><path d="M${chF1(ax - 5)} ${chF1(ay - 1)} H${chF1(ax + 5)} M${chF1(ax)} ${chF1(ay - 2)} V${chF1(ay + 11)}"/>`;
+    });
+    // 카르투슈(왕의 이름 테두리) 안에 아랍어 '대왕'
+    const cy2 = baseY - 15; const cw = Math.min(104, wAt(cy2 - 9) - 30);
+    s += `<rect x="${chF1(cx - cw / 2)}" y="${chF1(cy2 - 9)}" width="${chF1(cw)}" height="18" rx="9"/>`;
+    s += `<path d="M${chF1(cx + cw / 2 + 4)} ${chF1(cy2 - 8)} V${chF1(cy2 + 8)}"/>`;
+    s += `</g>`;
+    s += `<text x="${cx}" y="${chF1(cy2 + 1)}" class="chm-cap-ar" fill="${ink}" opacity="0.7">الملك العظيم</text>`;
+    return s;
+  }
   function renderPyramidZoom() {
     const lv = CH.level, C = chL();
     const night = lv >= CH_PAID_FROM;
@@ -9868,6 +9908,10 @@
       if (sel) camel = chCamelAt(chF1(x + 4), top - 22, 34);
     }
     if (lv <= 4) s += renderPyramidBaseBoard(8 + (lv + 3) * PA.rowH + PA.rowH - 4);
+    if (lv >= CH_TOTAL_LEVELS - 4) {                  // 100층 위 캡스톤 (100층 칸 폭에 맞춤)
+      const k100 = lv + 4 - CH_TOTAL_LEVELS;
+      s += renderPyramidCapstone(8 + k100 * PA.rowH - 2, 112 + k100 * 9 + 16 - 8);
+    }
     s += camel + `</svg>`;
     return s;
   }
