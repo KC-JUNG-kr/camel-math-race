@@ -1268,7 +1268,7 @@
   .chm-zoom-svg { width: 100%; height: auto; display: block; }
   .chm-zoom-num { font: 900 13px Arial, 'Noto Sans KR', sans-serif; text-anchor: middle; dominant-baseline: central; }
   .chm-base-num { font: 800 5.5px Arial, sans-serif; fill: rgba(74,44,10,0.75); }
-  .chm-base-ic { font-size: 14px; text-anchor: middle; dominant-baseline: central; }
+  .chm-base-ic { text-anchor: middle; dominant-baseline: auto; }
   .chm-zoom-ic { font-size: 12px; text-anchor: middle; dominant-baseline: central; }
   .chm-btns { flex: 0 0 56px; display: flex; flex-direction: column; justify-content: center; gap: 7px; }
   .chm-btns .ch-step, .chm-btns .ch-mylv { min-width: 0; width: 100%; padding: 11px 0; }
@@ -9773,26 +9773,69 @@
     const top = floor1Bottom + 4;                   // 1층 바로 아래부터
     if (top >= 324) return '';
     // 피라미드 바닥(사암) — 계단 폭에 맞춰 아래로 넓어짐
-    const wTop = 112 + (CH.level + 4) * 9 + 6, wBot = wTop + 4 * 9;
-    let s = `<polygon points="${chF1(100 - wTop / 2)},${top} ${chF1(100 + wTop / 2)},${top} ${chF1(100 + wBot / 2)},${top + 150} ${chF1(100 - wBot / 2)},${top + 150}" fill="#a87a3c" stroke="#7a5424" stroke-width="1"/>`;
-    // 보드: 바닥 안쪽 여백을 두고 정사각형
-    const S = Math.min(wTop - 22, 132), N = 5, c = S / N;
-    const bx = 100 - S / 2, by = top + 7;
-    s += `<rect x="${chF1(bx - 3)}" y="${chF1(by - 3)}" width="${chF1(S + 6)}" height="${chF1(S + 6)}" rx="4" fill="#7c4a1e"/>`;
+    const wTop = 112 + (CH.level + 4) * 9 + 6, wBot = wTop + 4 * 9, baseH = 150;
+    const wAt = y => wTop + (wBot - wTop) * Math.max(0, y - top) / baseH;
+    let s = `<polygon points="${chF1(100 - wTop / 2)},${top} ${chF1(100 + wTop / 2)},${top} ${chF1(100 + wBot / 2)},${top + baseH} ${chF1(100 - wBot / 2)},${top + baseH}" fill="#a87a3c" stroke="#7a5424" stroke-width="1"/>`;
+    // 실제 게임과 같은 3D: 보드 판을 40° 기울이고(원근), 아이콘은 세워서 그림
+    const N = 5, TILT = 40 * Math.PI / 180, PERSP = 4.7;   // 원근 거리 = 보드 폭의 4.7배 (게임: 1500px / 약 320px)
+    const proj = (u, v) => {                                // u: 0~1 왼→오, v: 0~1 먼쪽→가까운쪽 (보드 폭 1 기준)
+      const Y = v - 0.5, z = Y * Math.sin(TILT), k = PERSP / (PERSP - z);
+      return { x: (u - 0.5) * k, y: Y * Math.cos(TILT) * k, k };
+    };
+    const EDGE = 0.035;                                     // 보드 두께
+    const c0 = proj(0, 0), c1 = proj(1, 0), c2 = proj(1, 1), c3 = proj(0, 1);
+    const cellK = 1 / N;
+    // 위로 솟는 그림(먼 줄 아이콘·피라미드) 높이까지 포함해 크기 맞춤
+    const overTop = cellK * 1.15 * c0.k;
+    const unitH = (c2.y + EDGE * c2.k) - (c0.y - overTop);
+    const unitW = c2.x - c3.x;
+    // 크기는 1층 화면 기준으로 고정 (위층으로 가면 크기는 그대로, 아래로 밀려 내려감)
+    const top1 = 8 + 4 * PA.rowH + PA.rowH, wTop1 = 112 + 5 * 9 + 6;
+    const wAt1 = y => wTop1 + 36 * Math.max(0, y - top1) / baseH;
+    const availH = 324 - top1 - 14;
+    let S = availH / unitH;
+    // 가까운 쪽(아래) 모서리가 바닥 폭 안에 들어오도록 (좌우 여백 9 이상)
+    for (let i = 0; i < 4; i++) {
+      const yNear = top1 + 4 + (overTop - c0.y + c2.y) * S;
+      S = Math.min(S, (wAt1(yNear) - 18) / unitW);
+    }
+    const ox = 100, oy = top + 4 + (overTop - c0.y) * S;
+    const P = (u, v) => { const q = proj(u, v); return { x: ox + q.x * S, y: oy + q.y * S, k: q.k }; };
+    const pts = arr => arr.map(q => `${chF1(q.x)},${chF1(q.y)}`).join(' ');
+    const A = P(0, 0), B = P(1, 0), Cc = P(1, 1), D = P(0, 1);
+    // 그림자 + 두께
+    s += `<ellipse cx="${chF1(ox)}" cy="${chF1(Cc.y + EDGE * S * Cc.k + 3)}" rx="${chF1((Cc.x - D.x) / 2 + 4)}" ry="4" fill="rgba(60,30,0,0.35)"/>`;
+    const e = EDGE * S;
+    s += `<polygon points="${pts([A, B, { x: Cc.x, y: Cc.y + e * Cc.k }, { x: D.x, y: D.y + e * D.k }])}" fill="#6b4a1d"/>`;
+    // 칸
+    const sprites = [];
     for (let vr = 0; vr < N; vr++) {
       const lr = N - 1 - vr;
       for (let col = 0; col < N; col++) {
         const ac = lr % 2 === 0 ? col : N - 1 - col;
         const n = lr * N + ac + 1;
-        const x = bx + col * c, y = by + vr * c;
+        const u0 = col / N, u1 = (col + 1) / N, v0 = vr / N, v1 = (vr + 1) / N;
         const fill = n === 25 ? '#fef08a' : (n === 1 ? '#dcfce7' : ((vr * N + col) % 2 ? '#f2dfb1' : '#fbf3dc'));
-        s += `<rect x="${chF1(x)}" y="${chF1(y)}" width="${chF1(c)}" height="${chF1(c)}" fill="${fill}" stroke="#d4b475" stroke-width="0.8"/>`;
-        s += `<text x="${chF1(x + 2)}" y="${chF1(y + 6.5)}" class="chm-base-num">${n === 25 ? 'GOAL' : n}</text>`;
+        s += `<polygon points="${pts([P(u0, v0), P(u1, v0), P(u1, v1), P(u0, v1)])}" fill="${fill}" stroke="#d4b475" stroke-width="0.7"/>`;
+        const tl = P(u0 + 0.012, v0 + 0.05);
+        s += `<text x="${chF1(tl.x)}" y="${chF1(tl.y)}" class="chm-base-num" style="font-size:${chF1(5.2 * tl.k * S / 132)}px">${n === 25 ? 'GOAL' : n}</text>`;
         const icon = n === 1 ? '🏁' : (n === 25 ? '' : CH_BASE_EVENTS[n]);
-        if (icon) s += `<text x="${chF1(x + c / 2)}" y="${chF1(y + c * 0.6)}" class="chm-base-ic">${icon}</text>`;
-        if (n === 25) s += getPyramidSVG().replace('<svg width="95%" height="95%"', `<svg x="${chF1(x + c * 0.12)}" y="${chF1(y + c * 0.16)}" width="${chF1(c * 0.8)}" height="${chF1(c * 0.8)}"`);
+        const cs = S / N;
+        if (icon) {
+          const f = P((u0 + u1) / 2, v0 + 0.58 / N);
+          const sz = cs * 0.62 * f.k * (icon === '🔄' ? 0.7 : (icon === '⏳' ? 0.77 : 1));
+          sprites.push({ y: f.y, svg: `<ellipse cx="${chF1(f.x)}" cy="${chF1(f.y)}" rx="${chF1(cs * 0.28 * f.k)}" ry="${chF1(cs * 0.09 * f.k)}" fill="rgba(60,30,0,0.32)"/><text x="${chF1(f.x)}" y="${chF1(f.y)}" class="chm-base-ic" style="font-size:${chF1(sz)}px">${icon}</text>` });
+        }
+        if (n === 25) {
+          const g = P((u0 + u1) / 2, v0 + 0.62 / N), gs = cs * 1.15 * g.k;
+          let sv = getPyramidSVG().replace('<svg width="95%" height="95%"', `<svg x="${chF1(g.x - gs / 2)}" y="${chF1(g.y - gs)}" width="${chF1(gs)}" height="${chF1(gs)}"`);
+          const sp = P(u0 + 0.55 / N, v0 + 0.84 / N), sw = cs * 0.82 * sp.k;
+          sv += getSphinxSVG().replace('<svg width="100%" height="100%"', `<svg x="${chF1(sp.x - sw / 2)}" y="${chF1(sp.y - sw * 40 / 64)}" width="${chF1(sw)}" height="${chF1(sw * 40 / 64)}"`);
+          sprites.push({ y: g.y, svg: sv });
+        }
       }
     }
+    sprites.sort((a, b) => a.y - b.y).forEach(o => { s += o.svg; });
     return s;
   }
   function renderPyramidZoom() {
