@@ -9893,12 +9893,13 @@
       if (f < 1 || f > CH_TOTAL_LEVELS) continue;
       const top = 8 + k * PA.rowH, h = PA.rowH - 4;
       const test = chIsTest(f);
-      const w = 112 + k * 9 + (test ? 16 : 0);
+      const top100 = f === CH_TOTAL_LEVELS;          // 100층: 다른 층과 같은 비례 폭·같은 테두리 굵기 (색은 유지)
+      const w = 112 + k * 9 + (test && !top100 ? 16 : 0);
       const x = 100 - w / 2;
       const st = chFloorState(f), [fill, stroke, txt] = CH_FLOOR_COL[st];
       const sel = f === lv;
       s += `<g data-f="${f}">`;
-      s += `<rect x="${chF1(x)}" y="${top}" width="${chF1(w)}" height="${h}" rx="3" fill="${fill}" stroke="${sel ? '#ffffff' : (test ? '#ffd54a' : stroke)}" stroke-width="${sel ? 3 : (test ? 2 : 1)}"/>`;
+      s += `<rect x="${chF1(x)}" y="${top}" width="${chF1(w)}" height="${h}" rx="3" fill="${fill}" stroke="${sel ? '#ffffff' : (test ? '#ffd54a' : stroke)}" stroke-width="${sel ? 3 : (test && !top100 ? 2 : 1)}"/>`;
       // 돌 줄눈
       s += `<line x1="${chF1(x + 3)}" y1="${top + h - 5}" x2="${chF1(x + w - 3)}" y2="${top + h - 5}" stroke="${stroke}" stroke-width="1" opacity="0.5"/>`;
       s += `<text x="100" y="${top + h / 2 + 1}" class="chm-zoom-num" fill="${txt}">${escHtml(C.lvName(f))}${test ? ' ★' : ''}</text>`;
@@ -9910,7 +9911,7 @@
     if (lv <= 4) s += renderPyramidBaseBoard(8 + (lv + 3) * PA.rowH + PA.rowH - 4);
     if (lv >= CH_TOTAL_LEVELS - 4) {                  // 100층 위 캡스톤 (100층 칸 폭에 맞춤)
       const k100 = lv + 4 - CH_TOTAL_LEVELS;
-      s += renderPyramidCapstone(8 + k100 * PA.rowH - 2, 112 + k100 * 9 + 16 - 8);
+      s += renderPyramidCapstone(8 + k100 * PA.rowH - 2, 112 + (k100 - 1) * 9);   // 아랫변 = '101층' 폭
     }
     s += camel + `</svg>`;
     return s;
