@@ -1267,6 +1267,8 @@
   .chm-zoom { flex: 1 1 auto; min-width: 0; touch-action: none; cursor: grab; border-radius: 12px; overflow: hidden; border: 1px solid #3b2f55; }
   .chm-zoom-svg { width: 100%; height: auto; display: block; }
   .chm-zoom-num { font: 900 13px Arial, 'Noto Sans KR', sans-serif; text-anchor: middle; dominant-baseline: central; }
+  .chm-base-num { font: 800 5.5px Arial, sans-serif; fill: rgba(74,44,10,0.75); }
+  .chm-base-ic { font-size: 14px; text-anchor: middle; dominant-baseline: central; }
   .chm-zoom-ic { font-size: 12px; text-anchor: middle; dominant-baseline: central; }
   .chm-btns { flex: 0 0 56px; display: flex; flex-direction: column; justify-content: center; gap: 7px; }
   .chm-btns .ch-step, .chm-btns .ch-mylv { min-width: 0; width: 100%; padding: 11px 0; }
@@ -9762,6 +9764,37 @@
     s += `</svg>`;
     return s;
   }
+  // A안: 1층 아래(피라미드 바닥)에 5×5 보드 그림 (이벤트 최대 15개 = 종류별 3개)
+  const CH_BASE_EVENTS = (() => {
+    // 종류별 3개씩, 같은 아이콘이 붙어 있지 않게
+    return { 3: '🚀', 13: '🚀', 23: '🚀', 5: '🌪️', 12: '🌪️', 15: '🌪️', 7: '⛺', 17: '⛺', 22: '⛺', 6: '🔄', 9: '🔄', 19: '🔄', 11: '⏳', 18: '⏳', 21: '⏳' };
+  })();
+  function renderPyramidBaseBoard(floor1Bottom) {
+    const top = floor1Bottom + 4;                   // 1층 바로 아래부터
+    if (top >= 324) return '';
+    // 피라미드 바닥(사암) — 계단 폭에 맞춰 아래로 넓어짐
+    const wTop = 112 + (CH.level + 4) * 9 + 6, wBot = wTop + 4 * 9;
+    let s = `<polygon points="${chF1(100 - wTop / 2)},${top} ${chF1(100 + wTop / 2)},${top} ${chF1(100 + wBot / 2)},${top + 150} ${chF1(100 - wBot / 2)},${top + 150}" fill="#a87a3c" stroke="#7a5424" stroke-width="1"/>`;
+    // 보드: 바닥 안쪽 여백을 두고 정사각형
+    const S = Math.min(wTop - 22, 132), N = 5, c = S / N;
+    const bx = 100 - S / 2, by = top + 7;
+    s += `<rect x="${chF1(bx - 3)}" y="${chF1(by - 3)}" width="${chF1(S + 6)}" height="${chF1(S + 6)}" rx="4" fill="#7c4a1e"/>`;
+    for (let vr = 0; vr < N; vr++) {
+      const lr = N - 1 - vr;
+      for (let col = 0; col < N; col++) {
+        const ac = lr % 2 === 0 ? col : N - 1 - col;
+        const n = lr * N + ac + 1;
+        const x = bx + col * c, y = by + vr * c;
+        const fill = n === 25 ? '#fef08a' : (n === 1 ? '#dcfce7' : ((vr * N + col) % 2 ? '#f2dfb1' : '#fbf3dc'));
+        s += `<rect x="${chF1(x)}" y="${chF1(y)}" width="${chF1(c)}" height="${chF1(c)}" fill="${fill}" stroke="#d4b475" stroke-width="0.8"/>`;
+        s += `<text x="${chF1(x + 2)}" y="${chF1(y + 6.5)}" class="chm-base-num">${n === 25 ? 'GOAL' : n}</text>`;
+        const icon = n === 1 ? '🏁' : (n === 25 ? '' : CH_BASE_EVENTS[n]);
+        if (icon) s += `<text x="${chF1(x + c / 2)}" y="${chF1(y + c * 0.6)}" class="chm-base-ic">${icon}</text>`;
+        if (n === 25) s += getPyramidSVG().replace('<svg width="95%" height="95%"', `<svg x="${chF1(x + c * 0.12)}" y="${chF1(y + c * 0.16)}" width="${chF1(c * 0.8)}" height="${chF1(c * 0.8)}"`);
+      }
+    }
+    return s;
+  }
   function renderPyramidZoom() {
     const lv = CH.level, C = chL();
     const night = lv >= CH_PAID_FROM;
@@ -9791,6 +9824,7 @@
       s += `</g>`;
       if (sel) camel = chCamelAt(chF1(x + 4), top - 22, 34);
     }
+    if (lv <= 4) s += renderPyramidBaseBoard(8 + (lv + 3) * PA.rowH + PA.rowH - 4);
     s += camel + `</svg>`;
     return s;
   }
