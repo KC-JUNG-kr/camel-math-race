@@ -1166,6 +1166,126 @@
     flex-wrap: wrap;
   }
 
+  /* ===== 게임 모드 / 챌린지 모드 선택 (설정) ===== */
+  .app-mode-switch { display: flex; gap: 6px; margin: 0 0 12px; padding: 4px; border-radius: 12px; background: rgba(0,0,0,0.25); }
+  .app-mode-switch button { flex: 1; padding: 10px 6px; border: 0; border-radius: 9px; font-weight: 900; font-size: 14px; cursor: pointer; background: transparent; color: inherit; opacity: 0.7; }
+  .app-mode-switch button.on { opacity: 1; background: linear-gradient(180deg, #f59e0b, #b45309); color: #fff; box-shadow: 0 2px 0 #78350f; }
+  #settingsModal:not(.challenge-mode) .ch-only { display: none !important; }
+  #settingsModal.challenge-mode .setting-group:not(.keep-in-challenge) { display: none !important; }
+  #settingsModal.challenge-mode .ch-hide-in-challenge { display: none !important; }
+
+  /* ===== 챌린지 화면 (게임 문제 창과 다른 계기판·HUD 느낌) ===== */
+  .ch-screen { position: fixed; inset: 0; z-index: 2500; display: none; overflow-y: auto;
+    background: radial-gradient(ellipse at 50% 0%, #3a2a5c 0%, #1a1230 55%, #0d0918 100%); color: #e8edf5;
+    font-family: -apple-system, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif; }
+  .ch-screen.show { display: block; }
+  .ch-wrap { max-width: 460px; margin: 0 auto; padding: 10px 14px 24px; min-height: 100%; box-sizing: border-box; }
+  .ch-head { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; }
+  .ch-exit { border: 1px solid #3a475f; background: transparent; color: #cbd5e1; border-radius: 8px; padding: 6px 10px; font-weight: 800; cursor: pointer; }
+  .ch-head-title { flex: 1; text-align: center; font-weight: 900; font-style: italic; font-size: 18px; letter-spacing: 0.5px; }
+  .ch-nick { max-width: 30%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding: 4px 10px; border-radius: 999px; background: #1b2333; border: 1px solid #ffb300; color: #ffd166; font-weight: 900; font-size: 13px; }
+  .ch-step, .ch-mylv { border: 1px solid #334158; background: #121a29; color: #e8edf5; border-radius: 9px; padding: 8px 12px; font-weight: 900; font-size: 15px; cursor: pointer; }
+  .ch-step { min-width: 60px; padding-left: 18px; padding-right: 18px; }
+  .ch-mylv { border-color: #22c55e; color: #86efac; font-size: 13px; }
+  .ch-info { background: rgba(18,24,38,0.92); border: 1px solid #263042; border-radius: 14px; padding: 12px 14px; }
+  .ch-info-top { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+  .ch-band { font-weight: 900; font-size: 17px; color: #ffd166; }
+  .ch-lv { font: italic 900 20px Arial, sans-serif; }
+  .ch-op { margin-top: 2px; font-weight: 800; color: #cbd5e1; }
+  .ch-meta { display: flex; flex-wrap: wrap; gap: 6px 14px; margin-top: 6px; font-size: 13px; color: #93a0b5; }
+  .ch-meta b { color: #e8edf5; }
+  .ch-status { margin-top: 10px; padding: 7px 10px; border-radius: 9px; font-weight: 900; font-size: 13px; }
+  .ch-status.open { background: rgba(56,189,248,0.12); color: #7dd3fc; }
+  .ch-status.test { background: rgba(255,179,0,0.14); color: #ffd166; }
+  .ch-status.cleared { background: rgba(34,197,94,0.14); color: #86efac; }
+  .ch-status.locked { background: rgba(225,6,0,0.14); color: #fca5a5; }
+  .ch-go { display: block; width: 100%; margin-top: 12px; padding: 14px; border: 0; border-radius: 12px; font-size: 20px; font-weight: 900; font-style: italic; color: #fff; cursor: pointer;
+    background: linear-gradient(180deg, #f59e0b, #b45309); box-shadow: 0 3px 0 #78350f, 0 0 18px rgba(245,158,11,0.35); }
+  .ch-go.locked { background: #3a3f4b; box-shadow: none; color: #b6bfcc; }
+  /* 문제 화면 */
+  .ch-q-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-weight: 900; color: #ffd166; font-size: 14px; margin-top: 4px; }
+  .ch-qnum { color: #e8edf5; font: italic 900 16px Arial, sans-serif; }
+  .ch-timer { display: flex; align-items: center; gap: 8px; margin: 10px 0 12px; }
+  .ch-timer-bar { flex: 1; height: 12px; border-radius: 999px; background: #1b2333; overflow: hidden; box-shadow: inset 0 1px 3px rgba(0,0,0,0.6); }
+  .ch-timer-bar i { display: block; height: 100%; width: 100%; background: linear-gradient(90deg, #16a34a, #4ade80); box-shadow: 0 0 10px rgba(74,222,128,0.6); }
+  .ch-timer-bar i.warn { background: linear-gradient(90deg, #d97706, #fbbf24); box-shadow: 0 0 10px rgba(251,191,36,0.6); }
+  .ch-timer-bar i.danger { background: linear-gradient(90deg, #b91c1c, #ef4444); box-shadow: 0 0 10px rgba(239,68,68,0.7); }
+  #chTimerNum { min-width: 22px; text-align: right; font: italic 900 22px Arial, sans-serif; }
+  .ch-eq-box { border-radius: 16px; padding: 18px 12px 14px; text-align: center; border: 2px solid #2a3346;
+    background: repeating-linear-gradient(45deg, #0d121c 0 6px, #111827 6px 12px); box-shadow: inset 0 0 24px rgba(0,0,0,0.7); }
+  .ch-eq { font: 900 40px/1.1 Arial, 'Noto Sans KR', sans-serif; letter-spacing: 1px; color: #ffffff; text-shadow: 0 0 10px rgba(255,255,255,0.25); }
+  .ch-ans { margin: 12px auto 0; min-height: 52px; max-width: 220px; border-radius: 12px; background: #050505; border: 2px solid #ffb300;
+    font: 900 38px/52px 'Courier New', monospace; color: #ffc93c; text-shadow: 0 0 6px rgba(255,140,0,0.6); }
+  .ch-ans.empty { border-color: #4b5567; }
+  .ch-keypad { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 14px; }
+  .ch-keypad button { height: 58px; border-radius: 12px; border: 1px solid #2f3a50; font: 900 26px Arial, sans-serif; color: #e8edf5; cursor: pointer;
+    background: linear-gradient(180deg, #1f2a3d, #121a29); box-shadow: 0 3px 0 #070a11; }
+  .ch-keypad button:active { transform: translateY(2px); box-shadow: 0 1px 0 #070a11; }
+  .ch-keypad .k-del { color: #fca5a5; }
+  .ch-keypad .k-ok { grid-column: 1 / -1; font-size: 22px; letter-spacing: 4px; background: linear-gradient(180deg, #22c55e, #15803d); color: #fff; border-color: #15803d; }
+  .ch-keypad .k-ok:disabled { opacity: 0.4; }
+  .ch-pop { position: fixed; inset: 0; z-index: 2600; display: none; align-items: center; justify-content: center; background: rgba(0,0,0,0.6); padding: 16px; }
+  .ch-pop.show { display: flex; }
+  .ch-pop-card { width: min(340px, 92vw); background: #121826; border: 1px solid #2a3346; border-radius: 16px; padding: 18px; text-align: center; box-shadow: 0 10px 30px rgba(0,0,0,0.6); }
+  .ch-pop-msg { font-size: 24px; font-weight: 900; margin-bottom: 14px; }
+  .ch-pop-msg.timeup { color: #fca5a5; }
+  .ch-pop-btns { display: flex; gap: 8px; }
+  .ch-pop-btns .ch-btn { flex: 1; }
+  .ch-pop-note { margin-top: 10px; font-size: 11px; color: #93a0b5; }
+  .ch-btn { padding: 12px 14px; border-radius: 11px; border: 0; font-weight: 900; font-size: 15px; color: #fff; cursor: pointer; background: #2a3447; }
+  .ch-btn.ghost { background: transparent; border: 1px solid #3a475f; color: #cbd5e1; }
+  .ch-btn.go { background: linear-gradient(180deg, #f59e0b, #b45309); box-shadow: 0 2px 0 #78350f; }
+  /* 채점 */
+  /* 챌린지 전면광고 전 안내 (1초 동안 화면 터치 막음) */
+  .ch-ad-note { position: fixed; inset: 0; z-index: 2700; display: none; align-items: center; justify-content: center; background: rgba(0,0,0,0.55); }
+  .ch-ad-note.show { display: flex; }
+  .ch-ad-note-card { padding: 14px 20px; border-radius: 12px; background: #121826; border: 1px solid #2a3346; color: #e8edf5; font-weight: 800; font-size: 15px; }
+  #chResultBody { text-align: center; }
+  .ch-res-band { margin-top: 8px; font-weight: 900; color: #ffd166; }
+  .ch-res-score { font: italic 900 72px/1 Arial, sans-serif; margin-top: 6px; }
+  .ch-res-score small { font-size: 22px; margin-left: 2px; }
+  .ch-res-score.pass { color: #4ade80; text-shadow: 0 0 18px rgba(74,222,128,0.5); }
+  .ch-res-score.fail { color: #fbbf24; }
+  .ch-res-stamp { display: inline-block; margin-top: 8px; padding: 6px 16px; border-radius: 999px; font-weight: 900; font-size: 18px; }
+  .ch-res-stamp.pass { background: #16a34a; color: #fff; }
+  .ch-res-stamp.fail { background: #3a3f4b; color: #fde68a; }
+  .ch-res-sub { margin-top: 8px; color: #cbd5e1; font-weight: 700; font-size: 14px; }
+  .ch-wrong-title { margin: 16px 0 6px; text-align: left; font-weight: 900; color: #fca5a5; }
+  .ch-wrong-list { text-align: left; max-height: 36vh; overflow-y: auto; }
+  .ch-wrong-row { display: flex; justify-content: space-between; gap: 8px; padding: 8px 10px; border-bottom: 1px solid #1f2736; font-size: 16px; }
+  .ch-wq b { color: #4ade80; }
+  .ch-wa { color: #fca5a5; font-size: 13px; white-space: nowrap; }
+  .ch-all-right { margin-top: 16px; font-size: 18px; font-weight: 900; color: #86efac; }
+  .ch-res-btns { display: flex; gap: 8px; margin-top: 16px; flex-wrap: wrap; }
+  .ch-res-btns .ch-btn { flex: 1 1 30%; }
+
+  /* 피라미드 층 선택 (A안 / B안) */
+  .chm-a { display: flex; gap: 8px; align-items: stretch; margin: 2px 0 10px; }
+  .chm-mini { flex: 0 0 62px; touch-action: none; cursor: pointer; display: flex; align-items: center; }
+  .chm-mini-svg { width: 100%; height: auto; display: block; }
+  .chm-mini-lock { font-size: 11px; text-anchor: end; }
+  .chm-zoom { flex: 1 1 auto; min-width: 0; touch-action: none; cursor: grab; border-radius: 12px; overflow: hidden; border: 1px solid #3b2f55; }
+  .chm-zoom-svg { width: 100%; height: auto; display: block; }
+  .chm-zoom-num { font: 900 13px Arial, 'Noto Sans KR', sans-serif; text-anchor: middle; dominant-baseline: central; }
+  .chm-cap-ar { font: 700 11px 'Noto Naskh Arabic', 'Amiri', 'Geeza Pro', 'Traditional Arabic', serif; text-anchor: middle; dominant-baseline: central; direction: rtl; }
+  .chm-base-num { font: 800 5.5px Arial, sans-serif; fill: rgba(74,44,10,0.75); }
+  .chm-base-ic { text-anchor: middle; dominant-baseline: auto; }
+  .chm-zoom-ic { font-size: 12px; text-anchor: middle; dominant-baseline: central; }
+  .chm-btns { flex: 0 0 56px; display: flex; flex-direction: column; justify-content: center; gap: 7px; }
+  .chm-btns .ch-step, .chm-btns .ch-mylv { min-width: 0; width: 100%; padding: 11px 0; }
+  .chm-btns .ch-mylv { font-size: 12px; padding: 9px 0; }
+  .chm-b { margin: 2px 0 10px; }
+  .chm-scroll { height: 50vh; min-height: 260px; overflow-y: auto; border-radius: 12px; border: 1px solid #3b2f55; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; }
+  .chm-b-svg { display: block; }
+  .chm-node { cursor: pointer; }
+  .chm-b-num { font: 900 14px Arial, sans-serif; text-anchor: middle; dominant-baseline: central; pointer-events: none; }
+  .chm-b-ic, .chm-b-flag { font-size: 13px; text-anchor: middle; dominant-baseline: central; pointer-events: none; }
+  .chm-b-paid { fill: #fca5a5; font: 900 12px Arial, 'Noto Sans KR', sans-serif; text-anchor: end; }
+  .ch-go-row { display: flex; gap: 8px; margin-top: 12px; }
+  .ch-go-row .ch-go { flex: 1 1 auto; margin-top: 0; }
+  .ch-go-row .ch-mylv { flex: 0 0 76px; }
+  .ch-step, .ch-mylv { border-color: #4a3d63; background: #1e1733; }
+  .ch-mylv { border-color: #22c55e; color: #86efac; }
   /* 시간 내 문제 풀기 */
   .time-limit-select { margin-left: 8px; padding: 2px 6px; min-width: 64px; }
   #timeLimitRow.is-disabled { opacity: 0.45; }
@@ -1969,11 +2089,72 @@
   </div>
 
   <!-- 설정 모달 -->
+  <!-- 클라이밍 챌린지 화면 (피라미드 층 선택 / 문제 풀기 / 채점) -->
+  <div class="ch-screen" id="challengeScreen">
+    <div class="ch-wrap">
+      <div class="ch-head">
+        <button type="button" class="ch-exit" id="chExitBtn" onclick="exitChallengeScreen()">✕ 나가기</button>
+        <div class="ch-head-title">🏔️ <span id="chTitleText">클라이밍 챌린지</span></div>
+        <div class="ch-nick" id="chNick"></div>
+      </div>
+
+      <div id="chMapView">
+        <div class="chm-a" id="chMapA">
+          <div class="chm-mini" id="chMini"></div>
+          <div class="chm-zoom" id="chZoom"></div>
+          <div class="chm-btns">
+            <button type="button" class="ch-step" onclick="chJump(1)">+10</button>
+            <button type="button" class="ch-step" onclick="chStep(1)">+1</button>
+            <button type="button" class="ch-mylv" onclick="chMyLevel()">내 층</button>
+            <button type="button" class="ch-step" onclick="chStep(-1)">−1</button>
+            <button type="button" class="ch-step" onclick="chJump(-1)">−10</button>
+          </div>
+        </div>
+        <div class="chm-b" id="chMapB" style="display:none"><div class="chm-scroll" id="chScrollB"></div></div>
+        <div class="ch-info" id="chInfo"></div>
+        <div class="ch-go-row">
+          <button type="button" class="ch-go" id="chGoBtn" onclick="chTryStart()">도전!</button>
+          <button type="button" class="ch-mylv ch-b-only" onclick="chMyLevel()" style="display:none">내 층</button>
+        </div>
+      </div>
+
+      <div id="chQuizView" style="display:none">
+        <div class="ch-q-top"><span id="chQuizBand"></span><span class="ch-qnum" id="chQNum"></span></div>
+        <div class="ch-timer"><div class="ch-timer-bar"><i id="chTimerFill"></i></div><span id="chTimerNum">5</span></div>
+        <div class="ch-eq-box"><div class="ch-eq" id="chEq"></div><div class="ch-ans empty" id="chAns"></div></div>
+        <div class="ch-keypad">
+          <button type="button" onclick="chKey('1')">1</button><button type="button" onclick="chKey('2')">2</button><button type="button" onclick="chKey('3')">3</button>
+          <button type="button" onclick="chKey('4')">4</button><button type="button" onclick="chKey('5')">5</button><button type="button" onclick="chKey('6')">6</button>
+          <button type="button" onclick="chKey('7')">7</button><button type="button" onclick="chKey('8')">8</button><button type="button" onclick="chKey('9')">9</button>
+          <button type="button" class="k-del" onclick="chKey('del')">⌫</button><button type="button" onclick="chKey('0')">0</button><button type="button" class="k-del" onclick="chKey('del')">⌫</button>
+          <button type="button" class="k-ok" id="chKeyOk" onclick="chKey('ok')">입력</button>
+        </div>
+        <div class="ch-pop" id="chPop">
+          <div class="ch-pop-card">
+            <div class="ch-pop-msg" id="chPopMsg"></div>
+            <div class="ch-pop-btns">
+              <button type="button" class="ch-btn ghost" id="chPopStop" onclick="chStop()">중지</button>
+              <button type="button" class="ch-btn go" id="chPopNext" onclick="chNext()">다음 문제 ▶</button>
+            </div>
+            <div class="ch-pop-note" id="chPopNote"></div>
+          </div>
+        </div>
+      </div>
+
+      <div id="chResultView" style="display:none"><div id="chResultBody"></div></div>
+    </div>
+    <div class="ch-ad-note" id="chAdNote"><div class="ch-ad-note-card" id="chAdNoteText"></div></div>
+  </div>
+
   <div class="overlay" id="settingsModal">
     <div class="modal-card">
       <h2 class="modal-title" id="settingsModalTitle">⚙️ 게임 설정</h2>
+      <div class="app-mode-switch" id="appModeSwitch">
+        <button type="button" data-mode="game" id="btnModeGame" onclick="setAppMode('game')">🐪 보드게임</button>
+        <button type="button" data-mode="challenge" id="btnModeChallenge" onclick="setAppMode('challenge')">🏔️ 클라이밍 챌린지</button>
+      </div>
 
-      <div class="setting-group">
+      <div class="setting-group keep-in-challenge">
         <label class="setting-label" id="lblLang">0. 언어 선택 (Language / TTS 음성)</label>
         <select id="languageSelect" onchange="onLanguageSelectChange()" style="width:100%;">
           <option value="en">English (영어)</option>
@@ -1985,7 +2166,7 @@
         <div class="board-move-rule-note" id="voiceDataNote">* 음성 데이터가 설치되지 않은 경우 음성 중계가 정상작동하지 않습니다.</div>
       </div>
 
-      <div class="setting-group">
+      <div class="setting-group keep-in-challenge">
         <label class="setting-label" id="lblUserReg">1. 사용자 등록 (최대 6명, 별명만 저장)</label>
         <div class="user-reg-input-row">
           <input type="text" id="userRegInput" maxlength="10" autocomplete="off" placeholder="별명 입력" onkeydown="if(event.key==='Enter'){addRegisteredUser();}" />
@@ -1996,6 +2177,13 @@
         <div class="board-move-rule-note" id="userRegNote" style="white-space:pre-line;">* 사용자 등록을 하지 않아도 게임을 할 수 있습니다.
 * 등록된 사용자의 기록은 기기에 저장됩니다.
 * 별명만 사용하세요.</div>
+      </div>
+
+      <div class="setting-group keep-in-challenge ch-only" id="challengeSetupGroup">
+        <label class="setting-label" id="lblChNick">2. 챌린지 별명 선택</label>
+        <select id="chNickSelect" style="width:100%;"></select>
+        <div class="board-move-rule-note" id="chNickNone" style="display:none;">등록된 별명이 없습니다. 위 1번에서 별명을 먼저 등록하세요.</div>
+        <div class="board-move-rule-note" id="chNickNote">* 기록은 별명별로 이 기기에 저장됩니다.</div>
       </div>
 
       <div class="setting-group">
@@ -3435,6 +3623,7 @@
     }
 
     updateEventCountText(langOverride);
+    if (typeof applyChallengeTexts === 'function') applyChallengeTexts(langOverride);
   }
 
   function onLanguageSelectChange() {
@@ -6036,6 +6225,7 @@
     syncSettingsCancelButtonVisibility();
     clearTTSQueue();
     tempLang = config.lang;
+    syncAppModeUI();
     tempSetupPlayers = JSON.parse(JSON.stringify(players));
     openNameComboIdx = -1;
     userRegEditId = null;
@@ -6604,6 +6794,7 @@
 
   function afterUserRegistryChange() {
     renderUserRegistrationUI();
+    renderChallengeNickSelect();
     if (tempSetupPlayers.length > 0) renderPlayerInputs();
   }
 
@@ -6846,6 +7037,7 @@
 
   function applySettingsAndStart() {
     if (firePendingPodiumAd('newGame', applySettingsAndStart)) return;
+    if (appMode === 'challenge') { startChallengeFromSettings(); return; } // 클라이밍 챌린지
     sfxClick();
     settingsOpenedFromPodium = false;
     syncSettingsCancelButtonVisibility();
@@ -9090,6 +9282,982 @@
       announce(L.podiumAnnounce(sorted[0].name), true, false);
     });
   }
+
+
+  // =====================================================================
+  // 클라이밍 챌린지: 100층 출제 규칙 (1~99 범위 두 수의 연산, 단계마다 20문제, 3~5초)
+  //   10·20·…·100단계 = 레벨 테스트, 50단계부터 유료
+  // =====================================================================
+  const CH_TOTAL_LEVELS = 100;
+  const CH_QUESTIONS = 20;
+  const CH_PASS_CORRECT = 18;          // 90점 = 20문제 중 18문제
+  const CH_PAID_FROM = 50;
+  const chIsTest = (lv) => lv % 10 === 0;
+  const chRnd = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+  const chPick = (arr) => arr[Math.floor(Math.random() * arr.length)];
+  const chAddCarry = (a, b) => (a % 10) + (b % 10) >= 10;
+  const chSubBorrow = (a, b) => (a % 10) < (b % 10);
+
+  // 조건(pred)에 맞는 두 수를 고름
+  function chTry(make, pred) {
+    for (let i = 0; i < 400; i++) {
+      const q = make();
+      if (!pred || pred(q)) return q;
+    }
+    return make();
+  }
+  const Q = (a, op, b) => ({ a, op, b });
+
+  // ---- 문제 유형 ----
+  const G = {
+    // 한 자리 덧셈
+    add1: (maxSum, carryRate) => () => {
+      const want = carryRate === undefined ? null : Math.random() < carryRate;
+      return chTry(() => Q(chRnd(1, 9), '+', chRnd(1, 9)),
+        q => q.a + q.b <= maxSum && (want === null || chAddCarry(q.a, q.b) === want));
+    },
+    add1Small: () => chTry(() => Q(chRnd(1, 5), '+', chRnd(1, 5)), q => q.a + q.b <= 10),
+    add1Range: (lo, hi) => () => chTry(() => Q(chRnd(1, 9), '+', chRnd(1, 9)), q => q.a + q.b >= lo && q.a + q.b <= hi),
+    teenPlus1NoCarry: () => chTry(() => Q(chRnd(10, 19), '+', chRnd(1, 9)), q => !chAddCarry(q.a, q.b)),
+    // 한 자리 뺄셈
+    sub1Small: () => chTry(() => Q(chRnd(2, 10), '−', chRnd(1, 9)), q => q.a > q.b),
+    sub1Borrow: () => chTry(() => Q(chRnd(11, 18), '−', chRnd(2, 9)), q => chSubBorrow(q.a, q.b) && q.a - q.b > 0),
+    // 한 자리 덧셈·뺄셈 섞기 (18 이하)
+    mix1: (carryRate) => () => {
+      const want = carryRate === undefined ? null : Math.random() < carryRate;
+      if (Math.random() < 0.5) {
+        return chTry(() => Q(chRnd(1, 9), '+', chRnd(1, 9)), q => want === null || chAddCarry(q.a, q.b) === want);
+      }
+      return chTry(() => Q(chRnd(2, 18), '−', chRnd(1, 9)),
+        q => q.a > q.b && (want === null || (q.a >= 10 ? chSubBorrow(q.a, q.b) : false) === want));
+    },
+    // 두 자리 ± 한 자리
+    a2p1: (carry) => () => chTry(() => Q(chRnd(10, 89), '+', chRnd(1, 9)), q => chAddCarry(q.a, q.b) === carry && q.a + q.b <= 99),
+    a2m1: (borrow) => () => chTry(() => Q(chRnd(11, 99), '−', chRnd(1, 9)), q => chSubBorrow(q.a, q.b) === borrow && q.a - q.b >= 10),
+    a2pm1: (carryRate) => () => {
+      const want = Math.random() < carryRate;
+      return Math.random() < 0.5 ? G.a2p1(want)() : G.a2m1(want)();
+    },
+    // 10의 배수
+    tens: () => Math.random() < 0.5
+      ? chTry(() => Q(chRnd(1, 8) * 10, '+', chRnd(1, 8) * 10), q => q.a + q.b <= 90)
+      : chTry(() => Q(chRnd(2, 9) * 10, '−', chRnd(1, 8) * 10), q => q.a > q.b),
+    a2pmTens: () => Math.random() < 0.5
+      ? chTry(() => Q(chRnd(11, 89), '+', chRnd(1, 8) * 10), q => q.a % 10 !== 0 && q.a + q.b <= 99)
+      : chTry(() => Q(chRnd(21, 99), '−', chRnd(1, 8) * 10), q => q.a % 10 !== 0 && q.a - q.b >= 1),
+    // 두 자리 ± 두 자리
+    a2p2: (carry, maxSum = 99) => () => chTry(() => Q(chRnd(10, 89), '+', chRnd(10, 89)),
+      q => chAddCarry(q.a, q.b) === carry && q.a + q.b <= maxSum && q.a % 10 && q.b % 10),
+    a2m2: (borrow) => () => chTry(() => Q(chRnd(20, 99), '−', chRnd(10, 89)),
+      q => q.a > q.b && chSubBorrow(q.a, q.b) === borrow && q.b % 10 !== 0),
+    a2pm2: (carryRate) => () => {
+      const want = Math.random() < carryRate;
+      return Math.random() < 0.5 ? G.a2p2(want)() : G.a2m2(want)();
+    },
+    over100: () => chTry(() => Q(chRnd(20, 99), '+', chRnd(20, 99)), q => q.a + q.b > 100),
+    diffSmall: () => chTry(() => Q(chRnd(20, 99), '−', chRnd(10, 98)), q => q.a > q.b && q.a - q.b <= 9),
+    // 곱셈 (구구단)
+    mul: (dans) => () => { const d = chPick(dans), n = chRnd(2, 9); return Math.random() < 0.5 ? Q(d, '×', n) : Q(n, '×', d); },
+    mulAll: (hardRate) => () => {
+      if (hardRate && Math.random() < hardRate) return Q(chRnd(6, 9), '×', chRnd(2, 9));
+      return Q(chRnd(2, 9), '×', chRnd(2, 9));
+    },
+    // 나눗셈 (구구단 거꾸로, 몫 1~9)
+    // 나누는 수가 두 개뿐이면 몫 10까지 (20문제를 겹치지 않게)
+    div: (ds) => () => { const d = chPick(ds), q = chRnd(1, ds.length <= 2 ? 10 : 9); return Q(d * q, '÷', d); },
+    // 10의 배수 곱셈
+    mulTens: () => Math.random() < 0.5 ? Q(chRnd(2, 9), '×', chRnd(2, 9) * 10) : Q(chRnd(11, 99), '×', 10),
+    // 두 자리 × 한 자리
+    m2x1: (carry) => () => chTry(() => Q(chRnd(11, 99), '×', chRnd(2, 9)),
+      q => carry ? (q.a % 10) * q.b >= 10 : ((q.a % 10) * q.b < 10 && Math.floor(q.a / 10) * q.b < 10)),
+    d2by1: () => chTry(() => { const d = chRnd(2, 9), qq = chRnd(10, 49); return Q(d * qq, '÷', d); }, q => q.a <= 99),
+    // 두 자리 × 두 자리
+    m11: () => Math.random() < 0.5 ? Q(chRnd(12, 99), '×', 11) : Q(chRnd(11, 49), '×', chPick([20, 30, 40, 50])),
+    m2x2: (aLo, aHi, bLo, bHi, pred) => () => chTry(() => {
+      const x = chRnd(aLo, aHi), y = chRnd(bLo, bHi);
+      return Math.random() < 0.5 ? Q(x, '×', y) : Q(y, '×', x);
+    }, pred)
+  };
+  const hasBigDigit = (n) => (n % 10) >= 6 || Math.floor(n / 10) >= 6;
+  // 여러 유형을 비율대로 섞기: [[비율, 만들기], ...]
+  const chMix = (parts) => () => {
+    let r = Math.random(), acc = 0;
+    for (const [w, f] of parts) { acc += w; if (r < acc) return f(); }
+    return parts[parts.length - 1][1]();
+  };
+
+  // ---- 단계별 규칙: [제한 시간(초), 문제 만들기, 예시] ----
+  const CH_LEVELS = [null,
+    /* 1 */ [7, G.add1Small, '2 + 3'],
+    /* 2 */ [7, G.add1(10), '6 + 3'],
+    /* 3 */ [6, G.add1(10), '4 + 5'],
+    /* 4 */ [7, G.add1Range(11, 18), '7 + 6'],
+    /* 5 */ [6, G.add1Range(11, 18), '8 + 5'],
+    /* 6 */ [6, G.add1(18), '9 + 4'],
+    /* 7 */ [5, G.add1(18), '3 + 8'],
+    /* 8 */ [5, G.add1(18, 0.7), '7 + 9'],
+    /* 9 */ [5, G.add1(18, 1), '8 + 8'],
+    /* 10 */ [5, chMix([[0.7, G.add1(18, 0.7)], [0.3, G.teenPlus1NoCarry]]), '13 + 4'],
+    /* 11 */ [7, G.sub1Small, '8 − 3'],
+    /* 12 */ [6, G.sub1Small, '10 − 4'],
+    /* 13 */ [6.5, G.sub1Borrow, '14 − 6'],
+    /* 14 */ [5.5, G.sub1Borrow, '12 − 5'],
+    /* 15 */ [4.5, G.sub1Borrow, '16 − 9'],
+    /* 16 */ [6.5, G.mix1(), '13 − 8'],
+    /* 17 */ [5.5, G.mix1(), '6 + 9'],
+    /* 18 */ [4.5, G.mix1(), '15 − 6'],
+    /* 19 */ [4.5, G.mix1(1), '9 + 7'],
+    /* 20 */ [4.5, chMix([[0.7, G.mix1(0.6)], [0.3, G.a2pm1(0)]]), '24 + 3'],
+    /* 21 */ [6.5, G.a2p1(false), '23 + 4'],
+    /* 22 */ [6.5, G.a2m1(false), '27 − 5'],
+    /* 23 */ [5.5, G.a2pm1(0), '46 + 3'],
+    /* 24 */ [6.5, G.a2p1(true), '27 + 8'],
+    /* 25 */ [6.5, G.a2m1(true), '32 − 7'],
+    /* 26 */ [6.5, G.a2pm1(1), '38 + 5'],
+    /* 27 */ [5.5, G.a2pm1(1), '73 − 8'],
+    /* 28 */ [4.5, G.a2pm1(1), '57 + 7'],
+    /* 29 */ [4.5, G.a2pm1(0.7), '62 − 4'],
+    /* 30 */ [4.5, chMix([[0.7, G.a2pm1(0.7)], [0.3, G.a2pmTens]]), '45 + 30'],
+    /* 31 */ [6.5, G.tens, '30 + 40'],
+    /* 32 */ [6.5, G.a2pmTens, '82 − 40'],
+    /* 33 */ [6.5, G.a2p2(false), '23 + 45'],
+    /* 34 */ [6.5, G.a2m2(false), '78 − 35'],
+    /* 35 */ [5, G.a2pm2(0), '52 + 36'],
+    /* 36 */ [6, G.a2p2(true), '38 + 47'],
+    /* 37 */ [6, G.a2m2(true), '72 − 38'],
+    /* 38 */ [6, G.a2pm2(1), '29 + 56'],
+    /* 39 */ [5, G.a2pm2(1), '63 − 28'],
+    /* 40 */ [5, chMix([[0.7, G.a2pm2(0.7)], [0.3, G.over100]]), '56 + 62'],
+    /* 41 */ [5, G.a2pm2(1), '91 − 56'],
+    /* 42 */ [6, G.over100, '67 + 58'],
+    /* 43 */ [5, G.over100, '79 + 46'],
+    /* 44 */ [5, G.diffSmall, '52 − 47'],
+    /* 45 */ [4, G.a2pm2(0.5), '80 − 37'],
+    /* 46 */ [4, G.a2pm2(0.7), '58 + 27'],
+    /* 47 */ [4, G.a2pm2(1), '62 − 35'],
+    /* 48 */ [4, chMix([[0.6, G.a2pm2(0.8)], [0.4, G.over100]]), '87 + 65'],
+    /* 49 */ [4, chMix([[0.5, G.a2pm2(0.8)], [0.25, G.over100], [0.25, G.diffSmall]]), '53 − 48'],
+    /* 50 */ [4, chMix([[0.7, chMix([[0.5, G.a2pm2(0.8)], [0.25, G.over100], [0.25, G.diffSmall]])], [0.3, G.mul([2, 5])]]), '5 × 7'],
+    /* 51 */ [6, G.mul([2, 5]), '2 × 7'],
+    /* 52 */ [6, G.mul([3, 4]), '3 × 8'],
+    /* 53 */ [5, G.mul([2, 3, 4, 5]), '4 × 7'],
+    /* 54 */ [6, G.mul([6, 7]), '7 × 8'],
+    /* 55 */ [6, G.mul([8, 9]), '9 × 6'],
+    /* 56 */ [5, G.mul([6, 7, 8, 9]), '8 × 7'],
+    /* 57 */ [4.5, G.mulAll(), '6 × 9'],
+    /* 58 */ [3.5, G.mulAll(), '7 × 6'],
+    /* 59 */ [3.5, G.mulAll(0.7), '8 × 9'],
+    /* 60 */ [3.5, chMix([[0.7, G.mulAll(0.5)], [0.3, G.div([2, 5])]]), '35 ÷ 5'],
+    /* 61 */ [5.5, G.div([2, 5]), '14 ÷ 2'],
+    /* 62 */ [5.5, G.div([3, 4]), '27 ÷ 3'],
+    /* 63 */ [4.5, G.div([2, 3, 4, 5]), '24 ÷ 4'],
+    /* 64 */ [5.5, G.div([6, 7]), '42 ÷ 6'],
+    /* 65 */ [5.5, G.div([8, 9]), '72 ÷ 8'],
+    /* 66 */ [4.5, G.div([6, 7, 8, 9]), '54 ÷ 9'],
+    /* 67 */ [4.5, G.div([2, 3, 4, 5, 6, 7, 8, 9]), '48 ÷ 6'],
+    /* 68 */ [3.5, G.div([2, 3, 4, 5, 6, 7, 8, 9]), '81 ÷ 9'],
+    /* 69 */ [4.5, chMix([[0.5, G.mulAll()], [0.5, G.div([2, 3, 4, 5, 6, 7, 8, 9])]]), '56 ÷ 8'],
+    /* 70 */ [3.5, chMix([[0.5, G.mulAll(0.6)], [0.5, G.div([6, 7, 8, 9])]]), '63 ÷ 7'],
+    /* 71 */ [5.5, chMix([[0.67, G.mix1()], [0.33, G.mulAll()]]), '6 × 7'],
+    /* 72 */ [5.5, chMix([[0.25, G.add1(18)], [0.25, G.sub1Borrow], [0.25, G.mulAll()], [0.25, G.div([2, 3, 4, 5, 6, 7, 8, 9])]]), '36 ÷ 4'],
+    /* 73 */ [4.5, chMix([[0.25, G.add1(18)], [0.25, G.sub1Borrow], [0.25, G.mulAll()], [0.25, G.div([2, 3, 4, 5, 6, 7, 8, 9])]]), '7 × 9'],
+    /* 74 */ [3.5, chMix([[0.25, G.add1(18)], [0.25, G.sub1Borrow], [0.25, G.mulAll()], [0.25, G.div([2, 3, 4, 5, 6, 7, 8, 9])]]), '64 ÷ 8'],
+    /* 75 */ [5.5, chMix([[0.5, G.a2pm2(0.5)], [0.25, G.mulAll()], [0.25, G.div([2, 3, 4, 5, 6, 7, 8, 9])]]), '47 + 38'],
+    /* 76 */ [4.5, chMix([[0.5, G.a2pm2(0.5)], [0.25, G.mulAll()], [0.25, G.div([2, 3, 4, 5, 6, 7, 8, 9])]]), '54 ÷ 6'],
+    /* 77 */ [3.5, chMix([[0.5, G.a2pm2(0.5)], [0.25, G.mulAll()], [0.25, G.div([2, 3, 4, 5, 6, 7, 8, 9])]]), '9 × 8'],
+    /* 78 */ [5.5, G.mulTens, '7 × 30'],
+    /* 79 */ [4, G.mulTens, '37 × 10'],
+    /* 80 */ [4, chMix([[0.7, chMix([[0.5, G.a2pm2(0.5)], [0.25, G.mulAll()], [0.25, G.div([2, 3, 4, 5, 6, 7, 8, 9])]])], [0.3, G.m2x1(false)]]), '23 × 3'],
+    /* 81 */ [5, G.m2x1(false), '23 × 3'],
+    /* 82 */ [5, G.m2x1(true), '27 × 4'],
+    /* 83 */ [4, G.m2x1(true), '36 × 7'],
+    /* 84 */ [5, G.d2by1, '84 ÷ 4'],
+    /* 85 */ [4, G.d2by1, '96 ÷ 8'],
+    /* 86 */ [4, chMix([[0.5, G.m2x1(true)], [0.5, G.d2by1]]), '48 × 3'],
+    /* 87 */ [3, chMix([[0.5, G.m2x1(true)], [0.5, G.d2by1]]), '78 ÷ 6'],
+    /* 88 */ [5, G.m11, '23 × 11'],
+    /* 89 */ [5, G.m2x2(11, 19, 11, 19), '12 × 13'],
+    /* 90 */ [5, G.m2x2(11, 29, 11, 19), '24 × 17'],
+    /* 91 */ [4, G.m2x2(11, 29, 11, 19), '18 × 16'],
+    /* 92 */ [5, G.m2x2(20, 49, 11, 19), '34 × 15'],
+    /* 93 */ [4, G.m2x2(20, 49, 11, 19), '46 × 13'],
+    /* 94 */ [5, G.m2x2(11, 49, 11, 49), '27 × 32'],
+    /* 95 */ [4, G.m2x2(11, 49, 11, 49), '38 × 24'],
+    /* 96 */ [5, G.m2x2(11, 99, 11, 29), '76 × 18'],
+    /* 97 */ [5, G.m2x2(11, 99, 11, 99), '47 × 86'],
+    /* 98 */ [4, G.m2x2(11, 99, 11, 99), '63 × 58'],
+    /* 99 */ [4, G.m2x2(11, 99, 11, 99, q => hasBigDigit(q.a) && hasBigDigit(q.b)), '78 × 69'],
+    /* 100 */ [3, G.m2x2(10, 99, 10, 99), '87 × 96']
+  ];
+
+  function chAnswer(q) {
+    if (q.op === '+') return q.a + q.b;
+    if (q.op === '−') return q.a - q.b;
+    if (q.op === '×') return q.a * q.b;
+    return q.a / q.b;
+  }
+  // 한 단계 20문제 (같은 문제 없이)
+  function makeChallengeSet(level) {
+    const spec = CH_LEVELS[level];
+    const seen = new Set(), list = [];
+    for (let i = 0; list.length < CH_QUESTIONS && i < 2000; i++) {
+      const q = spec[1]();
+      const key = `${q.a}${q.op}${q.b}`;
+      if (seen.has(key) && i < 1500) continue;
+      seen.add(key);
+      q.ans = chAnswer(q);
+      list.push(q);
+    }
+    return list;
+  }
+
+  // ---- 챌린지 모드 문구 (5개 언어) ----
+  const CH_I18N = {
+    ko: {
+      modeGame: '🐪 보드게임', modeChallenge: '🏔️ 클라이밍 챌린지', nickLabel: '2. 챌린지 별명 선택',
+      nickNone: '등록된 별명이 없습니다. 위 1번에서 별명을 먼저 등록하세요.', nickNote: '* 기록은 별명별로 이 기기에 저장됩니다.',
+      startBtn: '챌린지 시작', needNickTitle: '별명을 먼저 등록하세요', title: '클라이밍 챌린지', exit: '✕ 나가기', myLevel: '내 층', go: '도전!',
+      lvName: n => `${n}층`, paidFrom: '50층부터 유료', perQ: s => `문제당 ${s}초`, qCount: '20문제 · 18문제 이상 맞히면 통과', example: '예시',
+      stTest: lv => `★ 레벨 테스트 · 통과하면 ${lv}층까지 한 번에 통과`, stCleared: b => `⭐ 통과 · 최고 ${b}점`, stOpen: '도전할 수 있어요',
+      stLocked: n => `🔒 ${n}층을 통과해야 도전할 수 있어요`, stPaid: '🔒 유료 (50층부터)',
+      paidTitle: '유료 버전 층', paidMsg: '50층부터는 유료 버전에서 도전할 수 있어요.', lockedTitle: '아직 잠겨 있어요',
+      qOf: (i, n) => `문제 ${i} / ${n}`, yourAns: (i, a) => `${i}번 답: ${a}`, timeUp: '⏰ 시간 초과', stop: '중지', next: '다음 문제 ▶', grade: '채점하기 ✓',
+      stopNote: '중지하면 이 층을 처음부터 다시 해요.', pts: '점', pass: 'PASS · 통과!', fail: '다시 도전!',
+      passTest: lv => `${lv}층까지 모두 통과 처리했어요!`, needMore: n => `${n}문제 더 맞히면 통과해요.`, correctCount: (c, n) => `${n}문제 중 ${c}문제 정답`,
+      wrongTitle: '틀린 문제', allRight: '모두 맞혔어요! 🎉', myWas: a => `내 답 ${a}`, noAns: '시간 초과',
+      retry: '다시 도전', toMap: '층 선택', nextLv: '다음 층 ▶', ready: '준비!',
+      bands: ['아기 낙타', '모래 산책가', '오아시스 탐험가', '사막 여행자', '캐러밴 길잡이', '모래폭풍 돌파자', '피라미드 등반가', '사막의 별', '파라오의 낙타', '전설의 낙타'],
+      ops: ['한 자리 덧셈', '한 자리 뺄셈·덧뺄 섞기', '두 자리 ± 한 자리', '두 자리 ± 두 자리', '덧셈·뺄셈 종합', '곱셈 (구구단)', '나눗셈', '사칙 섞기', '두 자리 × ÷ 한 자리', '두 자리 × 두 자리']
+    },
+    en: {
+      modeGame: '🐪 Board Game', modeChallenge: '🏔️ Climbing Challenge', nickLabel: '2. Choose your nickname',
+      nickNone: 'No nickname yet. Register one in step 1 above.', nickNote: '* Progress is saved on this device for each nickname.',
+      startBtn: 'Start Challenge', needNickTitle: 'Register a nickname first', title: 'Climbing Challenge', exit: '✕ Exit', myLevel: 'My floor', go: 'Go!',
+      lvName: n => `Floor ${n}`, paidFrom: 'Premium from floor 50', perQ: s => `${s}s per question`, qCount: '20 questions · pass with 18+', example: 'Example',
+      stTest: lv => `★ Level test · pass to clear up to floor ${lv}`, stCleared: b => `⭐ Cleared · best ${b}`, stOpen: 'Ready to play',
+      stLocked: n => `🔒 Clear floor ${n} first`, stPaid: '🔒 Premium (floor 50+)',
+      paidTitle: 'Premium Floor', paidMsg: 'Floors 50 and up are available in the premium version.', lockedTitle: 'Locked',
+      qOf: (i, n) => `Question ${i} / ${n}`, yourAns: (i, a) => `Answer ${i}: ${a}`, timeUp: "⏰ Time's up", stop: 'Stop', next: 'Next ▶', grade: 'Score it ✓',
+      stopNote: 'Stopping restarts this floor from the beginning.', pts: ' pts', pass: 'PASS!', fail: 'Try again!',
+      passTest: lv => `All floors up to ${lv} are now cleared!`, needMore: n => `${n} more correct to pass.`, correctCount: (c, n) => `${c} of ${n} correct`,
+      wrongTitle: 'Wrong answers', allRight: 'All correct! 🎉', myWas: a => `you: ${a}`, noAns: 'time up',
+      retry: 'Retry', toMap: 'Floors', nextLv: 'Next floor ▶', ready: 'Ready!',
+      bands: ['Baby Camel', 'Sand Walker', 'Oasis Explorer', 'Desert Traveler', 'Caravan Guide', 'Sandstorm Breaker', 'Pyramid Climber', 'Desert Star', "Pharaoh's Camel", 'Legendary Camel'],
+      ops: ['1-digit addition', '1-digit subtraction & mix', '2-digit ± 1-digit', '2-digit ± 2-digit', 'Add & subtract mix', 'Times tables', 'Division', 'Mixed operations', '2-digit × ÷ 1-digit', '2-digit × 2-digit']
+    },
+    es: {
+      modeGame: '🐪 Juego de tablero', modeChallenge: '🏔️ Desafío de escalada', nickLabel: '2. Elige tu apodo',
+      nickNone: 'Aún no hay apodos. Registra uno en el paso 1.', nickNote: '* El progreso se guarda en este dispositivo para cada apodo.',
+      startBtn: 'Empezar desafío', needNickTitle: 'Primero registra un apodo', title: 'Desafío de escalada', exit: '✕ Salir', myLevel: 'Mi piso', go: '¡Adelante!',
+      lvName: n => `Piso ${n}`, paidFrom: 'Premium desde el piso 50', perQ: s => `${s} s por pregunta`, qCount: '20 preguntas · aprueba con 18+', example: 'Ejemplo',
+      stTest: lv => `★ Prueba de nivel · aprueba para superar hasta el piso ${lv}`, stCleared: b => `⭐ Superado · mejor ${b}`, stOpen: 'Listo para jugar',
+      stLocked: n => `🔒 Supera primero el piso ${n}`, stPaid: '🔒 Premium (piso 50+)',
+      paidTitle: 'Piso premium', paidMsg: 'Los pisos 50 en adelante están en la versión premium.', lockedTitle: 'Bloqueado',
+      qOf: (i, n) => `Pregunta ${i} / ${n}`, yourAns: (i, a) => `Respuesta ${i}: ${a}`, timeUp: '⏰ Se acabó el tiempo', stop: 'Parar', next: 'Siguiente ▶', grade: 'Calificar ✓',
+      stopNote: 'Si paras, el piso empieza de nuevo.', pts: ' pts', pass: '¡APROBADO!', fail: '¡Inténtalo de nuevo!',
+      passTest: lv => `¡Pisos hasta el ${lv} superados!`, needMore: n => `Te faltan ${n} aciertos para aprobar.`, correctCount: (c, n) => `${c} de ${n} correctas`,
+      wrongTitle: 'Respuestas incorrectas', allRight: '¡Todo correcto! 🎉', myWas: a => `tú: ${a}`, noAns: 'sin tiempo',
+      retry: 'Reintentar', toMap: 'Pisos', nextLv: 'Siguiente piso ▶', ready: '¡Listos!',
+      bands: ['Camellito', 'Caminante de arena', 'Explorador del oasis', 'Viajero del desierto', 'Guía de caravana', 'Rompetormentas', 'Escalador de pirámides', 'Estrella del desierto', 'Camello del faraón', 'Camello legendario'],
+      ops: ['Suma de 1 cifra', 'Resta de 1 cifra y mezcla', '2 cifras ± 1 cifra', '2 cifras ± 2 cifras', 'Sumas y restas mezcladas', 'Tablas de multiplicar', 'División', 'Operaciones mezcladas', '2 cifras × ÷ 1 cifra', '2 cifras × 2 cifras']
+    },
+    pt: {
+      modeGame: '🐪 Jogo de tabuleiro', modeChallenge: '🏔️ Desafio de escalada', nickLabel: '2. Escolha seu apelido',
+      nickNone: 'Ainda não há apelidos. Cadastre um no passo 1.', nickNote: '* O progresso é salvo neste aparelho para cada apelido.',
+      startBtn: 'Começar desafio', needNickTitle: 'Cadastre um apelido primeiro', title: 'Desafio de escalada', exit: '✕ Sair', myLevel: 'Meu andar', go: 'Vai!',
+      lvName: n => `Andar ${n}`, paidFrom: 'Premium a partir do andar 50', perQ: s => `${s} s por questão`, qCount: '20 questões · passa com 18+', example: 'Exemplo',
+      stTest: lv => `★ Teste de nível · passe para concluir até o andar ${lv}`, stCleared: b => `⭐ Concluído · melhor ${b}`, stOpen: 'Pronto para jogar',
+      stLocked: n => `🔒 Conclua o andar ${n} primeiro`, stPaid: '🔒 Premium (andar 50+)',
+      paidTitle: 'Andar premium', paidMsg: 'Os andares 50 em diante estão na versão premium.', lockedTitle: 'Bloqueado',
+      qOf: (i, n) => `Questão ${i} / ${n}`, yourAns: (i, a) => `Resposta ${i}: ${a}`, timeUp: '⏰ Tempo esgotado', stop: 'Parar', next: 'Próxima ▶', grade: 'Corrigir ✓',
+      stopNote: 'Se parar, o andar recomeça do início.', pts: ' pts', pass: 'APROVADO!', fail: 'Tente de novo!',
+      passTest: lv => `Andares até o ${lv} concluídos!`, needMore: n => `Faltam ${n} acertos para passar.`, correctCount: (c, n) => `${c} de ${n} corretas`,
+      wrongTitle: 'Respostas erradas', allRight: 'Tudo certo! 🎉', myWas: a => `você: ${a}`, noAns: 'sem tempo',
+      retry: 'Tentar de novo', toMap: 'Andares', nextLv: 'Próximo andar ▶', ready: 'Prontos!',
+      bands: ['Camelinho', 'Andarilho da areia', 'Explorador do oásis', 'Viajante do deserto', 'Guia de caravana', 'Vence-tempestades', 'Escalador de pirâmides', 'Estrela do deserto', 'Camelo do faraó', 'Camelo lendário'],
+      ops: ['Adição de 1 algarismo', 'Subtração de 1 algarismo e mistura', '2 algarismos ± 1', '2 algarismos ± 2', 'Adição e subtração mistas', 'Tabuada', 'Divisão', 'Operações mistas', '2 algarismos × ÷ 1', '2 algarismos × 2']
+    },
+    ja: {
+      modeGame: '🐪 ボードゲーム', modeChallenge: '🏔️ クライミングチャレンジ', nickLabel: '2. ニックネームを選ぶ',
+      nickNone: 'ニックネームがありません。上の1で登録してください。', nickNote: '* 記録はニックネームごとにこの端末に保存されます。',
+      startBtn: 'チャレンジ開始', needNickTitle: '先にニックネームを登録してください', title: 'クライミングチャレンジ', exit: '✕ 終了', myLevel: '自分の階', go: 'チャレンジ！',
+      lvName: n => `${n}階`, paidFrom: '50階からプレミアム', perQ: s => `1問${s}秒`, qCount: '20問・18問以上で合格', example: '例',
+      stTest: lv => `★ レベルテスト・合格で${lv}階まで一気にクリア`, stCleared: b => `⭐ クリア・最高${b}点`, stOpen: 'チャレンジできます',
+      stLocked: n => `🔒 先に${n}階をクリアしてください`, stPaid: '🔒 プレミアム（50階から）',
+      paidTitle: 'プレミアムの階', paidMsg: '50階以降はプレミアム版でチャレンジできます。', lockedTitle: 'まだロック中',
+      qOf: (i, n) => `第${i}問 / ${n}`, yourAns: (i, a) => `${i}問目の答え：${a}`, timeUp: '⏰ 時間切れ', stop: '中止', next: '次の問題 ▶', grade: '採点する ✓',
+      stopNote: '中止するとこの階は最初からやり直しです。', pts: '点', pass: '合格！', fail: 'もう一度！',
+      passTest: lv => `${lv}階まですべてクリアしました！`, needMore: n => `あと${n}問正解で合格です。`, correctCount: (c, n) => `${n}問中${c}問正解`,
+      wrongTitle: 'まちがえた問題', allRight: '全問正解！🎉', myWas: a => `あなた：${a}`, noAns: '時間切れ',
+      retry: 'もう一度', toMap: '階を選ぶ', nextLv: '次の階 ▶', ready: 'よーい！',
+      bands: ['こどもラクダ', 'すなのさんぽ人', 'オアシス探検家', '砂漠の旅人', 'キャラバンの案内人', '砂嵐ブレイカー', 'ピラミッド登山家', '砂漠の星', 'ファラオのラクダ', '伝説のラクダ'],
+      ops: ['1けたのたし算', '1けたのひき算・まぜる', '2けた ± 1けた', '2けた ± 2けた', 'たし算・ひき算まとめ', 'かけ算九九', 'わり算', '四則まぜる', '2けた × ÷ 1けた', '2けた × 2けた']
+    }
+  };
+  function chL(lang) { return CH_I18N[lang || config.lang] || CH_I18N.en; }
+  const chBandIdx = lv => Math.min(9, Math.floor((lv - 1) / 10));
+
+  // ---- 기록: 별명(사용자 id)별 { cleared: 통과한 가장 높은 단계, best: {단계: 최고 점수} } ----
+  const CH_STORE_KEY = 'camelMathRace.challenge.v1';
+  const APP_MODE_KEY = 'camelMathRace.appMode';
+  const CH_NICK_KEY = 'camelMathRace.challengeNick';
+  function chLoadAll() { try { return JSON.parse(storageGet(CH_STORE_KEY) || '{}') || {}; } catch (e) { return {}; } }
+  function chGetRec(uid) { const all = chLoadAll(); const r = all[uid] || {}; return { cleared: r.cleared || 0, best: r.best || {} }; }
+  function chSaveRec(uid, rec) { const all = chLoadAll(); all[uid] = rec; storageSet(CH_STORE_KEY, JSON.stringify(all)); }
+  function chIsPaidLocked(lv) { return lv >= CH_PAID_FROM && !isProUser(); }
+  // 일반 단계: 바로 앞 단계를 통과해야 / 레벨 테스트: 언제든
+  // 100층은 레벨 테스트지만 90층을 통과해야 도전 가능
+  function chNeedFloor(lv) { return lv === CH_TOTAL_LEVELS ? 90 : lv - 1; }
+  function chIsOpen(lv, rec) {
+    if (lv === CH_TOTAL_LEVELS) return rec.cleared >= 90;
+    return lv === 1 || chIsTest(lv) || rec.cleared >= lv - 1;
+  }
+
+  // ---- 설정: [게임 모드] / [챌린지 모드] ----
+  let appMode = 'game';
+  try { appMode = storageGet(APP_MODE_KEY) === 'challenge' ? 'challenge' : 'game'; } catch (e) {}
+  function setAppMode(mode) {
+    sfxClick();
+    appMode = mode === 'challenge' ? 'challenge' : 'game';
+    storageSet(APP_MODE_KEY, appMode);
+    syncAppModeUI();
+  }
+  function syncAppModeUI() {
+    const modal = document.getElementById('settingsModal');
+    if (modal) modal.classList.toggle('challenge-mode', appMode === 'challenge');
+    document.querySelectorAll('#appModeSwitch button').forEach(b => b.classList.toggle('on', b.dataset.mode === appMode));
+    renderChallengeNickSelect();
+    applyChallengeTexts(typeof tempLang !== 'undefined' ? tempLang : config.lang);
+  }
+  function renderChallengeNickSelect() {
+    const sel = document.getElementById('chNickSelect');
+    const note = document.getElementById('chNickNone');
+    if (!sel) return;
+    const users = getRegisteredUsers();
+    const keep = sel.value || storageGet(CH_NICK_KEY) || '';
+    sel.innerHTML = users.map(u => `<option value="${escHtml(u.id)}">${escHtml(u.name)}</option>`).join('');
+    if (users.some(u => u.id === keep)) sel.value = keep;
+    sel.style.display = users.length ? '' : 'none';
+    if (note) note.style.display = users.length ? 'none' : '';
+  }
+  function applyChallengeTexts(lang) {
+    const C = chL(lang);
+    const set = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
+    set('btnModeGame', C.modeGame); set('btnModeChallenge', C.modeChallenge);
+    set('lblChNick', C.nickLabel); set('chNickNone', C.nickNone); set('chNickNote', C.nickNote);
+    if (appMode === 'challenge') set('btnSettingsStart', C.startBtn);
+    set('chKeyOk', ({ ko: '입력', en: 'ENTER', es: 'ENTRAR', pt: 'ENTRAR', ja: '入力' })[lang || config.lang] || '입력');
+  }
+  // 설정의 [시작] 버튼이 챌린지 모드일 때
+  function startChallengeFromSettings() {
+    sfxClick();
+    const prevLang = config.lang;
+    config.lang = document.getElementById('languageSelect').value;
+    if (config.lang !== prevLang) saveUserLang(config.lang);
+    const sel = document.getElementById('chNickSelect');
+    const user = sel && sel.value ? findRegisteredUser(sel.value) : null;
+    if (!user) { showBigPopup('👤', chL().needNickTitle, '', chL().nickNone, 2600, null); return; }
+    storageSet(CH_NICK_KEY, user.id);
+    applyStaticTranslations();
+    const sm = document.getElementById('settingsModal'); if (sm) sm.classList.remove('show');
+    openChallengeScreen(user);
+  }
+
+  // ---- 챌린지 화면 ----
+  const CH = { user: null, rec: null, level: 1, set: [], idx: 0, answers: [], input: '', timer: null, endAt: 0, busy: false };
+  function chShow(view) {
+    document.getElementById('challengeScreen').classList.add('show');
+    ['chMapView', 'chQuizView', 'chResultView'].forEach(id => { const el = document.getElementById(id); if (el) el.style.display = id === view ? '' : 'none'; });
+  }
+  function openChallengeScreen(user) {
+    CH.user = user;
+    CH.rec = chGetRec(user.id);
+    CH.level = Math.min(CH_TOTAL_LEVELS, CH.rec.cleared + 1);
+    document.getElementById('chNick').textContent = user.name;
+    document.getElementById('chTitleText').textContent = chL().title;
+    document.getElementById('chExitBtn').textContent = chL().exit;
+    document.querySelectorAll('.ch-mylv').forEach(b => { b.textContent = chL().myLevel; });
+    renderChallengeMap();
+    chShow('chMapView');
+  }
+  function exitChallengeScreen() {
+    sfxClick();
+    chStopTimer();
+    document.getElementById('challengeScreen').classList.remove('show');
+    openSettings();
+  }
+
+  function renderChallengeMap() {
+    const C = chL(), lv = CH.level, rec = CH.rec, spec = CH_LEVELS[lv];
+    chRenderPyramid();
+    const best = rec.best[lv];
+    let status, cls;
+    if (chIsPaidLocked(lv)) { status = C.stPaid; cls = 'locked'; }
+    else if (!chIsOpen(lv, rec)) { status = C.stLocked(chNeedFloor(lv)); cls = 'locked'; }
+    else if (lv <= rec.cleared) { status = C.stCleared(best !== undefined ? best : '-'); cls = 'cleared'; }
+    else { status = chIsTest(lv) ? C.stTest(lv) : C.stOpen; cls = chIsTest(lv) ? 'test' : 'open'; }
+    if (chIsTest(lv) && cls !== 'test' && cls !== 'locked') status = `★ ${status}`;
+    document.getElementById('chInfo').innerHTML = `
+      <div class="ch-info-top"><span class="ch-band">${escHtml(C.bands[chBandIdx(lv)])}</span><span class="ch-lv">${escHtml(C.lvName(lv))}${chIsTest(lv) ? ' ★' : ''}</span></div>
+      <div class="ch-op">${escHtml(C.ops[chBandIdx(lv)])}</div>
+      <div class="ch-meta"><span>⏱ ${escHtml(C.perQ(spec[0]))}</span><span>${escHtml(C.example)} <b>${escHtml(spec[2])}</b></span></div>
+      <div class="ch-meta"><span>${escHtml(C.qCount)}</span></div>
+      <div class="ch-status ${cls}">${escHtml(status)}</div>`;
+    const go = document.getElementById('chGoBtn');
+    go.textContent = C.go;
+    go.classList.toggle('locked', cls === 'locked');
+  }
+  function chSetLevel(lv) {
+    CH.level = Math.max(1, Math.min(CH_TOTAL_LEVELS, lv));
+    renderChallengeMap();
+  }
+  // ---- 피라미드 층 선택 (A안: 미니 피라미드 + 확대 계단 / B안: 위아래 스크롤 지도) ----
+  //   테스트용: 주소 뒤 ?map=b 이면 B안, 그 외 A안
+  const CH_MAP = (() => { try { return new URLSearchParams(location.search).get('map') === 'b' ? 'b' : 'a'; } catch (e) { return 'a'; } })();
+  // 층 상태: cleared(통과) / open(도전 가능) / locked(잠김) / paid(유료 잠김)
+  function chFloorState(f) {
+    const rec = CH.rec;
+    if (chIsPaidLocked(f)) return 'paid';
+    if (f <= rec.cleared) return 'cleared';
+    if (chIsOpen(f, rec)) return 'open';
+    return 'locked';
+  }
+  // [채움, 테두리, 글자]
+  const CH_FLOOR_COL = {
+    cleared: ['#e2a93a', '#8a5a12', '#3b2405'],
+    open: ['#cdb07a', '#8a6a3a', '#3b2a12'],
+    locked: ['#6f6658', '#4b443a', '#efe9dd'],
+    paid: ['#3a3352', '#5b5277', '#ddd6f3']
+  };
+  function chCamelAt(x, y, size) {
+    const pal = (typeof CAMEL_PALETTE !== 'undefined' && CAMEL_PALETTE[0]) ? CAMEL_PALETTE[0] : { body: '#d9a25b', dark: '#7a4a1c' };
+    return getCamelSVG(pal, size).replace('<svg ', `<svg x="${x}" y="${y}" `);
+  }
+  const chF1 = v => Math.round(v * 10) / 10;
+  function chStars(x0, y0, w, h, n, seed) {
+    let s = '', r = seed;
+    const rnd = () => { r = (r * 9301 + 49297) % 233280; return r / 233280; };
+    for (let i = 0; i < n; i++) s += `<circle cx="${chF1(x0 + rnd() * w)}" cy="${chF1(y0 + rnd() * h)}" r="${chF1(0.6 + rnd() * 1.1)}" fill="#fff6dc" opacity="${chF1(0.4 + rnd() * 0.6)}"/>`;
+    return s;
+  }
+
+  // ===== A안 =====
+  const PA = { miniTop: 12, miniBase: 312, zoomRows: 9, rowH: 34 };
+  function chMiniY(f) { return PA.miniBase - (f - 0.5) * 3; }           // 1층=맨 아래, 100층=꼭대기
+  function chMiniHW(y) { return 3 + 37 * (y - PA.miniTop) / (PA.miniBase - PA.miniTop); }
+  function renderPyramidMini() {
+    const lv = CH.level, rec = CH.rec;
+    let s = `<svg viewBox="0 0 84 324" class="chm-mini-svg" id="chMiniSvg">`;
+    for (let t = 0; t < 10; t++) {
+      const yb = PA.miniBase - t * 30, yt = yb - 30;
+      const hb = chMiniHW(yb), ht = chMiniHW(yt);
+      const first = t * 10 + 1, last = t * 10 + 10;
+      let st = chFloorState(last) === 'paid' ? 'paid' : (rec.cleared >= last ? 'cleared' : (rec.cleared >= first - 1 || chIsOpen(last, rec) ? 'open' : 'locked'));
+      const [fill, stroke] = CH_FLOOR_COL[st];
+      const sel = lv >= first && lv <= last;
+      s += `<polygon points="${chF1(42 - ht)},${yt} ${chF1(42 + ht)},${yt} ${chF1(42 + hb)},${yb} ${chF1(42 - hb)},${yb}" fill="${fill}" stroke="${sel ? '#ffffff' : stroke}" stroke-width="${sel ? 2 : 1}"/>`;
+      // 통과한 만큼 금색으로 (일부만 통과한 구간)
+      if (st === 'open' && rec.cleared >= first) {
+        const yc = PA.miniBase - rec.cleared * 3, hc = chMiniHW(yc);
+        s += `<polygon points="${chF1(42 - hc)},${chF1(yc)} ${chF1(42 + hc)},${chF1(yc)} ${chF1(42 + hb)},${yb} ${chF1(42 - hb)},${yb}" fill="${CH_FLOOR_COL.cleared[0]}" opacity="0.9"/>`;
+      }
+    }
+    s += `<polygon points="42,${PA.miniTop - 8} 46,${PA.miniTop} 38,${PA.miniTop}" fill="${rec.cleared >= 100 ? '#ffd54a' : '#8a7f6c'}"/>`;
+    if (!isProUser()) s += `<text x="80" y="${chF1(chMiniY(75))}" class="chm-mini-lock">🔒</text>`;
+    const y = chMiniY(lv), hw = chMiniHW(y);
+    s += `<line x1="${chF1(42 - hw - 3)}" y1="${chF1(y)}" x2="${chF1(42 + hw + 3)}" y2="${chF1(y)}" stroke="#ffffff" stroke-width="2"/>`;
+    s += `<polygon points="${chF1(42 + hw + 4)},${chF1(y)} ${chF1(42 + hw + 11)},${chF1(y - 5)} ${chF1(42 + hw + 11)},${chF1(y + 5)}" fill="#ffd54a"/>`;
+    s += `</svg>`;
+    return s;
+  }
+  // A안: 1층 아래(피라미드 바닥)에 5×5 보드 그림 (이벤트 최대 15개 = 종류별 3개)
+  const CH_BASE_EVENTS = (() => {
+    // 종류별 3개씩, 같은 아이콘이 붙어 있지 않게
+    return { 3: '🚀', 13: '🚀', 23: '🚀', 5: '🌪️', 12: '🌪️', 15: '🌪️', 7: '⛺', 17: '⛺', 22: '⛺', 6: '🔄', 9: '🔄', 19: '🔄', 11: '⏳', 18: '⏳', 21: '⏳' };
+  })();
+  function renderPyramidBaseBoard(floor1Bottom) {
+    const top = floor1Bottom + 4;                   // 1층 바로 아래부터
+    if (top >= 324) return '';
+    // 피라미드 바닥(사암) — 계단 폭에 맞춰 아래로 넓어짐
+    const wTop = 112 + (CH.level + 4) * 9 + 6, wBot = wTop + 4 * 9, baseH = 150;
+    const wAt = y => wTop + (wBot - wTop) * Math.max(0, y - top) / baseH;
+    let s = `<polygon points="${chF1(100 - wTop / 2)},${top} ${chF1(100 + wTop / 2)},${top} ${chF1(100 + wBot / 2)},${top + baseH} ${chF1(100 - wBot / 2)},${top + baseH}" fill="#a87a3c" stroke="#7a5424" stroke-width="1"/>`;
+    // 실제 게임과 같은 3D: 보드 판을 40° 기울이고(원근), 아이콘은 세워서 그림
+    const N = 5, TILT = 40 * Math.PI / 180, PERSP = 4.7;   // 원근 거리 = 보드 폭의 4.7배 (게임: 1500px / 약 320px)
+    const proj = (u, v) => {                                // u: 0~1 왼→오, v: 0~1 먼쪽→가까운쪽 (보드 폭 1 기준)
+      const Y = v - 0.5, z = Y * Math.sin(TILT), k = PERSP / (PERSP - z);
+      return { x: (u - 0.5) * k, y: Y * Math.cos(TILT) * k, k };
+    };
+    const EDGE = 0.035;                                     // 보드 두께
+    const c0 = proj(0, 0), c1 = proj(1, 0), c2 = proj(1, 1), c3 = proj(0, 1);
+    const cellK = 1 / N;
+    // 위로 솟는 그림(먼 줄 아이콘·피라미드) 높이까지 포함해 크기 맞춤
+    const overTop = cellK * 1.15 * c0.k;
+    const unitH = (c2.y + EDGE * c2.k) - (c0.y - overTop);
+    const unitW = c2.x - c3.x;
+    // 크기는 1층 화면 기준으로 고정 (위층으로 가면 크기는 그대로, 아래로 밀려 내려감)
+    const top1 = 8 + 4 * PA.rowH + PA.rowH, wTop1 = 112 + 5 * 9 + 6;
+    const wAt1 = y => wTop1 + 36 * Math.max(0, y - top1) / baseH;
+    const availH = 324 - top1 - 14;
+    let S = availH / unitH;
+    // 가까운 쪽(아래) 모서리가 바닥 폭 안에 들어오도록 (좌우 여백 9 이상)
+    for (let i = 0; i < 4; i++) {
+      const yNear = top1 + 4 + (overTop - c0.y + c2.y) * S;
+      S = Math.min(S, (wAt1(yNear) - 18) / unitW);
+    }
+    const ox = 100, oy = top + 4 + (overTop - c0.y) * S;
+    const P = (u, v) => { const q = proj(u, v); return { x: ox + q.x * S, y: oy + q.y * S, k: q.k }; };
+    const pts = arr => arr.map(q => `${chF1(q.x)},${chF1(q.y)}`).join(' ');
+    const A = P(0, 0), B = P(1, 0), Cc = P(1, 1), D = P(0, 1);
+    // 그림자 + 두께
+    s += `<ellipse cx="${chF1(ox)}" cy="${chF1(Cc.y + EDGE * S * Cc.k + 3)}" rx="${chF1((Cc.x - D.x) / 2 + 4)}" ry="4" fill="rgba(60,30,0,0.35)"/>`;
+    const e = EDGE * S;
+    s += `<polygon points="${pts([A, B, { x: Cc.x, y: Cc.y + e * Cc.k }, { x: D.x, y: D.y + e * D.k }])}" fill="#6b4a1d"/>`;
+    // 칸
+    const sprites = [];
+    for (let vr = 0; vr < N; vr++) {
+      const lr = N - 1 - vr;
+      for (let col = 0; col < N; col++) {
+        const ac = lr % 2 === 0 ? col : N - 1 - col;
+        const n = lr * N + ac + 1;
+        const u0 = col / N, u1 = (col + 1) / N, v0 = vr / N, v1 = (vr + 1) / N;
+        const fill = n === 25 ? '#fef08a' : (n === 1 ? '#dcfce7' : ((vr * N + col) % 2 ? '#f2dfb1' : '#fbf3dc'));
+        s += `<polygon points="${pts([P(u0, v0), P(u1, v0), P(u1, v1), P(u0, v1)])}" fill="${fill}" stroke="#d4b475" stroke-width="0.7"/>`;
+        const tl = P(u0 + 0.012, v0 + 0.05);
+        s += `<text x="${chF1(tl.x)}" y="${chF1(tl.y)}" class="chm-base-num" style="font-size:${chF1(5.2 * tl.k * S / 132)}px">${n === 25 ? 'GOAL' : n}</text>`;
+        const icon = n === 1 ? '🏁' : (n === 25 ? '' : CH_BASE_EVENTS[n]);
+        const cs = S / N;
+        if (icon) {
+          const f = P((u0 + u1) / 2, v0 + 0.58 / N);
+          const sz = cs * 0.62 * f.k * (icon === '🔄' ? 0.7 : (icon === '⏳' ? 0.77 : 1));
+          sprites.push({ y: f.y, svg: `<ellipse cx="${chF1(f.x)}" cy="${chF1(f.y)}" rx="${chF1(cs * 0.28 * f.k)}" ry="${chF1(cs * 0.09 * f.k)}" fill="rgba(60,30,0,0.32)"/><text x="${chF1(f.x)}" y="${chF1(f.y)}" class="chm-base-ic" style="font-size:${chF1(sz)}px">${icon}</text>` });
+        }
+        if (n === 25) {
+          const g = P((u0 + u1) / 2, v0 + 0.62 / N), gs = cs * 1.15 * g.k;
+          let sv = getPyramidSVG().replace('<svg width="95%" height="95%"', `<svg x="${chF1(g.x - gs / 2)}" y="${chF1(g.y - gs)}" width="${chF1(gs)}" height="${chF1(gs)}"`);
+          const sp = P(u0 + 0.55 / N, v0 + 0.84 / N), sw = cs * 0.82 * sp.k;
+          sv += getSphinxSVG().replace('<svg width="100%" height="100%"', `<svg x="${chF1(sp.x - sw / 2)}" y="${chF1(sp.y - sw * 40 / 64)}" width="${chF1(sw)}" height="${chF1(sw * 40 / 64)}"`);
+          sprites.push({ y: g.y, svg: sv });
+        }
+      }
+    }
+    sprites.sort((a, b) => a.y - b.y).forEach(o => { s += o.svg; });
+    return s;
+  }
+  // A안: 100층 위 금색 캡스톤 (왕의 상징 + 아랍어 '대왕'을 은은하게 새김)
+  function renderPyramidCapstone(baseY, baseW) {
+    const H = 128, cx = 100, ty = baseY - H;
+    const wAt = y => baseW * (y - ty) / H;
+    const ink = '#9a6a14';
+    let s = `<defs>
+      <linearGradient id="chCapGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff4b8"/><stop offset="0.45" stop-color="#f2c24a"/><stop offset="1" stop-color="#b27a16"/></linearGradient>
+      <radialGradient id="chCapGlow"><stop offset="0" stop-color="#ffe08a" stop-opacity="0.45"/><stop offset="1" stop-color="#ffe08a" stop-opacity="0"/></radialGradient>
+    </defs>`;
+    s += `<ellipse cx="${cx}" cy="${chF1(baseY - H * 0.45)}" rx="${chF1(baseW * 0.85)}" ry="${chF1(H * 0.75)}" fill="url(#chCapGlow)"/>`;
+    s += `<polygon points="${cx},${chF1(ty)} ${chF1(cx + baseW / 2)},${baseY} ${chF1(cx - baseW / 2)},${baseY}" fill="url(#chCapGold)" stroke="#8a5a0e" stroke-width="1.5" stroke-linejoin="round"/>`;
+    // 오른쪽 면 약간 어둡게 (입체감)
+    s += `<polygon points="${cx},${chF1(ty)} ${chF1(cx + baseW / 2)},${baseY} ${chF1(cx + baseW * 0.12)},${baseY}" fill="#8a5a0e" opacity="0.18"/>`;
+    s += `<g fill="none" stroke="${ink}" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" opacity="0.55">`;
+    // 날개 달린 태양 원반
+    const sy = ty + H * 0.36;
+    s += `<circle cx="${cx}" cy="${chF1(sy)}" r="4.2" fill="${ink}" fill-opacity="0.35"/>`;
+    s += `<path d="M${cx - 5} ${chF1(sy)} Q${cx - 12} ${chF1(sy - 5)} ${cx - 19} ${chF1(sy - 2)} M${cx - 5} ${chF1(sy + 2)} Q${cx - 12} ${chF1(sy - 1)} ${cx - 17} ${chF1(sy + 2)}"/>`;
+    s += `<path d="M${cx + 5} ${chF1(sy)} Q${cx + 12} ${chF1(sy - 5)} ${cx + 19} ${chF1(sy - 2)} M${cx + 5} ${chF1(sy + 2)} Q${cx + 12} ${chF1(sy - 1)} ${cx + 17} ${chF1(sy + 2)}"/>`;
+    // 호루스의 눈
+    const ey = ty + H * 0.62, ex = cx;
+    s += `<path d="M${ex - 14} ${chF1(ey - 9)} Q${ex} ${chF1(ey - 15)} ${ex + 16} ${chF1(ey - 9)}"/>`;
+    s += `<path d="M${ex - 14} ${chF1(ey)} Q${ex - 2} ${chF1(ey - 9)} ${ex + 14} ${chF1(ey - 1)} Q${ex} ${chF1(ey + 6)} ${ex - 14} ${chF1(ey)} Z"/>`;
+    s += `<circle cx="${ex + 1}" cy="${chF1(ey - 1.8)}" r="3.2" fill="${ink}" fill-opacity="0.5"/>`;
+    s += `<path d="M${ex - 4} ${chF1(ey + 4)} L${ex - 6} ${chF1(ey + 13)}"/>`;
+    s += `<path d="M${ex + 2} ${chF1(ey + 4)} Q${ex + 8} ${chF1(ey + 12)} ${ex + 14} ${chF1(ey + 10)} Q${ex + 17} ${chF1(ey + 6)} ${ex + 13} ${chF1(ey + 5.5)}"/>`;
+    // 양쪽 앙크 (생명·왕권)
+    [-1, 1].forEach(d => {
+      const ax = cx + d * Math.min(36, wAt(ey) / 2 - 12), ay = ey - 2;
+      s += `<ellipse cx="${chF1(ax)}" cy="${chF1(ay - 6)}" rx="3" ry="4"/><path d="M${chF1(ax - 5)} ${chF1(ay - 1)} H${chF1(ax + 5)} M${chF1(ax)} ${chF1(ay - 2)} V${chF1(ay + 11)}"/>`;
+    });
+    // 카르투슈(왕의 이름 테두리) 안에 아랍어 '대왕'
+    const cy2 = baseY - 15; const cw = Math.min(104, wAt(cy2 - 9) - 30);
+    s += `<rect x="${chF1(cx - cw / 2)}" y="${chF1(cy2 - 9)}" width="${chF1(cw)}" height="18" rx="9"/>`;
+    s += `<path d="M${chF1(cx + cw / 2 + 4)} ${chF1(cy2 - 8)} V${chF1(cy2 + 8)}"/>`;
+    s += `</g>`;
+    s += `<text x="${cx}" y="${chF1(cy2 + 1)}" class="chm-cap-ar" fill="${ink}" opacity="0.7">الملك العظيم</text>`;
+    return s;
+  }
+  function renderPyramidZoom() {
+    const lv = CH.level, C = chL();
+    const night = lv >= CH_PAID_FROM;
+    let s = `<svg viewBox="0 0 200 324" class="chm-zoom-svg" id="chZoomSvg">`;
+    s += `<defs><linearGradient id="chSky" x1="0" y1="0" x2="0" y2="1">${night
+      ? '<stop offset="0" stop-color="#0d0a24"/><stop offset="1" stop-color="#2a1f4d"/>'
+      : '<stop offset="0" stop-color="#3a2a5c"/><stop offset="0.7" stop-color="#c0703a"/><stop offset="1" stop-color="#e7a45a"/>'}</linearGradient></defs>`;
+    s += `<rect x="0" y="0" width="200" height="324" fill="url(#chSky)"/>`;
+    s += chStars(0, 0, 200, night ? 324 : 120, night ? 40 : 14, 7 + Math.floor(lv / 10));
+    let camel = '';
+    for (let k = 0; k < PA.zoomRows; k++) {
+      const f = lv + 4 - k;
+      if (f < 1 || f > CH_TOTAL_LEVELS) continue;
+      const top = 8 + k * PA.rowH, h = PA.rowH - 4;
+      const test = chIsTest(f);
+      const top100 = f === CH_TOTAL_LEVELS;          // 100층: 다른 층과 같은 비례 폭·같은 테두리 굵기 (색은 유지)
+      const w = 112 + k * 9 + (test && !top100 ? 16 : 0);
+      const x = 100 - w / 2;
+      const st = chFloorState(f), [fill, stroke, txt] = CH_FLOOR_COL[st];
+      const sel = f === lv;
+      s += `<g data-f="${f}">`;
+      s += `<rect x="${chF1(x)}" y="${top}" width="${chF1(w)}" height="${h}" rx="3" fill="${fill}" stroke="${sel ? '#ffffff' : (test ? '#ffd54a' : stroke)}" stroke-width="${sel ? 3 : (test && !top100 ? 2 : 1)}"/>`;
+      // 돌 줄눈
+      s += `<line x1="${chF1(x + 3)}" y1="${top + h - 5}" x2="${chF1(x + w - 3)}" y2="${top + h - 5}" stroke="${stroke}" stroke-width="1" opacity="0.5"/>`;
+      s += `<text x="100" y="${top + h / 2 + 1}" class="chm-zoom-num" fill="${txt}">${escHtml(C.lvName(f))}${test ? ' ★' : ''}</text>`;
+      const icon = st === 'paid' || st === 'locked' ? '🔒' : (test ? '🚩' : (st === 'cleared' ? '🔥' : ''));
+      if (icon) s += `<text x="${chF1(x + w - 12)}" y="${top + h / 2 + 1}" class="chm-zoom-ic">${icon}</text>`;
+      s += `</g>`;
+      if (sel) camel = chCamelAt(chF1(x + 4), top - 22, 34);
+    }
+    if (lv <= 4) s += renderPyramidBaseBoard(8 + (lv + 3) * PA.rowH + PA.rowH - 4);
+    if (lv >= CH_TOTAL_LEVELS - 4) {                  // 100층 위 캡스톤 (100층 칸 폭에 맞춤)
+      const k100 = lv + 4 - CH_TOTAL_LEVELS;
+      s += renderPyramidCapstone(8 + k100 * PA.rowH - 2, 112 + (k100 - 1) * 9);   // 아랫변 = '101층' 폭
+    }
+    s += camel + `</svg>`;
+    return s;
+  }
+
+  // ===== B안 =====
+  const PB = { W: 320, FH: 46, top: 120, bottom: 40 };
+  PB.H = PB.top + CH_TOTAL_LEVELS * PB.FH + PB.bottom;
+  function chBY(f) { return PB.H - PB.bottom - (f - 0.5) * PB.FH; }
+  function chBHW(y) { return 34 + 126 * (y - 40) / (PB.H - 40); }      // 위로 갈수록 좁아짐
+  function chBX(f) { return chIsTest(f) ? 160 : 160 + (f % 2 ? 1 : -1) * chBHW(chBY(f)) * 0.5; }
+  function renderPyramidB() {
+    const lv = CH.level, C = chL(), H = PB.H;
+    const yPaid = chBY(CH_PAID_FROM) + PB.FH / 2;
+    let s = `<svg viewBox="0 0 ${PB.W} ${H}" width="100%" class="chm-b-svg" id="chBSvg">`;
+    s += `<rect x="0" y="0" width="320" height="${chF1(yPaid)}" fill="#120d2b"/>`;
+    s += `<rect x="0" y="${chF1(yPaid)}" width="320" height="${chF1(H - yPaid)}" fill="#3a2a5c"/>`;
+    s += `<rect x="0" y="${chF1(H - 900)}" width="320" height="900" fill="#b0663a" opacity="0.55"/>`;
+    s += chStars(0, 0, 320, yPaid, 140, 11);
+    s += `<circle cx="262" cy="70" r="18" fill="#fff3c4"/><circle cx="270" cy="64" r="16" fill="#120d2b"/>`;
+    // 피라미드 몸체 + 층 줄
+    s += `<polygon points="${160 - chBHW(40)},40 ${160 + chBHW(40)},40 ${160 + chBHW(H)},${H} ${160 - chBHW(H)},${H}" fill="#8a5f2c"/>`;
+    s += `<polygon points="160,4 ${160 + chBHW(40)},40 ${160 - chBHW(40)},40" fill="${CH.rec.cleared >= 100 ? '#ffd54a' : '#a58a5c'}"/>`;
+    for (let f = 1; f <= CH_TOTAL_LEVELS; f++) {
+      const yb = chBY(f) + PB.FH / 2, hw = chBHW(yb);
+      s += `<line x1="${chF1(160 - hw)}" y1="${chF1(yb)}" x2="${chF1(160 + hw)}" y2="${chF1(yb)}" stroke="#6b4720" stroke-width="${chIsTest(f) ? 3 : 1}"/>`;
+    }
+    if (!isProUser()) {
+      s += `<line x1="0" y1="${chF1(yPaid)}" x2="320" y2="${chF1(yPaid)}" stroke="#ef4444" stroke-width="2" stroke-dasharray="6 5"/>`;
+      s += `<text x="312" y="${chF1(yPaid - 8)}" class="chm-b-paid">🔒 ${escHtml(C.paidFrom)}</text>`;
+    }
+    // 길
+    let d = '';
+    for (let f = 1; f <= CH_TOTAL_LEVELS; f++) d += `${f === 1 ? 'M' : 'L'}${chF1(chBX(f))} ${chF1(chBY(f))} `;
+    s += `<path d="${d}" fill="none" stroke="#ffd98a" stroke-width="2.5" stroke-dasharray="5 5" opacity="0.8"/>`;
+    // 층 표시
+    let camel = '';
+    for (let f = 1; f <= CH_TOTAL_LEVELS; f++) {
+      const x = chBX(f), y = chBY(f), st = chFloorState(f), [fill, stroke, txt] = CH_FLOOR_COL[st];
+      const sel = f === lv, test = chIsTest(f);
+      s += `<g data-f="${f}" class="chm-node">`;
+      if (test) {
+        s += `<rect x="${chF1(x - 32)}" y="${chF1(y - 16)}" width="64" height="32" rx="7" fill="${fill}" stroke="${sel ? '#ffffff' : '#ffd54a'}" stroke-width="${sel ? 3.5 : 2.5}"/>`;
+        s += `<text x="${chF1(x)}" y="${chF1(y + 1)}" class="chm-b-num" fill="${txt}">${f}★</text>`;
+        s += `<text x="${chF1(x + 30)}" y="${chF1(y - 18)}" class="chm-b-flag">🚩</text>`;
+      } else {
+        s += `<circle cx="${chF1(x)}" cy="${chF1(y)}" r="${sel ? 19 : 15}" fill="${fill}" stroke="${sel ? '#ffffff' : stroke}" stroke-width="${sel ? 3.5 : 1.5}"/>`;
+        s += `<text x="${chF1(x)}" y="${chF1(y + 1)}" class="chm-b-num" fill="${txt}">${f}</text>`;
+        if (st === 'cleared') s += `<text x="${chF1(x + (x > 160 ? 24 : -24))}" y="${chF1(y + 1)}" class="chm-b-ic">🔥</text>`;
+        if (st === 'paid' || st === 'locked') s += `<text x="${chF1(x + (x > 160 ? 24 : -24))}" y="${chF1(y + 1)}" class="chm-b-ic">🔒</text>`;
+      }
+      s += `</g>`;
+      if (sel) camel = chCamelAt(chF1(x - 20), chF1(y - 56), 40);
+    }
+    s += camel + `</svg>`;
+    return s;
+  }
+  // B안: 선택한 층이 화면 밖이면 그 층이 가운데 오도록 스크롤
+  function chScrollBToLevel(force) {
+    const box = document.getElementById('chScrollB'); if (!box) return;
+    const scale = box.clientWidth / PB.W;
+    const y = chBY(CH.level) * scale;
+    const top = box.scrollTop, h = box.clientHeight;
+    if (force || y < top + 60 || y > top + h - 60) box.scrollTop = Math.max(0, y - h / 2);
+  }
+
+  function chRenderPyramid() {
+    const a = document.getElementById('chMapA'), b = document.getElementById('chMapB');
+    if (a) a.style.display = CH_MAP === 'a' ? '' : 'none';
+    if (b) b.style.display = CH_MAP === 'b' ? '' : 'none';
+    document.querySelectorAll('.ch-a-only').forEach(el => { el.style.display = CH_MAP === 'a' ? '' : 'none'; });
+    document.querySelectorAll('.ch-b-only').forEach(el => { el.style.display = CH_MAP === 'b' ? '' : 'none'; });
+    if (CH_MAP === 'a') {
+      document.getElementById('chMini').innerHTML = renderPyramidMini();
+      document.getElementById('chZoom').innerHTML = renderPyramidZoom();
+    } else {
+      const box = document.getElementById('chScrollB');
+      const keep = box.scrollTop;
+      box.innerHTML = renderPyramidB();
+      box.scrollTop = keep;
+      requestAnimationFrame(() => chScrollBToLevel(false));
+    }
+  }
+  function chStep(d) { sfxClick(); chSetLevel(CH.level + d); }
+  // ±10: 지금 층과 상관없이 레벨 테스트 층(10·20·30…층)으로만 이동 (가장 아래는 1층)
+  function chJump(dir) {
+    sfxClick();
+    const lv = CH.level;
+    const next = dir > 0 ? Math.floor(lv / 10) * 10 + 10 : Math.ceil(lv / 10) * 10 - 10;
+    chSetLevel(next < 10 ? 1 : next);
+  }
+  function chMyLevel() {
+    sfxClick();
+    chSetLevel(CH.rec.cleared + 1);
+    if (CH_MAP === 'b') requestAnimationFrame(() => chScrollBToLevel(true));
+  }
+  // 터치/끌기로 층 고르기
+  (function bindPyramid() {
+    let mode = null, startY = 0, startLv = 1, moved = false;
+    const svgY = (svg, e, vbH) => { const r = svg.getBoundingClientRect(); return (e.clientY - r.top) / r.height * vbH; };
+    const pickTone = lv => playTone(700 + lv * 8, 'triangle', 0.03, 0);
+    document.addEventListener('pointerdown', e => {
+      if (!e.target.closest) return;
+      if (e.target.closest('#chMini')) {
+        mode = 'mini'; e.preventDefault();
+        const svg = document.getElementById('chMiniSvg'); if (!svg) return;
+        const lv = Math.max(1, Math.min(CH_TOTAL_LEVELS, Math.ceil((PA.miniBase - svgY(svg, e, 324)) / 3)));
+        if (lv !== CH.level) { chSetLevel(lv); pickTone(lv); }
+      } else if (e.target.closest('#chZoom')) {
+        mode = 'zoom'; startY = e.clientY; startLv = CH.level; moved = false; e.preventDefault();
+      }
+    });
+    document.addEventListener('pointermove', e => {
+      if (mode === 'mini') {
+        const svg = document.getElementById('chMiniSvg'); if (!svg) return;
+        const lv = Math.max(1, Math.min(CH_TOTAL_LEVELS, Math.ceil((PA.miniBase - svgY(svg, e, 324)) / 3)));
+        if (lv !== CH.level) { chSetLevel(lv); pickTone(lv); }
+      } else if (mode === 'zoom') {
+        const svg = document.getElementById('chZoomSvg'); if (!svg) return;
+        const rowPx = svg.getBoundingClientRect().height / 324 * PA.rowH;
+        const dy = startY - e.clientY;
+        if (Math.abs(dy) > 6) moved = true;
+        if (!moved) return;
+        // 손가락을 아래로 당기면 위층, 위로 올리면 아래층 (계단이 손가락을 따라 움직이는 느낌)
+        const lv = Math.max(1, Math.min(CH_TOTAL_LEVELS, startLv - Math.round(dy / rowPx)));
+        if (lv !== CH.level) { chSetLevel(lv); pickTone(lv); }
+      }
+    });
+    document.addEventListener('pointerup', e => {
+      if (mode === 'zoom' && !moved) {
+        const g = document.elementFromPoint(e.clientX, e.clientY);
+        const node = g && g.closest ? g.closest('#chZoom [data-f]') : null;
+        if (node) { const f = +node.dataset.f; if (f !== CH.level) { chSetLevel(f); pickTone(f); } }
+      }
+      mode = null;
+    });
+    document.addEventListener('pointercancel', () => { mode = null; });
+    // B안: 층 누르기 (스크롤은 손가락으로 자연스럽게)
+    document.addEventListener('click', e => {
+      const node = e.target.closest ? e.target.closest('#chScrollB [data-f]') : null;
+      if (!node) return;
+      const f = +node.dataset.f;
+      if (f !== CH.level) { chSetLevel(f); pickTone(f); }
+    });
+  })();
+  function chTryStart() {
+    const C = chL(), lv = CH.level;
+    if (chIsPaidLocked(lv)) { showBigPopup('🔒', C.paidTitle, '', C.paidMsg, 2600, null); return; }
+    if (!chIsOpen(lv, CH.rec)) { showBigPopup('🔒', C.lockedTitle, '', C.stLocked(chNeedFloor(lv)), 2400, null); return; }
+    sfxClick();
+    chBeginLevel(lv);
+  }
+
+  // ---- 챌린지 전면광고 ----
+  // 도전(단계 시작) 2회마다 1회. 결과 화면이 나오기 전 / 중지 후 단계 선택 화면에서만 표시.
+  const CH_AD_EVERY = 2;
+  const CH_AD_COUNT_KEY = 'cmr_ch_ad_starts';
+  const AD_LAST_SHOWN_KEY = 'cmr_ad_last_shown_at';
+  const AD_MIN_GAP_MS = 2 * 60 * 1000;      // 직전 광고(보드게임 포함) 후 2분 안에는 건너뜀
+  const CH_AD_NOTICE_MS = 1000;             // 안내 후 1초 뒤 광고
+  let chAdShowing = false;
+  (function wrapNativeAdResult() {
+    const orig = window.__onNativeAdResult;
+    window.__onNativeAdResult = function (shown) {
+      const ok = shown === true || shown === 'true';
+      if (ok) storageSet(AD_LAST_SHOWN_KEY, String(Date.now()));
+      if (ok && chAdShowing) storageSet(CH_AD_COUNT_KEY, '0');
+      chAdShowing = false;
+      if (typeof orig === 'function') return orig(shown);
+    };
+  })();
+  function chAdCount() { return parseInt(storageGet(CH_AD_COUNT_KEY) || '0', 10) || 0; }
+  function chCountStart() {
+    if (!AD_HOOK_CONFIG.enabled || isNoAdsUser()) return;
+    storageSet(CH_AD_COUNT_KEY, String(chAdCount() + 1));
+  }
+  function chAdDue() {
+    if (!AD_HOOK_CONFIG.enabled || isNoAdsUser() || adHookState.isShowingAd) return false;
+    if (!(window.AndroidBridge && typeof window.AndroidBridge.showInterstitialAd === 'function')) return false;
+    if (chAdCount() < CH_AD_EVERY) return false;
+    const last = parseInt(storageGet(AD_LAST_SHOWN_KEY) || '0', 10) || 0;
+    return Date.now() - last >= AD_MIN_GAP_MS;
+  }
+  // 광고가 필요하면 안내 1초 → 광고 → 닫힌 뒤 next(). 아니면 바로 next().
+  function chMaybeAd(trigger, next) {
+    const go = () => { if (typeof next === 'function') next(); };
+    if (!chAdDue()) { go(); return; }
+    const note = document.getElementById('chAdNote');
+    document.getElementById('chAdNoteText').textContent = getPodiumAdNoticeText();
+    note.classList.add('show');
+    setTimeout(() => {
+      note.classList.remove('show');
+      chAdShowing = true;
+      triggerInterstitialAdHook({ trigger: trigger, challengeStarts: chAdCount() }, go);
+    }, CH_AD_NOTICE_MS);
+  }
+
+  // ---- 문제 풀기 ----
+  function chBeginLevel(lv) {
+    chCountStart();
+    CH.level = lv;
+    CH.set = makeChallengeSet(lv);
+    CH.idx = 0;
+    CH.answers = [];
+    chShow('chQuizView');
+    document.getElementById('chQuizBand').textContent = `${chL().bands[chBandIdx(lv)]} · ${chL().lvName(lv)}${chIsTest(lv) ? ' ★' : ''}`;
+    document.getElementById('chPop').classList.remove('show');
+    // 잠깐 "준비!" 후 첫 문제
+    const eq = document.getElementById('chEq');
+    eq.textContent = chL().ready;
+    document.getElementById('chAns').textContent = '';
+    document.getElementById('chQNum').textContent = chL().qOf(1, CH_QUESTIONS);
+    document.getElementById('chTimerFill').style.width = '100%';
+    CH.busy = true;
+    setTimeout(() => { if (document.getElementById('chQuizView').style.display !== 'none') chShowQuestion(); }, 900);
+  }
+  function chShowQuestion() {
+    const q = CH.set[CH.idx];
+    CH.input = '';
+    CH.busy = false;
+    document.getElementById('chQNum').textContent = chL().qOf(CH.idx + 1, CH_QUESTIONS);
+    document.getElementById('chEq').textContent = `${q.a} ${q.op} ${q.b} = ?`;
+    chRenderInput();
+    chStartTimer(CH_LEVELS[CH.level][0]);
+  }
+  function chRenderInput() {
+    const el = document.getElementById('chAns');
+    el.textContent = CH.input || '';
+    el.classList.toggle('empty', !CH.input);
+    const ok = document.getElementById('chKeyOk'); if (ok) ok.disabled = !CH.input;
+  }
+  function chKey(k) {
+    if (CH.busy) return;
+    if (k === 'del') CH.input = CH.input.slice(0, -1);
+    else if (k === 'ok') { if (CH.input) chSubmit(false); return; }
+    else if (CH.input.length < 4) CH.input = (CH.input === '0' ? '' : CH.input) + k;
+    playTone(k === 'del' ? 520 : 760, 'sine', 0.04, 0);
+    chRenderInput();
+  }
+  document.addEventListener('keydown', e => {
+    const qv = document.getElementById('chQuizView');
+    if (!qv || qv.style.display === 'none' || !document.getElementById('challengeScreen').classList.contains('show')) return;
+    if (document.getElementById('chPop').classList.contains('show')) { if (e.key === 'Enter') chNext(); return; }
+    if (/^[0-9]$/.test(e.key)) chKey(e.key);
+    else if (e.key === 'Backspace') chKey('del');
+    else if (e.key === 'Enter') chKey('ok');
+  });
+  function chStopTimer() { if (CH.timer) { clearInterval(CH.timer); CH.timer = null; } }
+  function chStartTimer(sec) {
+    chStopTimer();
+    const total = sec * 1000;
+    CH.endAt = performance.now() + total;
+    const fill = document.getElementById('chTimerFill'), num = document.getElementById('chTimerNum');
+    let last = null;
+    const tick = () => {
+      const left = Math.max(0, CH.endAt - performance.now());
+      fill.style.width = `${left / total * 100}%`;
+      fill.className = left <= 1000 ? 'danger' : (left <= total / 2 ? 'warn' : '');
+      const s = Math.ceil(left / 1000);
+      num.textContent = s;
+      if (s !== last && s > 0 && s <= 2) playTone(980, 'square', 0.04, 0);
+      last = s;
+      if (left <= 0) { chStopTimer(); chSubmit(true); }
+    };
+    tick();
+    CH.timer = setInterval(tick, 50);
+  }
+  // 답 확인 없이 기록만 하고 [중지] [다음 문제] 팝업
+  function chSubmit(timedOut) {
+    if (CH.busy) return;
+    CH.busy = true;
+    chStopTimer();
+    const q = CH.set[CH.idx];
+    const val = timedOut || CH.input === '' ? null : parseInt(CH.input, 10);
+    CH.answers[CH.idx] = val;
+    const C = chL(), last = CH.idx === CH_QUESTIONS - 1;
+    document.getElementById('chPopMsg').textContent = val === null ? C.timeUp : C.yourAns(CH.idx + 1, val);
+    document.getElementById('chPopMsg').classList.toggle('timeup', val === null);
+    document.getElementById('chPopNote').textContent = C.stopNote;
+    document.getElementById('chPopStop').textContent = C.stop;
+    document.getElementById('chPopNext').textContent = last ? C.grade : C.next;
+    document.getElementById('chPop').classList.add('show');
+    if (val === null) sfxBad(); else playTone(660, 'sine', 0.08, 0);
+  }
+  function chNext() {
+    document.getElementById('chPop').classList.remove('show');
+    sfxClick();
+    if (CH.idx >= CH_QUESTIONS - 1) { chMaybeAd('challenge_result', chGrade); return; }
+    CH.idx++;
+    chShowQuestion();
+  }
+  function chStop() {
+    // 중지: 이 단계는 처음부터 다시
+    sfxClick();
+    chStopTimer();
+    document.getElementById('chPop').classList.remove('show');
+    CH.busy = false;
+    renderChallengeMap();
+    chShow('chMapView');
+    chMaybeAd('challenge_stop', null);
+  }
+
+  // ---- 채점 ----
+  function chGrade() {
+    const C = chL(), lv = CH.level;
+    let correct = 0;
+    const wrong = [];
+    CH.set.forEach((q, i) => {
+      const a = CH.answers[i];
+      if (a === q.ans) correct++;
+      else wrong.push({ q, a });
+    });
+    const score = correct * 5;
+    const pass = correct >= CH_PASS_CORRECT;
+    const rec = CH.rec;
+    rec.best[lv] = Math.max(rec.best[lv] || 0, score);
+    if (pass) rec.cleared = Math.max(rec.cleared, lv);
+    chSaveRec(CH.user.id, rec);
+    if (pass) { sfxFanfare(); try { fireConfetti(); } catch (e) {} } else sfxBad();
+
+    const list = wrong.length
+      ? wrong.map(w => `<div class="ch-wrong-row"><span class="ch-wq">${w.q.a} ${w.q.op} ${w.q.b} = <b>${w.q.ans}</b></span><span class="ch-wa">${w.a === null || w.a === undefined ? escHtml(C.noAns) : escHtml(C.myWas(w.a))}</span></div>`).join('')
+      : `<div class="ch-all-right">${escHtml(C.allRight)}</div>`;
+    const nextLv = lv + 1;
+    const canNext = pass && nextLv <= CH_TOTAL_LEVELS;
+    document.getElementById('chResultBody').innerHTML = `
+      <div class="ch-res-band">${escHtml(C.bands[chBandIdx(lv)])} · ${escHtml(C.lvName(lv))}${chIsTest(lv) ? ' ★' : ''}</div>
+      <div class="ch-res-score ${pass ? 'pass' : 'fail'}">${score}<small>${escHtml(C.pts)}</small></div>
+      <div class="ch-res-stamp ${pass ? 'pass' : 'fail'}">${escHtml(pass ? C.pass : C.fail)}</div>
+      <div class="ch-res-sub">${escHtml(C.correctCount(correct, CH_QUESTIONS))}${pass ? (chIsTest(lv) ? ' · ' + escHtml(C.passTest(lv)) : '') : ' · ' + escHtml(C.needMore(CH_PASS_CORRECT - correct))}</div>
+      ${wrong.length ? `<div class="ch-wrong-title">${escHtml(C.wrongTitle)} (${wrong.length})</div>` : ''}
+      <div class="ch-wrong-list">${list}</div>
+      <div class="ch-res-btns">
+        <button type="button" class="ch-btn ghost" onclick="chStep(0); chShow('chMapView')">${escHtml(C.toMap)}</button>
+        <button type="button" class="ch-btn" onclick="sfxClick(); chBeginLevel(${lv})">${escHtml(C.retry)}</button>
+        ${canNext ? `<button type="button" class="ch-btn go" onclick="CH.level=${nextLv}; chTryStart()">${escHtml(C.nextLv)}</button>` : ''}
+      </div>`;
+    if (pass && nextLv <= CH_TOTAL_LEVELS) CH.level = nextLv;
+    chShow('chResultView');
+  }
+
 
   function fireConfetti() {
     const canvas = document.getElementById('confettiCanvas');
