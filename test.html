@@ -1971,6 +1971,9 @@
       30%    { transform: translate(-50%, -100%) rotate(-0.5deg); }
       33.3%, 100% { transform: translate(-50%, -100%) rotate(0deg); }
     }
+    /* 진행 방향이 왼쪽인 줄: 낙타 그림만 좌우 반전 (위치·그림자는 그대로) */
+    .camel-face { display: inline-flex; }
+    .camel-face.face-left { transform: scaleX(-1); }
     /* 세워진 낙타 */
     #boardSpriteLayer .camel-token {
       transform: translate(-50%, -100%) scale(var(--tsc, 1));
@@ -7419,6 +7422,12 @@
   }
 
   // 기울어진 칸 위의 한 점을 그림 층 좌표로 변환. scale = 그 칸이 화면에서 보이는 크기 비율
+  // 보드는 지그재그: 1번 칸이 있는 맨 아래 줄은 왼쪽→오른쪽, 그 위 줄은 오른쪽→왼쪽 …
+  function camelFacesLeftAt(cellNum) {
+    const N = config.boardSize || 6;
+    const n = Math.max(1, Math.min(N * N, cellNum || 1));
+    return Math.floor((n - 1) / N) % 2 === 1;
+  }
   function projectCellPoint(cellNum, fx, fy) {
     const cell = document.getElementById(`cell-${cellNum}`);
     const layer = getBoardSpriteLayer();
@@ -7682,7 +7691,9 @@
             span.style.zIndex = String(Math.round(pt.y) + 1);
           }
         }
-        span.innerHTML = getCamelSVG(CAMEL_PALETTE[p.colorIdx], tokenSize);
+        // 진행 방향으로 머리 돌리기: 아래에서 홀수 번째 줄은 → (원래 그림), 짝수 번째 줄은 ← (좌우 반전)
+        const faceLeft = camelFacesLeftAt(parseInt(posKey, 10));
+        span.innerHTML = `<span class="camel-face${faceLeft ? ' face-left' : ''}">${getCamelSVG(CAMEL_PALETTE[p.colorIdx], tokenSize)}</span>`;
         if (p.tmRewinding) span.style.visibility = 'hidden';
         wrap.appendChild(span);
       });
