@@ -1296,6 +1296,11 @@
   #rankModal .rk-me { margin-top: 6px; font-size: 12.5px; color: #93a0b5; }
   #rankModal .rk-of { margin-top: 12px; font-size: 16px; font-weight: 800; color: #cbd5e1; }
   #rankModal .rk-rank { font: 900 52px/1.05 Arial, 'Noto Sans KR', sans-serif; color: #facc15; text-shadow: 0 0 14px rgba(250,204,21,0.45); }
+  #rankModal .rk-vis { display: block; width: 100%; max-width: 320px; margin: 12px auto 0; border-radius: 14px; overflow: hidden; }
+  #rankModal .rk-tick { font: 800 10px Arial, sans-serif; fill: #e2e8f0; text-anchor: start; dominant-baseline: central; }
+  #rankModal .rk-tick.gold { fill: #facc15; }
+  #rankModal .rk-unit { font: 900 11px Arial, sans-serif; fill: #64748b; text-anchor: middle; letter-spacing: 2px; }
+  #rankModal .rk-num { font: italic 900 30px Arial, sans-serif; fill: #ffffff; text-anchor: middle; }
   #rankModal .rk-grid { display: grid; grid-template-columns: repeat(10, 1fr); gap: 3px; margin: 14px auto 0; max-width: 300px; }
   #rankModal .rk-cell { aspect-ratio: 1; border-radius: 5px; display: flex; align-items: center; justify-content: center; font-size: 15px; line-height: 1; }
   #rankModal .rk-cell.up { background: #334155; opacity: 0.75; }
@@ -10664,6 +10669,62 @@
     const C = chL();
     return typeof C.lvName === 'function' ? C.lvName(lv) : `Lv.${lv}`;
   }
+  // ----- 낙타: 2.5D 피라미드 (밑변:높이 ≈ 대피라미드 230:147), 꼭대기 1등 · 지면 100등 -----
+  const RKP = { ax: 160, ay: 26, L: [16, 214], F: [196, 230], R: [306, 212] };   // 꼭대기, 왼쪽·앞·오른쪽 밑 모서리
+  const rkLerp = (c, t) => [c[0] + (RKP.ax - c[0]) * t, c[1] + (RKP.ay - c[1]) * t];
+  const rkPt = q => `${q[0].toFixed(1)},${q[1].toFixed(1)}`;
+  function rankVisualHTML() {
+    const { ax, ay, L, F, R } = RKP;
+    let s = `<svg class="rk-vis" viewBox="0 -22 320 272" id="rkVis">`;
+    s += `<defs><linearGradient id="rkSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b1026"/><stop offset="1" stop-color="#2a1f4d"/></linearGradient>
+      <linearGradient id="rkLit" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f3d08a"/><stop offset="1" stop-color="#d9a24f"/></linearGradient>
+      <linearGradient id="rkShade" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b9813a"/><stop offset="1" stop-color="#8a5a24"/></linearGradient>
+      <linearGradient id="rkCapG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff4b8"/><stop offset="0.5" stop-color="#f2c24a"/><stop offset="1" stop-color="#b27a16"/></linearGradient></defs>`;
+    s += `<rect x="0" y="-22" width="320" height="272" fill="url(#rkSky)"/>`;
+    let st = '', r = 7; const rnd = () => { r = (r * 9301 + 49297) % 233280; return r / 233280; };
+    for (let i = 0; i < 40; i++) st += `<circle cx="${(rnd() * 320).toFixed(1)}" cy="${(rnd() * 150).toFixed(1)}" r="${(0.5 + rnd()).toFixed(1)}" fill="#fff6dc" opacity="${(0.4 + rnd() * 0.6).toFixed(2)}"/>`;
+    s += st + `<rect x="0" y="212" width="320" height="38" fill="#c79a55"/><rect x="0" y="212" width="320" height="3" fill="#a87a3c"/>`;
+    // 두 면 (왼쪽 밝은 면, 오른쪽 그늘 면)
+    s += `<polygon points="${rkPt([ax, ay])} ${rkPt(L)} ${rkPt(F)}" fill="url(#rkLit)"/>`;
+    s += `<polygon points="${rkPt([ax, ay])} ${rkPt(F)} ${rkPt(R)}" fill="url(#rkShade)"/>`;
+    // 10등마다 돌 줄 + 숫자
+    for (let k = 10; k <= 90; k += 10) {
+      const t = (100 - k) / 99, a = rkLerp(L, t), b = rkLerp(F, t), c = rkLerp(R, t);
+      s += `<polyline points="${rkPt(a)} ${rkPt(b)} ${rkPt(c)}" fill="none" stroke="#7a5424" stroke-width="0.8" opacity="0.55"/>`;
+      s += `<text x="${(c[0] + 6).toFixed(1)}" y="${(c[1] + 3).toFixed(1)}" class="rk-tick">${k}</text>`;
+    }
+    s += `<text x="${(R[0] - 4)}" y="${R[1] + 16}" class="rk-tick" text-anchor="end">100</text>`;
+    // 꼭대기 금색 캡스톤 = 1등
+    const ct = 0.93, cl = rkLerp(L, ct), cf = rkLerp(F, ct), cr = rkLerp(R, ct);
+    s += `<polygon points="${rkPt([ax, ay])} ${rkPt(cl)} ${rkPt(cf)}" fill="url(#rkCapG)"/><polygon points="${rkPt([ax, ay])} ${rkPt(cf)} ${rkPt(cr)}" fill="#c08a1c"/>`;
+    s += `<text x="${ax + 14}" y="${ay + 2}" class="rk-tick gold">1</text>`;
+    // 나보다 위 영역(어둡게) + 내 등수 단면 + 낙타 (애니메이션으로 위치 갱신)
+    s += `<polygon id="rkAbove" points="" fill="#0b1026" opacity="0.42"/>`;
+    s += `<polyline id="rkCut" points="" fill="none" stroke="#ffe066" stroke-width="3" stroke-linejoin="round" style="filter:drop-shadow(0 0 4px #ffd54a)"/>`;
+    s += `<g id="rkMe">${getCamelSVG(CAMEL_PALETTE[0], 42).replace('<svg ', '<svg x="-21" y="-39" ')}</g>`;
+    s += `</svg>`;
+    return s;
+  }
+  function rankSetT(t) {
+    const a = rkLerp(RKP.L, t), b = rkLerp(RKP.F, t), c = rkLerp(RKP.R, t);
+    const cut = document.getElementById('rkCut'), ab = document.getElementById('rkAbove'), me = document.getElementById('rkMe');
+    if (!cut) return;
+    cut.setAttribute('points', `${rkPt(a)} ${rkPt(b)} ${rkPt(c)}`);
+    ab.setAttribute('points', `${rkPt([RKP.ax, RKP.ay])} ${rkPt(a)} ${rkPt(b)} ${rkPt(c)}`);
+    const m = [a[0] + (b[0] - a[0]) * 0.42, a[1] + (b[1] - a[1]) * 0.42];   // 왼쪽 면 단면선 위
+    me.setAttribute('transform', `translate(${m[0].toFixed(1)},${m[1].toFixed(1)})`);
+  }
+  // 지면(100등)에서 올라가 내 등수에서 멈춤
+  function rankAnimate(rank, done) {
+    const target = (100 - rank) / 99, dur = 1600, t0 = performance.now();
+    rankSetT(0);
+    const step = now => {
+      const k = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - k, 3);
+      rankSetT(target * e);
+      if (k < 1) requestAnimationFrame(step); else if (done) done();
+    };
+    requestAnimationFrame(step);
+  }
   function closeRankModal() { try { sfxClick(); } catch (e) {} document.getElementById('rankModal').classList.remove('show'); }
   async function openRankModal() {
     try { sfxClick(); } catch (e) {}
@@ -10686,20 +10747,17 @@
     }
     // 100명 기준으로 환산
     let up = Math.round(d.higher / total * 100), same = Math.max(1, Math.round(d.same / total * 100));
+    // 나보다 높은 사람이 한 명이라도 있으면 '위'는 최소 1 → 1등은 진짜 최고 단계인 사람만
+    if (d.higher > 0 && up < 1) up = 1;
+    if (up + same > 100) same = Math.max(1, 100 - up);
     if (up + same > 100) up = 100 - same;
     const down = 100 - up - same, rank = up + 1, joint = d.same > 1;
-    let cells = '';
-    for (let i = 0; i < 100; i++) {
-      const cls = i < up ? 'up' : (i < up + same ? 'same' : 'down');
-      const me = i === up;
-      cells += `<div class="rk-cell ${cls}${me ? ' me' : ''}">${me ? RANK_ICON : ''}</div>`;
-    }
     body.innerHTML = meLine +
       `<div class="rk-of">${escHtml(T.of100)}</div><div class="rk-rank">${escHtml(T.rank(rank, joint))}</div>` +
-      `<div class="rk-grid">${cells}</div>` +
-      `<div class="rk-legend"><span><i style="background:#334155"></i>${escHtml(T.up)} ${up}</span><span><i style="background:#a16207"></i>${escHtml(T.same)} ${same}</span><span><i style="background:#166534"></i>${escHtml(T.down)} ${down}</span></div>` +
+      rankVisualHTML() +
+      `<div class="rk-legend"><span><i style="background:#2b2f4a"></i>${escHtml(T.up)} ${up}</span><span><i style="background:#ffe066"></i>${escHtml(T.same)} ${same}</span><span><i style="background:#e3b66a"></i>${escHtml(T.down)} ${down}</span></div>` +
       `<div class="rk-total">${escHtml(T.per)} · ${escHtml(total >= RANK_SHOW_TOTAL_FROM ? T.total(total) : T.world)}</div>`;
-    try { if (rank <= 10) { sfxFanfare(); fireConfetti(); } } catch (e) {}
+    rankAnimate(rank, () => { try { if (rank <= 10) { sfxFanfare(); fireConfetti(); } } catch (e) {} });
   }
 
   function fireConfetti() {
