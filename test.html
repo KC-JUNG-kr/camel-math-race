@@ -10893,13 +10893,48 @@
     me.setAttribute('transform', `translate(${m[0].toFixed(1)},${m[1].toFixed(1)})`);
   }
   // 지면(100등)에서 올라가 내 등수에서 멈춤
+  // 낙타 발걸음 (한 걸음: 짧은 '톡' + 모래 사각) — 높이 올라갈수록 음이 조금씩 올라감
+  async function rankClop(h, left) {
+    try {
+      const ctx = await resumeAudioContextSafe();
+      if (!ctx || ctx.state !== 'running') return;
+      const now = ctx.currentTime, f = 210 + 380 * h + (left ? 0 : 35);
+      const o = ctx.createOscillator(), g = ctx.createGain();
+      o.type = 'triangle';
+      o.frequency.setValueAtTime(f, now);
+      o.frequency.exponentialRampToValueAtTime(f * 0.55, now + 0.07);
+      g.gain.setValueAtTime(0.0001, now);
+      g.gain.exponentialRampToValueAtTime(0.2, now + 0.005);
+      g.gain.exponentialRampToValueAtTime(0.0001, now + 0.09);
+      o.connect(g); g.connect(ctx.destination);
+      o.start(now); o.stop(now + 0.1);
+      // 모래 밟는 소리
+      const len = Math.floor(ctx.sampleRate * 0.06), buf = ctx.createBuffer(1, len, ctx.sampleRate), d = buf.getChannelData(0);
+      for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / len);
+      const n = ctx.createBufferSource(), bp = ctx.createBiquadFilter(), ng = ctx.createGain();
+      n.buffer = buf; bp.type = 'bandpass'; bp.frequency.value = 2600; bp.Q.value = 0.9; ng.gain.value = 0.07;
+      n.connect(bp); bp.connect(ng); ng.connect(ctx.destination);
+      n.start(now + 0.005);
+      o.onended = () => { try { o.disconnect(); g.disconnect(); n.disconnect(); bp.disconnect(); ng.disconnect(); } catch (e) {} };
+    } catch (e) {}
+  }
+  // 도착: 짧은 두 음
+  function rankArrive(h) {
+    const b = 520 + 260 * h;
+    playTone(b, 'sine', 0.14, 0); playTone(b * 1.5, 'sine', 0.22, 0.1);
+  }
   function rankAnimate(rank, done) {
     const target = (100 - rank) / 99, dur = 1600, t0 = performance.now();
     rankSetT(0);
+    // 높이 2.5%마다 한 걸음, 걸음 사이는 최소 0.1초 (빨리 오를 땐 총총, 멈출 때쯤 느릿느릿). 올라갈 게 없으면 걸음 소리 없음
+    const stepGap = 0.025, minGapMs = 100;
+    let nextStep = target > 0.001 ? 0 : Infinity, foot = 0, lastStepAt = -1e9;
     const step = now => {
-      const k = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - k, 3);
-      rankSetT(target * e);
-      if (k < 1) requestAnimationFrame(step); else if (done) done();
+      const k = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - k, 3), h = target * e;
+      rankSetT(h);
+      if (h >= nextStep && k < 1 && now - lastStepAt >= minGapMs) { rankClop(h, (foot++ % 2) === 0); nextStep = h + stepGap; lastStepAt = now; }
+      if (k < 1) requestAnimationFrame(step);
+      else { rankArrive(target); if (done) done(); }
     };
     requestAnimationFrame(step);
   }
