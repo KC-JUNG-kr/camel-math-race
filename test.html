@@ -1270,6 +1270,24 @@
   #shareGate .sg-btns button { flex: 1; padding: 11px; border: 0; border-radius: 10px; font-size: 15px; font-weight: 900; cursor: pointer; }
   #shareGate .sg-cancel { background: #e5e7eb; color: #374151; }
   #shareGate .sg-ok { background: #7c3aed; color: #fff; }
+  .pro-bar { display: block; width: 100%; margin: 2px 0 10px; padding: 9px 12px; border-radius: 12px; border: 2px solid #f5b400; background: linear-gradient(90deg, #fff4cc, #ffe08a); color: #7a4b00; font-size: 14px; font-weight: 900; cursor: pointer; text-align: center; box-shadow: 0 2px 0 #d99a00; }
+  .pro-bar.owned { background: #f1f8e9; border-color: #8bc34a; color: #33691e; box-shadow: none; font-size: 13px; }
+  #proModal { z-index: 2900; }
+  #proModal .pro-card { width: min(360px, 94vw); max-height: 92vh; overflow-y: auto; background: #fffaf0; color: #3b2a12; border-radius: 20px; padding: 20px 18px 16px; box-sizing: border-box; text-align: center; border: 3px solid #f5b400; box-shadow: 0 12px 30px rgba(0,0,0,0.35); }
+  #proModal .pro-title { font-size: 22px; font-weight: 900; color: #b7791f; }
+  #proModal .pro-sub { margin-top: 4px; font-size: 13.5px; color: #6b5a3a; }
+  #proModal .pro-items { list-style: none; margin: 14px 0 6px; padding: 0; text-align: left; }
+  #proModal .pro-items li { padding: 7px 10px; margin: 5px 0; border-radius: 10px; background: #fff; border: 1.5px solid #f3dfae; font-size: 15px; font-weight: 800; }
+  #proModal .pro-status { min-height: 20px; margin: 8px 0 4px; font-size: 14px; font-weight: 800; color: #b45309; white-space: pre-line; }
+  #proModal .pro-status.ok { color: #2e7d32; }
+  #proModal .pro-buy { width: 100%; padding: 13px; border: 0; border-radius: 14px; background: linear-gradient(180deg, #ffc93c, #f5a300); color: #3b2200; font-size: 18px; font-weight: 900; cursor: pointer; box-shadow: 0 3px 0 #c47f00; }
+  #proModal .pro-buy:disabled { opacity: 0.5; cursor: default; }
+  #proModal .pro-row { display: flex; gap: 8px; margin-top: 10px; }
+  #proModal .pro-row button { flex: 1; padding: 10px; border-radius: 12px; border: 1.5px solid #d6c39a; background: #fff; color: #5b4a2a; font-size: 14px; font-weight: 800; cursor: pointer; }
+  .pro-toast { position: fixed; left: 50%; bottom: 22px; transform: translateX(-50%); z-index: 2950; display: none; align-items: center; gap: 10px; max-width: 92vw; padding: 10px 12px 10px 16px; border-radius: 16px; background: rgba(28, 20, 8, 0.94); color: #fff; font-size: 14px; font-weight: 800; box-shadow: 0 6px 18px rgba(0,0,0,0.35); }
+  .pro-toast.show { display: flex; }
+  .pro-toast span { white-space: nowrap; }
+  .pro-toast button { flex: none; padding: 8px 12px; border: 0; border-radius: 10px; background: #ffc93c; color: #3b2200; font-size: 14px; font-weight: 900; cursor: pointer; }
   #chAiCheck { z-index: 2650; }
   #chAiCheck .ai-card { max-width: 340px; width: 100%; text-align: center; }
   #chAiCheck .ai-title { font-size: 19px; font-weight: 900; color: #facc15; }
@@ -2243,6 +2261,20 @@
   </div>
 
   <!-- 세계 순위 (챌린지) -->
+  <div class="overlay" id="proModal" onclick="if(event.target===this)closeProModal()">
+    <div class="pro-card">
+      <div class="pro-title" id="proTitle"></div>
+      <div class="pro-sub" id="proSub"></div>
+      <ul class="pro-items" id="proItems"></ul>
+      <div class="pro-status" id="proStatus"></div>
+      <button type="button" class="pro-buy" id="proBuyBtn" onclick="proBuy()"></button>
+      <div class="pro-row">
+        <button type="button" class="pro-restore" id="proRestoreBtn" onclick="proRestore()"></button>
+        <button type="button" class="pro-close" id="proCloseBtn" onclick="closeProModal()"></button>
+      </div>
+    </div>
+  </div>
+  <div class="pro-toast" id="proToast"><span id="proToastText"></span><button type="button" id="proToastBtn" onclick="hideProToast();openProModal('ad')"></button></div>
   <div id="shareGate" onclick="if(event.target===this)shareClose()">
     <div class="sg-card">
       <div class="sg-title" id="sgTitle"></div>
@@ -2264,6 +2296,7 @@
   <div class="overlay" id="settingsModal">
     <div class="modal-card">
       <h2 class="modal-title settings-title-row"><span class="streak-slot"><span class="streak-badge" id="streakBadge" style="visibility:hidden"></span></span><span id="settingsModalTitle">⚙️ 게임 설정</span><span class="streak-slot"></span></h2>
+      <button type="button" class="pro-bar" id="proBar" style="display:none" onclick="openProModal('settings')"></button>
       <div class="app-mode-switch" id="appModeSwitch">
         <button type="button" data-mode="game" id="btnModeGame" onclick="setAppMode('game')">🐪 보드게임</button>
         <button type="button" data-mode="challenge" id="btnModeChallenge" onclick="setAppMode('challenge')">🏔️ 클라이밍 챌린지</button>
@@ -3754,6 +3787,7 @@
     if (typeof renderStreakBadge === 'function') renderStreakBadge(langOverride);
     if (typeof rankApplyTexts === 'function') rankApplyTexts(langOverride);
     if (typeof shareApplyTexts === 'function') shareApplyTexts(langOverride);
+    if (typeof renderProBar === 'function') renderProBar();
   }
 
   function onLanguageSelectChange() {
@@ -5158,9 +5192,13 @@
 
   // 유료 버전 = 광고 제거 구매와 같은 키 사용
   // ★ 테스트용: true = 항상 유료 버전으로 동작 / 출시 전 반드시 false로 되돌릴 것
-  const TEST_FORCE_PRO = true;
+  const TEST_FORCE_PRO = false;
+  // 구글 결제가 있는 앱 안인지 (앱 밖 일반 브라우저에서는 모든 기능을 그대로 열어 둠)
+  function isInApp() {
+    try { return !!(window.AndroidBridge && typeof window.AndroidBridge.buyPro === 'function'); } catch (e) { return false; }
+  }
   function isProUser() {
-    return TEST_FORCE_PRO || isNoAdsUser();
+    return TEST_FORCE_PRO || isNoAdsUser() || !isInApp();
   }
 
   // 유료 버전 기준 이벤트별 최대 개수 (x = 보드 한 변)
@@ -11026,8 +11064,9 @@
       document.getElementById('sgInput').value = '';
       return;
     }
-    const text = shareState.text;
+    const text = shareState.text, onPass = shareState.onPass;
     shareClose();
+    if (typeof onPass === 'function') { onPass(); return; }
     shareSend(text);
   }
   // 안드로이드 앱이면 앱의 공유창 → 브라우저 공유창 → 복사
@@ -11048,6 +11087,150 @@
     el.textContent = msg; el.style.display = 'block';
     clearTimeout(el._t); el._t = setTimeout(() => { el.style.display = 'none'; }, 2200);
   }
+  // ===== 프로 버전 (광고 제거 + 자물쇠 해제, 구글 결제 1회 구매) =====
+  const PRO_ITEMS = {"ko": ["🚫 광고 없음", "🏔️ 클라이밍 챌린지 50~100층", "🚀 로켓·🌪️ 모래폭풍 더 많이", "⏳ 타임머신 이벤트", "⏱️ 문제 제한 시간 설정"], "en": ["🚫 No ads", "🏔️ Climbing Challenge floors 50–100", "🚀 More rockets & 🌪️ sandstorms", "⏳ Time machine event", "⏱️ Answer time limit"], "es": ["🚫 Sin anuncios", "🏔️ Desafío de escalada, pisos 50–100", "🚀 Más cohetes y 🌪️ tormentas", "⏳ Evento máquina del tiempo", "⏱️ Tiempo límite por pregunta"], "pt": ["🚫 Sem anúncios", "🏔️ Desafio de escalada, andares 50–100", "🚀 Mais foguetes e 🌪️ tempestades", "⏳ Evento máquina do tempo", "⏱️ Tempo limite por pergunta"], "ja": ["🚫 広告なし", "🏔️ クライミングチャレンジ 50〜100階", "🚀 ロケット・🌪️ 砂嵐をもっと", "⏳ タイムマシンイベント", "⏱️ 回答の制限時間"]};
+  const PRO_TXT = {
+    ko: { bar: '⭐ 프로 버전 — 광고 없이 + 모든 기능 열기 ›', barOwned: '⭐ 프로 버전 사용 중', title: '⭐ 프로 버전', sub: '한 번 구매하면 계속 사용할 수 있어요.', buy: p => p ? `구매하기 (${p})` : '구매하기', restore: '구매 복원', close: '닫기', owned: '✅ 프로 버전이 열려 있어요. 고마워요!', gateSub: '프로 버전 구매 화면으로 넘어가요.\n아래 글자를 숫자로 입력해 주세요.', gateOk: '구매하러 가기', done: '🎉 프로 버전이 열렸어요! 고마워요.', restored: '✅ 구매를 복원했어요.', noPurchase: '이 구글 계정에서 구매 기록을 찾지 못했어요.', pending: '결제를 처리하고 있어요.\n끝나면 자동으로 열려요.', error: '결제를 진행하지 못했어요.\n잠시 후 다시 해 주세요.', unavailable: '구매 정보를 불러오지 못했어요.\n인터넷 연결을 확인해 주세요.', checking: '확인하고 있어요…', toast: '광고 없이 하고 싶다면?', toastBtn: '⭐ 프로 버전' },
+    en: { bar: '⭐ Pro — no ads + unlock everything ›', barOwned: '⭐ Pro unlocked', title: '⭐ Pro Version', sub: 'Buy once, keep it forever.', buy: p => p ? `Buy (${p})` : 'Buy', restore: 'Restore purchase', close: 'Close', owned: '✅ Pro is unlocked. Thank you!', gateSub: 'This opens the Pro purchase screen.\nType the number written below in digits.', gateOk: 'Go to purchase', done: '🎉 Pro is unlocked! Thank you.', restored: '✅ Purchase restored.', noPurchase: 'No purchase found for this Google account.', pending: 'Your payment is being processed.\nPro will unlock automatically.', error: "The payment couldn't be completed.\nPlease try again later.", unavailable: "Couldn't load purchase info.\nPlease check your internet connection.", checking: 'Checking…', toast: 'Want to play without ads?', toastBtn: '⭐ Pro' },
+    es: { bar: '⭐ Pro — sin anuncios + todo desbloqueado ›', barOwned: '⭐ Pro activado', title: '⭐ Versión Pro', sub: 'Compra una vez y úsala para siempre.', buy: p => p ? `Comprar (${p})` : 'Comprar', restore: 'Restaurar compra', close: 'Cerrar', owned: '✅ Pro está activado. ¡Gracias!', gateSub: 'Se abrirá la pantalla de compra Pro.\nEscribe en cifras el número de abajo.', gateOk: 'Ir a comprar', done: '🎉 ¡Pro activado! Gracias.', restored: '✅ Compra restaurada.', noPurchase: 'No se encontró ninguna compra en esta cuenta de Google.', pending: 'El pago se está procesando.\nPro se activará automáticamente.', error: 'No se pudo completar el pago.\nInténtalo más tarde.', unavailable: 'No se pudo cargar la información de compra.\nRevisa tu conexión a internet.', checking: 'Comprobando…', toast: '¿Quieres jugar sin anuncios?', toastBtn: '⭐ Pro' },
+    pt: { bar: '⭐ Pro — sem anúncios + tudo liberado ›', barOwned: '⭐ Pro ativado', title: '⭐ Versão Pro', sub: 'Compre uma vez e use para sempre.', buy: p => p ? `Comprar (${p})` : 'Comprar', restore: 'Restaurar compra', close: 'Fechar', owned: '✅ O Pro está ativado. Obrigado!', gateSub: 'Isto abre a tela de compra do Pro.\nDigite em algarismos o número escrito abaixo.', gateOk: 'Ir para a compra', done: '🎉 Pro ativado! Obrigado.', restored: '✅ Compra restaurada.', noPurchase: 'Nenhuma compra encontrada nesta conta do Google.', pending: 'O pagamento está sendo processado.\nO Pro será ativado automaticamente.', error: 'Não foi possível concluir o pagamento.\nTente novamente mais tarde.', unavailable: 'Não foi possível carregar as informações de compra.\nVerifique sua conexão com a internet.', checking: 'Verificando…', toast: 'Quer jogar sem anúncios?', toastBtn: '⭐ Pro' },
+    ja: { bar: '⭐ プロ版 — 広告なし＋全機能解放 ›', barOwned: '⭐ プロ版を利用中', title: '⭐ プロ版', sub: '一度買えばずっと使えます。', buy: p => p ? `購入する（${p}）` : '購入する', restore: '購入を復元', close: '閉じる', owned: '✅ プロ版が使えます。ありがとう！', gateSub: 'プロ版の購入画面に進みます。\n下の漢数字を数字で入力してください。', gateOk: '購入へ進む', done: '🎉 プロ版が使えるようになりました！ありがとう。', restored: '✅ 購入を復元しました。', noPurchase: 'このGoogleアカウントで購入が見つかりませんでした。', pending: 'お支払いを処理中です。\n完了すると自動で使えるようになります。', error: 'お支払いを完了できませんでした。\nしばらくしてからもう一度お試しください。', unavailable: '購入情報を読み込めませんでした。\nインターネット接続を確認してください。', checking: '確認しています…', toast: '広告なしで遊びたい？', toastBtn: '⭐ プロ版' }
+  };
+  const PRO_OFFER_KEY = 'cmr_pro_offer_ads';
+  let proPrice = '', proAvailable = false, proBusy = false;
+  const proLang = () => (config && PRO_TXT[config.lang]) ? config.lang : 'en';
+  const proT = () => PRO_TXT[proLang()];
+  function proSetStatus(msg, ok) {
+    const el = document.getElementById('proStatus');
+    if (!el) return;
+    el.textContent = msg || '';
+    el.classList.toggle('ok', !!ok);
+  }
+  function renderProBar() {
+    const b = document.getElementById('proBar');
+    if (!b) return;
+    if (!isInApp()) { b.style.display = 'none'; return; }
+    const T = proT(), owned = isNoAdsUser();
+    b.style.display = '';
+    b.textContent = owned ? T.barOwned : T.bar;
+    b.classList.toggle('owned', owned);
+  }
+  function renderProModal() {
+    const T = proT(), owned = isNoAdsUser();
+    document.getElementById('proTitle').textContent = T.title;
+    document.getElementById('proSub').textContent = T.sub;
+    document.getElementById('proItems').innerHTML = (PRO_ITEMS[proLang()] || PRO_ITEMS.en).map(x => `<li>${escHtml(x)}</li>`).join('');
+    const buy = document.getElementById('proBuyBtn');
+    buy.textContent = T.buy(proPrice);
+    buy.style.display = owned ? 'none' : '';
+    buy.disabled = proBusy;
+    document.getElementById('proRestoreBtn').textContent = T.restore;
+    document.getElementById('proCloseBtn').textContent = T.close;
+    if (owned) proSetStatus(T.owned, true);
+  }
+  function openProModal(from) {
+    try { sfxClick(); } catch (e) {}
+    proSetStatus('');
+    renderProModal();
+    document.getElementById('proModal').classList.add('show');
+    try { if (isInApp() && typeof window.AndroidBridge.requestProInfo === 'function') window.AndroidBridge.requestProInfo(); } catch (e) {}
+  }
+  function closeProModal() {
+    document.getElementById('proModal').classList.remove('show');
+    proBusy = false;
+  }
+  // 구매: 어른 확인을 거친 뒤 구글 결제창
+  function proBuy() {
+    if (!isInApp() || isNoAdsUser()) return;
+    const T = proT(), S = shareT(), lang = proLang();
+    const n = (3 + Math.floor(Math.random() * 7)) * 10 + 1 + Math.floor(Math.random() * 9);
+    shareState = { n, onPass: () => {
+      proBusy = true; renderProModal(); proSetStatus(T.checking);
+      try { window.AndroidBridge.buyPro(); } catch (e) { proBusy = false; renderProModal(); proSetStatus(T.error); }
+    } };
+    document.getElementById('sgTitle').textContent = S.gateTitle;
+    document.getElementById('sgSub').textContent = T.gateSub;
+    document.getElementById('sgWord').textContent = shareNumWord(n, lang);
+    document.getElementById('sgErr').textContent = '';
+    document.getElementById('sgOk').textContent = T.gateOk;
+    document.getElementById('sgCancel').textContent = S.cancel;
+    document.getElementById('sgInput').value = '';
+    document.getElementById('shareGate').classList.add('show');
+  }
+  function proRestore() {
+    try { sfxClick(); } catch (e) {}
+    if (!isInApp()) return;
+    proSetStatus(proT().checking);
+    try { window.AndroidBridge.restorePro(); } catch (e) { proSetStatus(proT().error); }
+  }
+  // 프로 상태가 바뀌면 잠금 화면들을 다시 그림
+  function refreshProUI() {
+    renderProBar();
+    try {
+      const sm = document.getElementById('settingsModal');
+      if (sm && sm.classList.contains('show')) {
+        const sizeSel = document.getElementById('boardSizeSelect');
+        const size = sizeSel ? parseInt(sizeSel.value, 10) : config.boardSize;
+        if (typeof syncAllEventSelects === 'function' && typeof getCurrentEventCountsFromUI === 'function') {
+          syncAllEventSelects(size, reduceEventCountsToMax(getCurrentEventCountsFromUI(), size, null));
+        }
+        if (typeof updateEventCountText === 'function') updateEventCountText(tempLang);
+        if (typeof syncTimeLimitUI === 'function') syncTimeLimitUI();
+      }
+      const cs = document.getElementById('challengeScreen');
+      if (cs && cs.classList.contains('show') && CH.user && document.getElementById('chMapView').style.display !== 'none') renderChallengeMap();
+    } catch (e) {}
+    if (document.getElementById('proModal').classList.contains('show')) renderProModal();
+  }
+  // ---- 앱(구글 결제)이 부르는 함수 ----
+  // owned: 구매 여부, reason: 'sync'(앱 시작·복귀 확인) | 'restore'(구매 복원) | 'purchase'(방금 구매)
+  window.__onProStatus = function (owned, reason) {
+    const T = proT(), was = isNoAdsUser();
+    owned = owned === true || owned === 'true';
+    if (owned) storageSet(NO_ADS_KEY, '1');
+    else storageSet(NO_ADS_KEY, '0');   // 환불·취소된 구매는 다시 잠금
+    proBusy = false;
+    if (was !== owned || reason !== 'sync') refreshProUI();
+    if (reason === 'purchase' && owned) { proSetStatus(T.done, true); try { sfxFanfare(); fireConfetti(); } catch (e) {} }
+    else if (reason === 'restore') proSetStatus(owned ? T.restored : T.noPurchase, owned);
+  };
+  window.__onProInfo = function (price, available) {
+    proPrice = price || '';
+    proAvailable = available === true || available === 'true';
+    if (document.getElementById('proModal').classList.contains('show')) renderProModal();
+  };
+  window.__onProEvent = function (type) {
+    const T = proT();
+    proBusy = false;
+    if (document.getElementById('proModal').classList.contains('show')) renderProModal();
+    if (type === 'cancel') proSetStatus('');
+    else if (type === 'pending') proSetStatus(T.pending);
+    else if (type === 'unavailable') proSetStatus(T.unavailable);
+    else proSetStatus(T.error);
+  };
+  // ---- 광고가 끝난 뒤 안내 (광고 3번에 1번) ----
+  let proToastTimer = null;
+  function showProToast() {
+    const T = proT(), el = document.getElementById('proToast');
+    document.getElementById('proToastText').textContent = T.toast;
+    document.getElementById('proToastBtn').textContent = T.toastBtn;
+    el.classList.add('show');
+    clearTimeout(proToastTimer);
+    proToastTimer = setTimeout(hideProToast, 6000);
+  }
+  function hideProToast() { clearTimeout(proToastTimer); const el = document.getElementById('proToast'); if (el) el.classList.remove('show'); }
+  (function () {
+    const orig = window.__onNativeAdResult;
+    window.__onNativeAdResult = function (shown) {
+      if (typeof orig === 'function') orig(shown);
+      if (!(shown === true || shown === 'true') || !isInApp() || isNoAdsUser()) return;
+      const c = (parseInt(storageGet(PRO_OFFER_KEY) || '0', 10) || 0) + 1;
+      storageSet(PRO_OFFER_KEY, String(c));
+      if (c % 3 === 1) setTimeout(showProToast, 400);
+    };
+  })();
+  // 앱이면 시작할 때 가격·구매 상태를 받아 둠
+  setTimeout(() => { try { if (isInApp() && typeof window.AndroidBridge.requestProInfo === 'function') window.AndroidBridge.requestProInfo(); } catch (e) {} renderProBar(); }, 0);
   function closeRankModal() { try { sfxClick(); } catch (e) {} document.getElementById('rankModal').classList.remove('show'); }
   async function openRankModal() {
     try { sfxClick(); } catch (e) {}
