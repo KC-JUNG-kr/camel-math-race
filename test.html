@@ -5337,7 +5337,7 @@
 
   function isNoAdsUser() {
     const v = storageGet(NO_ADS_KEY);
-    return v === 'true' || v === '1';
+    return v === 'true' || v === '1' || storageGet('cmr_review_unlock_v1') === '1';   // 심사용 코드로 연 경우
   }
 
   function getAdGameCount() {
@@ -11096,6 +11096,61 @@
     pt: { bar: '⭐ Pro — sem anúncios + tudo liberado ›', barOwned: '⭐ Pro ativado', title: '⭐ Versão Pro', sub: 'Compre uma vez e use para sempre.', buy: p => p ? `Comprar (${p})` : 'Comprar', restore: 'Restaurar compra', close: 'Fechar', owned: '✅ O Pro está ativado. Obrigado!', gateSub: 'Isto abre a tela de compra do Pro.\nDigite em algarismos o número escrito abaixo.', gateOk: 'Ir para a compra', done: '🎉 Pro ativado! Obrigado.', restored: '✅ Compra restaurada.', noPurchase: 'Nenhuma compra encontrada nesta conta do Google.', pending: 'O pagamento está sendo processado.\nO Pro será ativado automaticamente.', error: 'Não foi possível concluir o pagamento.\nTente novamente mais tarde.', unavailable: 'Não foi possível carregar as informações de compra.\nVerifique sua conexão com a internet.', checking: 'Verificando…', toast: 'Quer jogar sem anúncios?', toastBtn: '⭐ Pro' },
     ja: { bar: '⭐ プロ版 — 広告なし＋全機能解放 ›', barOwned: '⭐ プロ版を利用中', title: '⭐ プロ版', sub: '一度買えばずっと使えます。', buy: p => p ? `購入する（${p}）` : '購入する', restore: '購入を復元', close: '閉じる', owned: '✅ プロ版が使えます。ありがとう！', gateSub: 'プロ版の購入画面に進みます。\n下の漢数字を数字で入力してください。', gateOk: '購入へ進む', done: '🎉 プロ版が使えるようになりました！ありがとう。', restored: '✅ 購入を復元しました。', noPurchase: 'このGoogleアカウントで購入が見つかりませんでした。', pending: 'お支払いを処理中です。\n完了すると自動で使えるようになります。', error: 'お支払いを完了できませんでした。\nしばらくしてからもう一度お試しください。', unavailable: '購入情報を読み込めませんでした。\nインターネット接続を確認してください。', checking: '確認しています…', toast: '広告なしで遊びたい？', toastBtn: '⭐ プロ版' }
   };
+  // ---- 심사용 잠금 해제 코드: 앱 안에서 설정 제목 '⚙️ 게임 설정'을 3초 안에 5번 누르면 입력 칸 ----
+  const REVIEW_UNLOCK_KEY = 'cmr_review_unlock_v1';
+  const REVIEW_CODE_HASH = 'h180s35w';   // 'CMR-REVIEW-2027' (대소문자·띄어쓰기 무시)
+  const REVIEW_TXT = {
+    ko: { title: '🔑 코드 입력', ok: '확인', cancel: '취소', wrong: '코드가 맞지 않아요.', done: '✅ 이 기기에서 프로 기능이 열렸어요.' },
+    en: { title: '🔑 Enter code', ok: 'OK', cancel: 'Cancel', wrong: "That code isn't right.", done: '✅ Pro is unlocked on this device.' },
+    es: { title: '🔑 Introduce el código', ok: 'Aceptar', cancel: 'Cancelar', wrong: 'El código no es correcto.', done: '✅ Pro activado en este dispositivo.' },
+    pt: { title: '🔑 Digite o código', ok: 'OK', cancel: 'Cancelar', wrong: 'O código não está certo.', done: '✅ Pro ativado neste dispositivo.' },
+    ja: { title: '🔑 コードを入力', ok: 'OK', cancel: 'キャンセル', wrong: 'コードが違います。', done: '✅ この端末でプロ版が使えるようになりました。' }
+  };
+  function reviewHash(t) {
+    let h = 5381; t = String(t || '').toUpperCase().replace(/\s+/g, '');
+    for (let i = 0; i < t.length; i++) h = ((h * 33) ^ t.charCodeAt(i)) >>> 0;
+    return 'h' + h.toString(36);
+  }
+  let reviewTaps = [];
+  function reviewTitleTap() {
+    if (!isInApp()) return;
+    const now = Date.now();
+    reviewTaps = reviewTaps.filter(t => now - t < 3000); reviewTaps.push(now);
+    if (reviewTaps.length >= 5) { reviewTaps = []; openReviewCode(); }
+  }
+  function openReviewCode() {
+    const L = REVIEW_TXT[proLang()] || REVIEW_TXT.en;
+    let box = document.getElementById('reviewCodeBox');
+    if (!box) {
+      box = document.createElement('div'); box.id = 'reviewCodeBox';
+      box.style.cssText = 'position:fixed;inset:0;z-index:3050;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,0.6);padding:16px';
+      box.innerHTML = '<div style="width:100%;max-width:300px;background:#fff;color:#1f2937;border-radius:16px;padding:18px;text-align:center">' +
+        '<div id="rcTitle" style="font-size:17px;font-weight:900"></div>' +
+        '<input id="rcInput" type="text" autocomplete="off" autocapitalize="characters" style="margin-top:12px;width:100%;box-sizing:border-box;padding:10px;font-size:18px;font-weight:800;text-align:center;border:2px solid #c4b5fd;border-radius:10px">' +
+        '<div id="rcMsg" style="min-height:18px;margin-top:6px;font-size:13px;font-weight:700"></div>' +
+        '<div style="display:flex;gap:8px;margin-top:8px"><button type="button" id="rcCancel" style="flex:1;padding:10px;border:0;border-radius:10px;background:#e5e7eb;font-weight:900"></button>' +
+        '<button type="button" id="rcOk" style="flex:1;padding:10px;border:0;border-radius:10px;background:#7c3aed;color:#fff;font-weight:900"></button></div></div>';
+      document.body.appendChild(box);
+      box.addEventListener('click', e => { if (e.target === box) box.style.display = 'none'; });
+      document.getElementById('rcCancel').onclick = () => { box.style.display = 'none'; };
+      document.getElementById('rcOk').onclick = () => {
+        const L2 = REVIEW_TXT[proLang()] || REVIEW_TXT.en, msg = document.getElementById('rcMsg');
+        if (reviewHash(document.getElementById('rcInput').value) === REVIEW_CODE_HASH) {
+          storageSet(REVIEW_UNLOCK_KEY, '1');
+          msg.style.color = '#2e7d32'; msg.textContent = L2.done;
+          refreshProUI();
+          setTimeout(() => { box.style.display = 'none'; }, 1200);
+        } else { msg.style.color = '#dc2626'; msg.textContent = L2.wrong; }
+      };
+    }
+    document.getElementById('rcTitle').textContent = L.title;
+    document.getElementById('rcOk').textContent = L.ok;
+    document.getElementById('rcCancel').textContent = L.cancel;
+    document.getElementById('rcMsg').textContent = '';
+    document.getElementById('rcInput').value = '';
+    box.style.display = 'flex';
+  }
+  setTimeout(() => { const t = document.getElementById('settingsModalTitle'); if (t) t.addEventListener('click', reviewTitleTap); }, 0);
   const PRO_OFFER_KEY = 'cmr_pro_offer_ads';
   let proPrice = '', proAvailable = false, proBusy = false;
   const proLang = () => (config && PRO_TXT[config.lang]) ? config.lang : 'en';
