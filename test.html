@@ -832,6 +832,14 @@
   #settingsModal .event-picker-left {
     font-size: 18.75px;
   }
+  /* 이벤트 개수 선택: 한 줄에 하나씩 (이름과 숫자가 잘리지 않게) */
+  #settingsModal #eventSelectorsGrid { grid-template-columns: 1fr !important; gap: 6px !important; }
+  #settingsModal #eventSelectorsGrid .event-picker-item { grid-column: auto !important; padding: 4px 6px 4px 12px; }
+  #settingsModal #eventSelectorsGrid .event-picker-left { flex: 1 1 auto; }
+  #settingsModal #eventSelectorsGrid .event-picker-select {
+    width: 80px !important; max-width: 80px !important; min-width: 80px !important; flex: 0 0 80px !important;
+    padding: 3px 6px !important;
+  }
 
   #settingsModal .event-picker-select,
   #settingsModal #evCountBoost,
@@ -9934,6 +9942,13 @@
       if (!e.clientWidth) return;
       let fs = parseFloat(getComputedStyle(e).fontSize) || 16;
       while (e.scrollWidth > e.clientWidth && fs > 12) { fs -= 1; e.style.setProperty('font-size', fs + 'px', 'important'); }
+    });
+    // 이벤트 이름이 길어 잘리면(작은 폰·긴 언어) 그 이름만 글자를 조금씩 줄임
+    document.querySelectorAll('#eventSelectorsGrid .event-picker-left').forEach(e => {
+      e.style.removeProperty('font-size');
+      if (!e.clientWidth) return;
+      let fs = parseFloat(getComputedStyle(e).fontSize) || 16;
+      while (e.scrollWidth > e.clientWidth && fs > 12) { fs -= 0.5; e.style.setProperty('font-size', fs + 'px', 'important'); }
     });
     const b = document.getElementById('btnSettingsStart');
     if (!b) return;
