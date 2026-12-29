@@ -8748,23 +8748,29 @@
   function buildWrongAnswerPopupMsg(lang, correctVal, actualPenalty, requestedPenalty) {
     const penaltyNum = Math.max(0, parseInt(actualPenalty !== undefined ? actualPenalty : 0, 10));
     const reqNum = Math.max(0, parseInt(requestedPenalty !== undefined ? requestedPenalty : penaltyNum, 10));
+    const atStart = reqNum > 0 && penaltyNum === 0;   // 이미 출발점(출발선)에 있어서 뒤로 갈 수 없음
     if (lang === 'en') {
       if (reqNum <= 0) return `Answer: ${correctVal}. Stay put.`;
+      if (atStart) return `Answer: ${correctVal}. Stay at the start.`;
       return `Answer: ${correctVal}. Back ${penaltyNum}.`;
     }
     if (lang === 'es') {
       if (reqNum <= 0) return `Respuesta: ${correctVal}. Se queda.`;
+      if (atStart) return `Respuesta: ${correctVal}. Se queda en la salida.`;
       return `Respuesta: ${correctVal}. Atrás ${penaltyNum}.`;
     }
     if (lang === 'pt') {
       if (reqNum <= 0) return `Resposta: ${correctVal}. Fica no lugar.`;
+      if (atStart) return `Resposta: ${correctVal}. Continua na largada.`;
       return `Resposta: ${correctVal}. Volta ${penaltyNum}.`;
     }
     if (lang === 'ja') {
       if (reqNum <= 0) return `答え: ${correctVal}。その場にとどまります。`;
+      if (atStart) return `答え: ${correctVal}。スタート地点にとどまります。`;
       return `答え: ${correctVal}。${penaltyNum}マス戻ります。`;
     }
     if (reqNum <= 0) return `정답: ${correctVal}. 제자리에 머뭅니다.`;
+    if (atStart) return `정답: ${correctVal}. 출발점에 계속 머뭅니다.`;
     return `정답: ${correctVal}. 뒤로 ${penaltyNum}칸 이동합니다.`;
   }
 
