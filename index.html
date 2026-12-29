@@ -156,10 +156,19 @@
     filter: drop-shadow(0 3px 3px rgba(0, 0, 0, 0.3));
   }
 
-  .start-camel-item.c-far-left   { left: 31%; bottom: 44%; }
-  .start-camel-item.c-far-right  { right: 31%; bottom: 44%; }
-  .start-camel-item.c-near-left  { left: 16%; bottom: 32%; }
-  .start-camel-item.c-near-right { right: 16%; bottom: 32%; }
+  /* 새 시작 장면: 결승선(피라미드)으로 가는 길 위 4마리. 위치는 그림(360x220) 기준 */
+  .start-camel-item.c-r1 { left: calc(54.72% - 10px); top: calc(57.27% - 20px); }
+  .start-camel-item.c-r2 { left: calc(48.89% - 13px); top: calc(65.00% - 26px); }
+  .start-camel-item.c-r3 { left: calc(60.56% - 16px); top: calc(71.36% - 32px); }
+  .start-camel-item.c-r4 { left: calc(41.11% - 20px); top: calc(78.18% - 40px); }
+  .start-camel-item .camel-face-left { display: inline-block; transform: scaleX(-1); }
+  /* 착지할 때 모래 먼지 */
+  .start-camel-item .hop-dust { position: absolute; left: 50%; bottom: 4%; width: 0; height: 0; pointer-events: none; }
+  .start-camel-item .hop-dust i {
+    position: absolute; bottom: 0; width: calc(9px * var(--dust, 1)); height: calc(6px * var(--dust, 1)); margin-left: calc(-4.5px * var(--dust, 1));
+    border-radius: 50%; background: rgba(217, 164, 65, 0.85); box-shadow: 0 0 0 1px rgba(146, 64, 14, 0.35);
+    opacity: 0;
+  }
 
   .start-events-strip {
     position: relative;
@@ -1929,10 +1938,25 @@
       transform-origin: 50% 100%;
       animation: startCamelHop var(--hop-dur, 2.6s) var(--hop-delay, 0s) infinite;
     }
-    .start-camel-item.c-far-left   { --hop-h: 7px;  --hop-dur: 2.6s; --hop-delay: 0.3s; }
-    .start-camel-item.c-far-right  { --hop-h: 9px;  --hop-dur: 3.1s; --hop-delay: 1.2s; }
-    .start-camel-item.c-near-left  { --hop-h: 14px; --hop-dur: 2.2s; --hop-delay: 0.7s; }
-    .start-camel-item.c-near-right { --hop-h: 11px; --hop-dur: 2.9s; --hop-delay: 1.8s; }
+    .start-camel-item.c-r1 { --hop-h: 4px;  --hop-dur: 2.6s; --hop-delay: 0.3s; --dust: 0.55; }
+    .start-camel-item.c-r2 { --hop-h: 6px;  --hop-dur: 3.1s; --hop-delay: 1.2s; --dust: 0.7; }
+    .start-camel-item.c-r3 { --hop-h: 9px;  --hop-dur: 2.9s; --hop-delay: 1.8s; --dust: 0.85; }
+    .start-camel-item.c-r4 { --hop-h: 13px; --hop-dur: 2.2s; --hop-delay: 0.7s; --dust: 1; }
+    /* 먼지: 점프와 같은 주기로, 착지(34%) 순간 양옆으로 퍼지며 사라짐 */
+    .start-camel-item .hop-dust i { animation: startCamelDustL var(--hop-dur, 2.6s) var(--hop-delay, 0s) infinite; }
+    .start-camel-item .hop-dust i + i { animation-name: startCamelDustR; }
+    @keyframes startCamelDustL {
+      0%, 32%   { opacity: 0; transform: translate(0, 0) scale(0.4); }
+      35%       { opacity: 0.9; transform: translate(-3px, 0) scale(0.8); }
+      52%       { opacity: 0; transform: translate(calc(-11px * var(--dust, 1)), -4px) scale(1.5); }
+      100%      { opacity: 0; }
+    }
+    @keyframes startCamelDustR {
+      0%, 32%   { opacity: 0; transform: translate(0, 0) scale(0.4); }
+      35%       { opacity: 0.9; transform: translate(3px, 0) scale(0.8); }
+      52%       { opacity: 0; transform: translate(calc(11px * var(--dust, 1)), -4px) scale(1.5); }
+      100%      { opacity: 0; }
+    }
     @keyframes startCamelHop {
       0%   { transform: translateY(0) scale(1, 1); animation-timing-function: ease-out; }
       18%  { transform: translateY(calc(-1 * var(--hop-h, 10px))) scale(0.98, 1.03); animation-timing-function: ease-in; }
@@ -1941,7 +1965,7 @@
       100% { transform: translateY(0) scale(1, 1); }
     }
     @media (prefers-reduced-motion: reduce) {
-      .start-camel-item { animation: none; }
+      .start-camel-item, .start-camel-item .hop-dust i { animation: none; }
     }
     body.tm-rewinding #app {
       filter: sepia(0.85) saturate(1.1) contrast(1.05);
@@ -5577,29 +5601,100 @@
     const pyramidsEl = document.getElementById('startPyramids');
     if (pyramidsEl) {
       pyramidsEl.innerHTML = `
-        <svg viewBox="0 0 420 220" width="100%" height="100%" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+        <svg viewBox="0 0 360 220" width="100%" height="100%" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
           <defs>
-            <linearGradient id="sandGroundGrad" x1="0" y1="98" x2="0" y2="220" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stop-color="#fde68a"/>
-              <stop offset="42%" stop-color="#f59e0b"/>
-              <stop offset="100%" stop-color="#b45309"/>
+            <linearGradient id="hSky" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#f59e0b"/><stop offset="70%" stop-color="#fcd34d"/><stop offset="100%" stop-color="#fde68a"/>
             </linearGradient>
-            <linearGradient id="sandRoadGrad" x1="0" y1="98" x2="0" y2="220" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stop-color="#fef9c3"/>
-              <stop offset="60%" stop-color="#fde68a"/>
-              <stop offset="100%" stop-color="#fbbf24"/>
+            <linearGradient id="hGround" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#fde68a"/><stop offset="45%" stop-color="#f6b443"/><stop offset="100%" stop-color="#c2650c"/>
             </linearGradient>
+            <linearGradient id="hRoad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#fffbeb"/><stop offset="100%" stop-color="#fde68a"/>
+            </linearGradient>
+            <pattern id="hChecker" width="6" height="6" patternUnits="userSpaceOnUse">
+              <rect width="6" height="6" fill="#fff"/><rect width="3" height="3" fill="#1f2937"/><rect x="3" y="3" width="3" height="3" fill="#1f2937"/>
+            </pattern>
           </defs>
-          <rect x="0" y="98" width="420" height="122" fill="url(#sandGroundGrad)"/>
-          <polygon points="192,98 228,98 332,220 88,220" fill="url(#sandRoadGrad)" opacity="0.94"/>
-          <line x1="192" y1="98" x2="88" y2="220" stroke="#92400e" stroke-width="2" stroke-dasharray="6 5" opacity="0.55"/>
-          <line x1="228" y1="98" x2="332" y2="220" stroke="#92400e" stroke-width="2" stroke-dasharray="6 5" opacity="0.55"/>
-          <line x1="210" y1="98" x2="210" y2="220" stroke="#b45309" stroke-width="2.5" stroke-dasharray="8 8" opacity="0.65"/>
-          <path d="M0,98 Q105,94 210,98 T420,98" fill="none" stroke="#92400e" stroke-width="2" opacity="0.65"/>
-          <polygon points="135,38 84,100 186,100" fill="#f59e0b" stroke="#78350f" stroke-width="2.8" stroke-linejoin="round"/>
-          <polygon points="135,38 150,100 186,100" fill="#b45309" stroke="#78350f" stroke-width="2" stroke-linejoin="round"/>
-          <polygon points="285,46 238,100 332,100" fill="#fbbf24" stroke="#78350f" stroke-width="2.8" stroke-linejoin="round"/>
-          <polygon points="285,46 299,100 332,100" fill="#b45309" stroke="#78350f" stroke-width="2" stroke-linejoin="round"/>
+          <rect width="360" height="220" fill="url(#hSky)"/>
+          <!-- 하늘의 연산 기호 (금빛 동전) -->
+          <g font-family="Arial Black, Arial, sans-serif" font-weight="900" text-anchor="middle">
+            <g transform="translate(30,34)"><circle r="9.5" fill="#fde68a" stroke="#b45309" stroke-width="1.6"/><text y="5.2" font-size="15" fill="#b45309">+</text></g>
+            <g transform="translate(70,16)"><circle r="8" fill="#fde68a" stroke="#b45309" stroke-width="1.5"/><text y="4.6" font-size="13" fill="#b45309">×</text></g>
+            <g transform="translate(300,26)"><circle r="9.5" fill="#fde68a" stroke="#b45309" stroke-width="1.6"/><text y="5.2" font-size="15" fill="#b45309">÷</text></g>
+            <g transform="translate(262,52)"><circle r="8" fill="#fde68a" stroke="#b45309" stroke-width="1.5"/><text y="4.6" font-size="14" fill="#b45309">−</text></g>
+          </g>
+          <!-- 먼 모래 언덕 -->
+          <path d="M0,112 Q55,98 115,107 T235,103 T360,109 L360,220 L0,220 Z" fill="#f8c35a"/>
+          <!-- 작은 피라미드 -->
+          <polygon points="272,82 244,118 300,118" fill="#f8c35a" stroke="#78350f" stroke-width="2" stroke-linejoin="round"/>
+          <polygon points="272,82 280,118 300,118" fill="#c2650c" stroke="#78350f" stroke-width="1.6" stroke-linejoin="round"/>
+          <!-- 중간 피라미드 -->
+          <polygon points="214,56 168,118 260,118" fill="#fbbf24" stroke="#78350f" stroke-width="2.4" stroke-linejoin="round"/>
+          <polygon points="214,56 228,118 260,118" fill="#c2650c" stroke="#78350f" stroke-width="2" stroke-linejoin="round"/>
+          <g stroke="#e9a23b" stroke-width="1.2"><line x1="199" y1="77" x2="217" y2="77"/><line x1="185" y1="96" x2="221" y2="96"/></g>
+          <!-- 큰 피라미드 -->
+          <polygon points="118,30 52,118 184,118" fill="#fbbf24" stroke="#78350f" stroke-width="2.8" stroke-linejoin="round"/>
+          <polygon points="118,30 140,118 184,118" fill="#c2650c" stroke="#78350f" stroke-width="2.2" stroke-linejoin="round"/>
+          <polygon points="118,30 110,41 123,41" fill="#fef3c7" stroke="#78350f" stroke-width="1.4" stroke-linejoin="round"/>
+          <g stroke="#e9a23b" stroke-width="1.3"><line x1="102" y1="52" x2="124" y2="52"/><line x1="87" y1="72" x2="129" y2="72"/><line x1="72" y1="93" x2="134" y2="93"/></g>
+          <!-- 가까운 땅 -->
+          <path d="M0,120 Q90,113 180,119 T360,117 L360,220 L0,220 Z" fill="url(#hGround)"/>
+          <!-- 결승선까지 굽은 길 -->
+          <path d="M92,220 C128,182 152,150 172,122 L204,122 C214,150 232,182 268,220 Z" fill="url(#hRoad)"/>
+          <path d="M92,220 C128,182 152,150 172,122" fill="none" stroke="#92400e" stroke-width="2" opacity="0.85"/>
+          <path d="M268,220 C232,182 214,150 204,122" fill="none" stroke="#92400e" stroke-width="2" opacity="0.85"/>
+          <g class="road-grid">
+            <line x1="115.1" y1="194.6" x2="245.8" y2="194.6" stroke="#d9a441" stroke-width="1.37"/>
+            <line x1="131.3" y1="175.6" x2="231.7" y2="175.6" stroke="#d9a441" stroke-width="1.18"/>
+            <line x1="142.9" y1="161.1" x2="222.5" y2="161.1" stroke="#d9a441" stroke-width="1.04"/>
+            <line x1="151.4" y1="150.0" x2="216.3" y2="150.0" stroke="#d9a441" stroke-width="0.92"/>
+            <line x1="157.9" y1="141.4" x2="212.0" y2="141.4" stroke="#d9a441" stroke-width="0.82"/>
+            <line x1="162.8" y1="134.7" x2="209.0" y2="134.7" stroke="#d9a441" stroke-width="0.75"/>
+            <line x1="166.7" y1="129.4" x2="206.8" y2="129.4" stroke="#d9a441" stroke-width="0.69"/>
+            <line x1="169.7" y1="125.3" x2="205.2" y2="125.3" stroke="#d9a441" stroke-width="0.64"/>
+            <polyline points="150.7,220.0 152.5,214.3 154.2,208.8 155.9,203.3 157.6,197.9 159.3,192.6 161.0,187.4 162.6,182.2 164.2,177.2 165.8,172.2 167.4,167.2 169.0,162.4 170.5,157.6 172.1,153.0 173.6,148.3 175.1,143.8 176.7,139.3 178.2,134.9 179.7,130.5 181.2,126.2 182.7,122.0" fill="none" stroke="#d9a441" stroke-width="1.3"/>
+            <polyline points="209.3,220.0 207.6,214.3 206.0,208.8 204.5,203.3 203.1,197.9 201.8,192.6 200.6,187.4 199.5,182.2 198.5,177.2 197.6,172.2 196.8,167.2 196.1,162.4 195.5,157.6 195.0,153.0 194.5,148.3 194.1,143.8 193.8,139.3 193.6,134.9 193.5,130.5 193.4,126.2 193.3,122.0" fill="none" stroke="#d9a441" stroke-width="1.3"/>
+          </g>
+          <!-- 결승 게이트 -->
+          <rect x="171" y="119.5" width="34" height="4" fill="url(#hChecker)" stroke="#1f2937" stroke-width="0.6"/>
+          <line x1="170" y1="123" x2="170" y2="98" stroke="#78350f" stroke-width="2.2" stroke-linecap="round"/>
+          <line x1="206" y1="123" x2="206" y2="98" stroke="#78350f" stroke-width="2.2" stroke-linecap="round"/>
+          <rect x="166" y="92" width="44" height="9" rx="2" fill="url(#hChecker)" stroke="#1f2937" stroke-width="1"/>
+          <!-- 오아시스 -->
+          <ellipse cx="318" cy="140" rx="34" ry="7.5" fill="#38bdf8" stroke="#0369a1" stroke-width="1.6"/>
+          <ellipse cx="312" cy="138.5" rx="14" ry="2" fill="#bae6fd" opacity="0.8"/>
+          <g stroke="#14532d" stroke-width="1.4" stroke-linejoin="round">
+            <path d="M300,138 Q296,118 302,100" fill="none" stroke="#78350f" stroke-width="3.2" stroke-linecap="round"/>
+            <path d="M302,100 Q290,96 282,104 Q292,98 302,101 Z" fill="#22c55e"/>
+            <path d="M302,100 Q314,94 322,101 Q312,97 302,101 Z" fill="#22c55e"/>
+            <path d="M302,100 Q296,90 288,90 Q298,93 302,100 Z" fill="#16a34a"/>
+            <path d="M302,100 Q310,89 318,90 Q308,93 302,100 Z" fill="#16a34a"/>
+            <path d="M338,140 Q342,124 336,110" fill="none" stroke="#78350f" stroke-width="2.8" stroke-linecap="round"/>
+            <path d="M336,110 Q326,106 320,113 Q328,108 336,111 Z" fill="#22c55e"/>
+            <path d="M336,110 Q346,105 353,111 Q345,107 336,111 Z" fill="#22c55e"/>
+            <path d="M336,110 Q331,101 324,102 Q332,104 336,110 Z" fill="#16a34a"/>
+            <path d="M336,110 Q342,100 349,101 Q341,104 336,110 Z" fill="#16a34a"/>
+          </g>
+          <!-- 스핑크스 -->
+          <g transform="translate(14,90) scale(1.2,1.1)">
+            <rect x="1" y="30" width="64" height="5" rx="1.5" fill="#b45309" stroke="#78350f" stroke-width="1.8"/>
+            <path d="M5,30 L5,20 Q5.5,13 13,13 L29,13 L36,18 L38,24 L60,24 Q64,24 64,27.5 L64,30 Z" fill="#fcd34d" stroke="#78350f" stroke-width="2.2" stroke-linejoin="round"/>
+            <path d="M6,18 Q14,18 15,30" fill="#f59e0b" stroke="#78350f" stroke-width="1.6"/>
+            <path d="M5,23 Q0.5,23.5 1.5,28.5" fill="none" stroke="#78350f" stroke-width="1.6" stroke-linecap="round"/>
+            <line x1="42" y1="27.2" x2="63" y2="27.2" stroke="#78350f" stroke-width="1.2"/>
+            <path d="M25.5,17 L28,3.5 Q37,-2.5 46,3.5 L48.5,17 L44.5,25 L29.5,25 Z" fill="#fbbf24" stroke="#78350f" stroke-width="2.2" stroke-linejoin="round"/>
+            <g stroke="#b45309" stroke-width="1.3">
+              <line x1="27.3" y1="8" x2="31" y2="8"/><line x1="26.8" y1="12" x2="31" y2="12"/><line x1="26.3" y1="16" x2="31" y2="16"/><line x1="27.8" y1="20" x2="31.2" y2="20"/>
+              <line x1="43" y1="8" x2="46.7" y2="8"/><line x1="43" y1="12" x2="47.2" y2="12"/><line x1="43" y1="16" x2="47.7" y2="16"/><line x1="42.8" y1="20" x2="46.2" y2="20"/>
+            </g>
+            <path d="M31.5,6 Q37,2 42.5,6 L42.5,16.5 Q37,21 31.5,16.5 Z" fill="#f59e0b" stroke="#78350f" stroke-width="1.7"/>
+            <line x1="33.6" y1="10.2" x2="35.8" y2="10.2" stroke="#78350f" stroke-width="1.5" stroke-linecap="round"/>
+            <line x1="38.2" y1="10.2" x2="40.4" y2="10.2" stroke="#78350f" stroke-width="1.5" stroke-linecap="round"/>
+            <path d="M35.2,15.2 Q37,16.4 38.8,15.2" fill="none" stroke="#78350f" stroke-width="1.2" stroke-linecap="round"/>
+          </g>
+          <!-- 앞쪽 작은 돌 -->
+          <g fill="#b45309" stroke="#78350f" stroke-width="1.2"><ellipse cx="48" cy="162" rx="7" ry="3.5"/><ellipse cx="58" cy="164" rx="4" ry="2.2"/><ellipse cx="322" cy="168" rx="6" ry="3"/></g>
         </svg>
       `;
     }
@@ -5607,10 +5702,10 @@
     const camelsEl = document.getElementById('startCamelsRow');
     if (camelsEl) {
       camelsEl.innerHTML = `
-        <div class="start-camel-item c-far-left">${getCamelSVG(CAMEL_PALETTE[2], 34)}</div>
-        <div class="start-camel-item c-far-right">${getCamelSVG(CAMEL_PALETTE[3], 34)}</div>
-        <div class="start-camel-item c-near-left">${getCamelSVG(CAMEL_PALETTE[0], 42)}</div>
-        <div class="start-camel-item c-near-right">${getCamelSVG(CAMEL_PALETTE[1], 42)}</div>
+        <div class="start-camel-item c-r1">${getCamelSVG(CAMEL_PALETTE[1], 20)}<span class="hop-dust"><i></i><i></i></span></div>
+        <div class="start-camel-item c-r2">${getCamelSVG(CAMEL_PALETTE[2], 26)}<span class="hop-dust"><i></i><i></i></span></div>
+        <div class="start-camel-item c-r3"><span class="camel-face-left">${getCamelSVG(CAMEL_PALETTE[3], 32)}</span><span class="hop-dust"><i></i><i></i></span></div>
+        <div class="start-camel-item c-r4">${getCamelSVG(CAMEL_PALETTE[0], 40)}<span class="hop-dust"><i></i><i></i></span></div>
       `;
     }
   }
