@@ -136,6 +136,9 @@
     justify-content: flex-end;
   }
 
+  /* 오아시스 이벤트 아이콘 (텐트 대신 직접 그린 그림, 이모지처럼 글자 크기를 따름) */
+  .oasis-ico { display: inline-block; width: 1.12em; height: 1.12em; vertical-align: -0.18em; }
+
   .start-pyramids {
     position: absolute;
     inset: 0;
@@ -2111,6 +2114,8 @@
       width: 100%;
       height: 100%;
     }
+    /* 오아시스 아이콘은 이모지처럼 글자 크기를 따름 */
+    #boardSpriteLayer .board-sprite svg.oasis-ico { width: 1.12em; height: 1.12em; }
     /* 모래폭풍만 동전처럼 회전 */
     #boardSpriteLayer .board-sprite.ev-storm {
       animation: boardCoinSpin 3s linear infinite;
@@ -2195,7 +2200,7 @@
         <div class="start-events-strip">
           <div class="start-ev-chip"><span class="ev-ico">🚀</span></div>
           <div class="start-ev-chip"><span class="ev-ico">🌪️</span></div>
-          <div class="start-ev-chip"><span class="ev-ico">⛺</span></div>
+          <div class="start-ev-chip"><span class="ev-ico"><svg class="oasis-ico" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-label="oasis"><ellipse cx="32" cy="50" rx="27" ry="8" fill="#38bdf8" stroke="#0369a1" stroke-width="2.6"/><ellipse cx="27" cy="48.5" rx="11" ry="2.2" fill="#bae6fd"/><path d="M24,49 Q19,32 25,16" fill="none" stroke="#78350f" stroke-width="5" stroke-linecap="round"/><path d="M45,50 Q49,38 44,26" fill="none" stroke="#78350f" stroke-width="4.2" stroke-linecap="round"/><g stroke="#14532d" stroke-width="2" stroke-linejoin="round"><path d="M25,16 Q12,11 4,20 Q15,13 25,17 Z" fill="#22c55e"/><path d="M25,16 Q38,9 46,17 Q36,12 25,17 Z" fill="#22c55e"/><path d="M25,16 Q19,4 9,5 Q20,8 25,16 Z" fill="#16a34a"/><path d="M25,16 Q32,3 42,5 Q31,8 25,16 Z" fill="#16a34a"/><path d="M44,26 Q35,22 29,29 Q37,24 44,27 Z" fill="#22c55e"/><path d="M44,26 Q53,21 61,28 Q52,23 44,27 Z" fill="#22c55e"/><path d="M44,26 Q40,17 33,18 Q41,20 44,26 Z" fill="#16a34a"/><path d="M44,26 Q49,16 57,17 Q49,20 44,26 Z" fill="#16a34a"/></g></svg></span></div>
           <div class="start-ev-chip"><span class="ev-ico">🔄</span></div>
           <div class="start-ev-chip"><span class="ev-ico">⏳</span></div>
         </div>
@@ -2233,7 +2238,7 @@
       <div class="legend-bar">
         <span class="legend-item"><span class="legend-icon">🚀</span></span>
         <span class="legend-item"><span class="legend-icon">🌪️</span></span>
-        <span class="legend-item"><span class="legend-icon">⛺</span></span>
+        <span class="legend-item"><span class="legend-icon"><svg class="oasis-ico" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-label="oasis"><ellipse cx="32" cy="50" rx="27" ry="8" fill="#38bdf8" stroke="#0369a1" stroke-width="2.6"/><ellipse cx="27" cy="48.5" rx="11" ry="2.2" fill="#bae6fd"/><path d="M24,49 Q19,32 25,16" fill="none" stroke="#78350f" stroke-width="5" stroke-linecap="round"/><path d="M45,50 Q49,38 44,26" fill="none" stroke="#78350f" stroke-width="4.2" stroke-linecap="round"/><g stroke="#14532d" stroke-width="2" stroke-linejoin="round"><path d="M25,16 Q12,11 4,20 Q15,13 25,17 Z" fill="#22c55e"/><path d="M25,16 Q38,9 46,17 Q36,12 25,17 Z" fill="#22c55e"/><path d="M25,16 Q19,4 9,5 Q20,8 25,16 Z" fill="#16a34a"/><path d="M25,16 Q32,3 42,5 Q31,8 25,16 Z" fill="#16a34a"/><path d="M44,26 Q35,22 29,29 Q37,24 44,27 Z" fill="#22c55e"/><path d="M44,26 Q53,21 61,28 Q52,23 44,27 Z" fill="#22c55e"/><path d="M44,26 Q40,17 33,18 Q41,20 44,26 Z" fill="#16a34a"/><path d="M44,26 Q49,16 57,17 Q49,20 44,26 Z" fill="#16a34a"/></g></svg></span></span>
         <span class="legend-item"><span class="legend-icon">🔄</span></span>
         <span class="legend-item"><span class="legend-icon">⏳</span></span>
       </div>
@@ -2448,7 +2453,7 @@
             <select class="event-picker-select" id="evCountStorm" data-ev="storm" onchange="onEventDropdownChange('storm')"></select>
           </div>
           <div class="event-picker-item">
-            <div class="event-picker-left"><span>⛺</span><span id="pickLblOasis">휴식</span></div>
+            <div class="event-picker-left"><span><svg class="oasis-ico" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-label="oasis"><ellipse cx="32" cy="50" rx="27" ry="8" fill="#38bdf8" stroke="#0369a1" stroke-width="2.6"/><ellipse cx="27" cy="48.5" rx="11" ry="2.2" fill="#bae6fd"/><path d="M24,49 Q19,32 25,16" fill="none" stroke="#78350f" stroke-width="5" stroke-linecap="round"/><path d="M45,50 Q49,38 44,26" fill="none" stroke="#78350f" stroke-width="4.2" stroke-linecap="round"/><g stroke="#14532d" stroke-width="2" stroke-linejoin="round"><path d="M25,16 Q12,11 4,20 Q15,13 25,17 Z" fill="#22c55e"/><path d="M25,16 Q38,9 46,17 Q36,12 25,17 Z" fill="#22c55e"/><path d="M25,16 Q19,4 9,5 Q20,8 25,16 Z" fill="#16a34a"/><path d="M25,16 Q32,3 42,5 Q31,8 25,16 Z" fill="#16a34a"/><path d="M44,26 Q35,22 29,29 Q37,24 44,27 Z" fill="#22c55e"/><path d="M44,26 Q53,21 61,28 Q52,23 44,27 Z" fill="#22c55e"/><path d="M44,26 Q40,17 33,18 Q41,20 44,26 Z" fill="#16a34a"/><path d="M44,26 Q49,16 57,17 Q49,20 44,26 Z" fill="#16a34a"/></g></svg></span><span id="pickLblOasis">휴식</span></div>
             <select class="event-picker-select" id="evCountOasis" data-ev="oasis" onchange="onEventDropdownChange('oasis')"></select>
           </div>
           <div class="event-picker-item">
@@ -4211,7 +4216,10 @@
     { id: 'pink',   body: '#ec4899', dark: '#831843' }
   ];
 
-  const EVENT_CYCLE_ICONS = ['🚀', '🌪️', '⛺', '🔄', '⏳'];
+  // 오아시스 아이콘 그림 (텐트 이모지 대신)
+  const OASIS_ICON_INNER = '<ellipse cx="32" cy="50" rx="27" ry="8" fill="#38bdf8" stroke="#0369a1" stroke-width="2.6"/><ellipse cx="27" cy="48.5" rx="11" ry="2.2" fill="#bae6fd"/><path d="M24,49 Q19,32 25,16" fill="none" stroke="#78350f" stroke-width="5" stroke-linecap="round"/><path d="M45,50 Q49,38 44,26" fill="none" stroke="#78350f" stroke-width="4.2" stroke-linecap="round"/><g stroke="#14532d" stroke-width="2" stroke-linejoin="round"><path d="M25,16 Q12,11 4,20 Q15,13 25,17 Z" fill="#22c55e"/><path d="M25,16 Q38,9 46,17 Q36,12 25,17 Z" fill="#22c55e"/><path d="M25,16 Q19,4 9,5 Q20,8 25,16 Z" fill="#16a34a"/><path d="M25,16 Q32,3 42,5 Q31,8 25,16 Z" fill="#16a34a"/><path d="M44,26 Q35,22 29,29 Q37,24 44,27 Z" fill="#22c55e"/><path d="M44,26 Q53,21 61,28 Q52,23 44,27 Z" fill="#22c55e"/><path d="M44,26 Q40,17 33,18 Q41,20 44,26 Z" fill="#16a34a"/><path d="M44,26 Q49,16 57,17 Q49,20 44,26 Z" fill="#16a34a"/></g>';
+  const OASIS_ICON_SVG = `<svg class="oasis-ico" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-label="oasis">${OASIS_ICON_INNER}</svg>`;
+  const EVENT_CYCLE_ICONS = ['🚀', '🌪️', OASIS_ICON_SVG, '🔄', '⏳'];
   const ROLL_DICE_ICON = '🎲';
   let eventCycleTimer = null;
   let eventCycleIdx = 0;
@@ -7805,7 +7813,7 @@
         } else if (cellNum === goal) {
           innerHTML += `<div class="stand-shadow"></div><div class="cell-goal-art">${getPyramidSVG()}</div>`;
         } else if (eventsMap[cellNum]) {
-          const iconMap = { boost: '🚀', storm: '🌪️', oasis: '⛺', swap: '🔄', timemachine: '⏳' };
+          const iconMap = { boost: '🚀', storm: '🌪️', oasis: OASIS_ICON_SVG, swap: '🔄', timemachine: '⏳' };
           const hideRocket = eventsMap[cellNum].type === 'boost' && suppressedRocketCells.has(cellNum);
           const evIcon = hideRocket ? '' : iconMap[eventsMap[cellNum].type];
           if (evIcon) innerHTML += `<div class="stand-shadow"></div>`;
@@ -7898,7 +7906,7 @@
           layer.appendChild(sx);
         }
       }
-      if (icon && icon.textContent.trim()) {
+      if (icon && (icon.textContent.trim() || icon.querySelector('svg'))) {
         const pt = projectCellPoint(cellNum, 0.5, STAND_ICON_FY);
         if (!pt) return;
         const baseFont = parseFloat(getComputedStyle(icon).fontSize) || cellPx * 0.5;
@@ -7911,7 +7919,7 @@
         el.style.top = `${pt.y.toFixed(1)}px`;
         el.style.fontSize = `${(baseFont * pt.scale * (isSwap ? 0.7 : (isTimeMachine ? 0.77 : 1))).toFixed(1)}px`;
         el.style.zIndex = String(Math.round(pt.y));
-        el.textContent = icon.textContent;
+        if (icon.querySelector('svg')) el.innerHTML = icon.innerHTML; else el.textContent = icon.textContent;
         // 로켓: 왼쪽/오른쪽 방향을 무작위로 (한 번 정하면 그 이벤트가 자리를 옮길 때까지 유지)
         const evObj = eventsMap[cellNum];
         if (icon.classList.contains('ev-boost') && evObj) {
@@ -8598,7 +8606,8 @@
 
   function showCustomHtmlPopup(icon, title, bodyHtml, durationMs, callback) {
     const sessionAtStart = gameSessionId;
-    document.getElementById('popupIcon').textContent = icon;
+    const popupIconEl = document.getElementById('popupIcon');
+    if (String(icon).indexOf('<svg') === 0) popupIconEl.innerHTML = icon; else popupIconEl.textContent = icon;
     document.getElementById('popupTitle').textContent = title;
     const bigNumEl = document.getElementById('popupBigNum');
     if (bigNumEl) {
@@ -8920,7 +8929,8 @@
 
   function showBigPopup(icon, title, bigNum, msg, durationMs, callback) {
     const sessionAtStart = gameSessionId;
-    document.getElementById('popupIcon').textContent = icon;
+    const popupIconEl = document.getElementById('popupIcon');
+    if (String(icon).indexOf('<svg') === 0) popupIconEl.innerHTML = icon; else popupIconEl.textContent = icon;
     document.getElementById('popupTitle').textContent = title;
     const bigNumEl = document.getElementById('popupBigNum');
     if (bigNumEl) {
@@ -9296,12 +9306,12 @@
       if (players.length === 1) {
         p.turns = (p.turns || 0) + 1; renderPlayers(); sfxBad();
         announce(phrase, true, false);
-        showBigPopup('⛺', L.evOasisTitle, L.evOasisSoloBadge, phrase, 2500, () => nextTurn());
+        showBigPopup(OASIS_ICON_SVG, L.evOasisTitle, L.evOasisSoloBadge, phrase, 2500, () => nextTurn());
         return;
       }
       p.skip = true; p.trailOasis = true; renderPlayers(); sfxBad();
       announce(phrase, true, false);
-      showBigPopup('⛺', L.evOasisTitle, L.evOasisBadge, phrase, 2500, () => nextTurn());
+      showBigPopup(OASIS_ICON_SVG, L.evOasisTitle, L.evOasisBadge, phrase, 2500, () => nextTurn());
     } else if (ev.type === 'swap') {
       const activeOthers = players.filter(other => other.id !== p.id && !other.rank && other.pos !== p.pos);
       if (activeOthers.length === 0) {
@@ -10385,7 +10395,10 @@
         if (icon) {
           const f = P((u0 + u1) / 2, v0 + 0.58 / N);
           const sz = cs * 0.62 * f.k * (icon === '🔄' ? 0.7 : (icon === '⏳' ? 0.77 : 1));
-          sprites.push({ y: f.y, svg: `<ellipse cx="${chF1(f.x)}" cy="${chF1(f.y)}" rx="${chF1(cs * 0.28 * f.k)}" ry="${chF1(cs * 0.09 * f.k)}" fill="rgba(60,30,0,0.32)"/><text x="${chF1(f.x)}" y="${chF1(f.y)}" class="chm-base-ic" style="font-size:${chF1(sz)}px">${icon}</text>` });
+          const icSvg = icon === '⛺'
+            ? `<svg x="${chF1(f.x - sz * 0.56)}" y="${chF1(f.y - sz * 1.05)}" width="${chF1(sz * 1.12)}" height="${chF1(sz * 1.12)}" viewBox="0 0 64 64">${OASIS_ICON_INNER}</svg>`
+            : `<text x="${chF1(f.x)}" y="${chF1(f.y)}" class="chm-base-ic" style="font-size:${chF1(sz)}px">${icon}</text>`;
+          sprites.push({ y: f.y, svg: `<ellipse cx="${chF1(f.x)}" cy="${chF1(f.y)}" rx="${chF1(cs * 0.28 * f.k)}" ry="${chF1(cs * 0.09 * f.k)}" fill="rgba(60,30,0,0.32)"/>${icSvg}` });
         }
         if (n === 25) {
           const g = P((u0 + u1) / 2, v0 + 0.62 / N), gs = cs * 1.15 * g.k;
@@ -11100,7 +11113,7 @@
     add(84, 48, `<span style="display:inline-block;width:70px;height:70px">${getPyramidSVG()}</span>`, 0, 0.45);
     add(15, 50, `<span style="display:inline-block;width:60px;height:60px">${getPyramidSVG()}</span>`, 0, 0.4);
     [['🚀', 31, 16, 20], ['🌪️', 68, 18, -10], ['⛺', 30, 86, 0], ['🔄', 70, 84, 0], ['⏳', 6, 32, -12], ['🚀', 94, 30, -25], ['🌪️', 6, 66, 8], ['⛺', 95, 66, 0], ['⏳', 70, 36, 10]]
-      .forEach(([e, x, y, r]) => add(x, y, `<span class="sk-emo">${e}</span>`, r, 0.45));
+      .forEach(([e, x, y, r]) => add(x, y, `<span class="sk-emo">${e === '⛺' ? OASIS_ICON_SVG : e}</span>`, r, 0.45));
     return it.join('');
   }
   // 보여줄 연속 기록이 있으면 팝업을 띄우고 true (확인을 누르면 next 실행) — 하루 첫 판만
