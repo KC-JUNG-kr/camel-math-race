@@ -4278,7 +4278,7 @@
     const keys = Object.keys(EVENT_SELECT_IDS);
     const dist = {};
     keys.forEach(k => { dist[k] = 0; });
-    // 로켓+모래폭풍에 전체의 70%, 휴식·자리바꿈·타임머신에 30% (묶음 안에서는 무작위로 나눔)
+    // 종류마다 최소 1개, 그다음 로켓+모래폭풍에 전체의 70%, 휴식·자리바꿈·타임머신에 30% (묶음 안에서는 무작위로 나눔)
     const groupA = ['boost', 'storm'].filter(k => keys.includes(k));
     const groupB = keys.filter(k => !groupA.includes(k));
     const fill = (group, count) => {
@@ -4291,9 +4291,14 @@
       }
       return placed;
     };
+    // 먼저 종류마다 1개씩 (넣을 수 있는 종류만. 예: 무료 버전 타임머신은 0개 한도라 제외)
+    let seeded = 0;
+    keys.forEach(k => { if (seeded < cap && getEventCapForBoard(k, n) >= 1) { dist[k] = 1; seeded++; } });
+    const seedA = groupA.reduce((t, k) => t + dist[k], 0);
+    const seedB = groupB.reduce((t, k) => t + dist[k], 0);
     const wantA = Math.round(cap * 0.7);
-    const placedA = fill(groupA, wantA);
-    const placedB = fill(groupB, cap - wantA);
+    const placedA = seedA + fill(groupA, Math.max(0, wantA - seedA));
+    const placedB = seedB + fill(groupB, Math.max(0, cap - wantA - seedB));
     // 한쪽 묶음이 한도에 걸려 다 못 넣었으면 남은 개수는 다른 묶음에 넣어 최대 개수를 채움
     let left = cap - placedA - placedB;
     if (left > 0) left -= fill(groupB, left);
