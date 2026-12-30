@@ -138,6 +138,8 @@
 
   /* 오아시스 이벤트 아이콘 (텐트 대신 직접 그린 그림, 이모지처럼 글자 크기를 따름) */
   .oasis-ico { display: inline-block; width: 1.12em; height: 1.12em; vertical-align: -0.18em; }
+  /* 자리바꿈 이벤트 아이콘 (말판 둘 + 대각선 화살표) */
+  .swap-ico { display: inline-block; width: 1.12em; height: 1.12em; vertical-align: -0.18em; }
 
   .start-pyramids {
     position: absolute;
@@ -2116,6 +2118,7 @@
     }
     /* 오아시스 아이콘은 이모지처럼 글자 크기를 따름 */
     #boardSpriteLayer .board-sprite svg.oasis-ico { width: 1.12em; height: 1.12em; }
+    #boardSpriteLayer .board-sprite svg.swap-ico { width: 1.12em; height: 1.12em; }
     /* 모래폭풍만 동전처럼 회전 */
     #boardSpriteLayer .board-sprite.ev-storm {
       animation: boardCoinSpin 3s linear infinite;
@@ -2201,7 +2204,7 @@
           <div class="start-ev-chip"><span class="ev-ico">🚀</span></div>
           <div class="start-ev-chip"><span class="ev-ico">🌪️</span></div>
           <div class="start-ev-chip"><span class="ev-ico"><svg class="oasis-ico" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-label="oasis"><ellipse cx="32" cy="50" rx="27" ry="8" fill="#38bdf8" stroke="#0369a1" stroke-width="2.6"/><ellipse cx="27" cy="48.5" rx="11" ry="2.2" fill="#bae6fd"/><path d="M24,49 Q19,32 25,16" fill="none" stroke="#78350f" stroke-width="5" stroke-linecap="round"/><path d="M45,50 Q49,38 44,26" fill="none" stroke="#78350f" stroke-width="4.2" stroke-linecap="round"/><g stroke="#14532d" stroke-width="2" stroke-linejoin="round"><path d="M25,16 Q12,11 4,20 Q15,13 25,17 Z" fill="#22c55e"/><path d="M25,16 Q38,9 46,17 Q36,12 25,17 Z" fill="#22c55e"/><path d="M25,16 Q19,4 9,5 Q20,8 25,16 Z" fill="#16a34a"/><path d="M25,16 Q32,3 42,5 Q31,8 25,16 Z" fill="#16a34a"/><path d="M44,26 Q35,22 29,29 Q37,24 44,27 Z" fill="#22c55e"/><path d="M44,26 Q53,21 61,28 Q52,23 44,27 Z" fill="#22c55e"/><path d="M44,26 Q40,17 33,18 Q41,20 44,26 Z" fill="#16a34a"/><path d="M44,26 Q49,16 57,17 Q49,20 44,26 Z" fill="#16a34a"/></g></svg></span></div>
-          <div class="start-ev-chip"><span class="ev-ico">🔄</span></div>
+          <div class="start-ev-chip"><span class="ev-ico"><svg class="swap-ico" viewBox="0 0 64 64" overflow="visible" xmlns="http://www.w3.org/2000/svg" aria-label="swap"><circle cx="20" cy="20" r="15" fill="#fde68a" stroke="#78350f" stroke-width="3"/><g transform="translate(7,6) scale(0.4063)"> <path d="M18 44 L16 58 M24 44 L23 58 M40 44 L41 58 M46 44 L48 58" stroke="#ffffff" stroke-width="7.5" stroke-linecap="round"/> <path d="M14 34 C14 27, 20 26, 24 26 C27 16, 36 16, 39 26 C44 26, 47 22, 48 16 C49 12, 54 11, 57 14 C59 16, 57 20, 53 20 C51 28, 49 38, 44 43 C38 46, 22 46, 17 42 C14 39, 14 36, 14 34 Z" stroke="#ffffff" stroke-width="6.5" stroke-linejoin="round"/> <path d="M18 44 L16 58 M24 44 L23 58 M40 44 L41 58 M46 44 L48 58" stroke="#78350f" stroke-width="5" stroke-linecap="round"/> <path d="M14 34 C14 27, 20 26, 24 26 C27 16, 36 16, 39 26 C44 26, 47 22, 48 16 C49 12, 54 11, 57 14 C59 16, 57 20, 53 20 C51 28, 49 38, 44 43 C38 46, 22 46, 17 42 C14 39, 14 36, 14 34 Z" fill="#f59e0b" stroke="#78350f" stroke-width="3.5" stroke-linejoin="round"/> <path d="M14 33 L9 39" stroke="#78350f" stroke-width="3.5" stroke-linecap="round"/> <circle cx="53" cy="15" r="2.2" fill="#ffffff"/> <path d="M27 25 Q31.5 29 36 25" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round"/> </g><circle cx="44" cy="44" r="15" fill="#bfdbfe" stroke="#78350f" stroke-width="3"/><g transform="translate(31,30) scale(0.4063)"><g transform="translate(64,0) scale(-1,1)"> <path d="M18 44 L16 58 M24 44 L23 58 M40 44 L41 58 M46 44 L48 58" stroke="#ffffff" stroke-width="7.5" stroke-linecap="round"/> <path d="M14 34 C14 27, 20 26, 24 26 C27 16, 36 16, 39 26 C44 26, 47 22, 48 16 C49 12, 54 11, 57 14 C59 16, 57 20, 53 20 C51 28, 49 38, 44 43 C38 46, 22 46, 17 42 C14 39, 14 36, 14 34 Z" stroke="#ffffff" stroke-width="6.5" stroke-linejoin="round"/> <path d="M18 44 L16 58 M24 44 L23 58 M40 44 L41 58 M46 44 L48 58" stroke="#7f1d1d" stroke-width="5" stroke-linecap="round"/> <path d="M14 34 C14 27, 20 26, 24 26 C27 16, 36 16, 39 26 C44 26, 47 22, 48 16 C49 12, 54 11, 57 14 C59 16, 57 20, 53 20 C51 28, 49 38, 44 43 C38 46, 22 46, 17 42 C14 39, 14 36, 14 34 Z" fill="#ef4444" stroke="#7f1d1d" stroke-width="3.5" stroke-linejoin="round"/> <path d="M14 33 L9 39" stroke="#7f1d1d" stroke-width="3.5" stroke-linecap="round"/> <circle cx="53" cy="15" r="2.2" fill="#ffffff"/> <path d="M27 25 Q31.5 29 36 25" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round"/> </g></g><path d="M40,12 Q55,14 54,28" fill="none" stroke="#78350f" stroke-width="7" stroke-linecap="round"/><path d="M40,12 Q55,14 54,28" fill="none" stroke="#f97316" stroke-width="3.5" stroke-linecap="round"/><polygon points="48,26 60,26 54,35" fill="#f97316" stroke="#78350f" stroke-width="2" stroke-linejoin="round"/><path d="M24,52 Q9,50 10,36" fill="none" stroke="#78350f" stroke-width="7" stroke-linecap="round"/><path d="M24,52 Q9,50 10,36" fill="none" stroke="#f97316" stroke-width="3.5" stroke-linecap="round"/><polygon points="16,38 4,38 10,29" fill="#f97316" stroke="#78350f" stroke-width="2" stroke-linejoin="round"/></svg></span></div>
           <div class="start-ev-chip"><span class="ev-ico">⏳</span></div>
         </div>
       </div>
@@ -2239,7 +2242,7 @@
         <span class="legend-item"><span class="legend-icon">🚀</span></span>
         <span class="legend-item"><span class="legend-icon">🌪️</span></span>
         <span class="legend-item"><span class="legend-icon"><svg class="oasis-ico" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-label="oasis"><ellipse cx="32" cy="50" rx="27" ry="8" fill="#38bdf8" stroke="#0369a1" stroke-width="2.6"/><ellipse cx="27" cy="48.5" rx="11" ry="2.2" fill="#bae6fd"/><path d="M24,49 Q19,32 25,16" fill="none" stroke="#78350f" stroke-width="5" stroke-linecap="round"/><path d="M45,50 Q49,38 44,26" fill="none" stroke="#78350f" stroke-width="4.2" stroke-linecap="round"/><g stroke="#14532d" stroke-width="2" stroke-linejoin="round"><path d="M25,16 Q12,11 4,20 Q15,13 25,17 Z" fill="#22c55e"/><path d="M25,16 Q38,9 46,17 Q36,12 25,17 Z" fill="#22c55e"/><path d="M25,16 Q19,4 9,5 Q20,8 25,16 Z" fill="#16a34a"/><path d="M25,16 Q32,3 42,5 Q31,8 25,16 Z" fill="#16a34a"/><path d="M44,26 Q35,22 29,29 Q37,24 44,27 Z" fill="#22c55e"/><path d="M44,26 Q53,21 61,28 Q52,23 44,27 Z" fill="#22c55e"/><path d="M44,26 Q40,17 33,18 Q41,20 44,26 Z" fill="#16a34a"/><path d="M44,26 Q49,16 57,17 Q49,20 44,26 Z" fill="#16a34a"/></g></svg></span></span>
-        <span class="legend-item"><span class="legend-icon">🔄</span></span>
+        <span class="legend-item"><span class="legend-icon"><svg class="swap-ico" viewBox="0 0 64 64" overflow="visible" xmlns="http://www.w3.org/2000/svg" aria-label="swap"><circle cx="20" cy="20" r="15" fill="#fde68a" stroke="#78350f" stroke-width="3"/><g transform="translate(7,6) scale(0.4063)"> <path d="M18 44 L16 58 M24 44 L23 58 M40 44 L41 58 M46 44 L48 58" stroke="#ffffff" stroke-width="7.5" stroke-linecap="round"/> <path d="M14 34 C14 27, 20 26, 24 26 C27 16, 36 16, 39 26 C44 26, 47 22, 48 16 C49 12, 54 11, 57 14 C59 16, 57 20, 53 20 C51 28, 49 38, 44 43 C38 46, 22 46, 17 42 C14 39, 14 36, 14 34 Z" stroke="#ffffff" stroke-width="6.5" stroke-linejoin="round"/> <path d="M18 44 L16 58 M24 44 L23 58 M40 44 L41 58 M46 44 L48 58" stroke="#78350f" stroke-width="5" stroke-linecap="round"/> <path d="M14 34 C14 27, 20 26, 24 26 C27 16, 36 16, 39 26 C44 26, 47 22, 48 16 C49 12, 54 11, 57 14 C59 16, 57 20, 53 20 C51 28, 49 38, 44 43 C38 46, 22 46, 17 42 C14 39, 14 36, 14 34 Z" fill="#f59e0b" stroke="#78350f" stroke-width="3.5" stroke-linejoin="round"/> <path d="M14 33 L9 39" stroke="#78350f" stroke-width="3.5" stroke-linecap="round"/> <circle cx="53" cy="15" r="2.2" fill="#ffffff"/> <path d="M27 25 Q31.5 29 36 25" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round"/> </g><circle cx="44" cy="44" r="15" fill="#bfdbfe" stroke="#78350f" stroke-width="3"/><g transform="translate(31,30) scale(0.4063)"><g transform="translate(64,0) scale(-1,1)"> <path d="M18 44 L16 58 M24 44 L23 58 M40 44 L41 58 M46 44 L48 58" stroke="#ffffff" stroke-width="7.5" stroke-linecap="round"/> <path d="M14 34 C14 27, 20 26, 24 26 C27 16, 36 16, 39 26 C44 26, 47 22, 48 16 C49 12, 54 11, 57 14 C59 16, 57 20, 53 20 C51 28, 49 38, 44 43 C38 46, 22 46, 17 42 C14 39, 14 36, 14 34 Z" stroke="#ffffff" stroke-width="6.5" stroke-linejoin="round"/> <path d="M18 44 L16 58 M24 44 L23 58 M40 44 L41 58 M46 44 L48 58" stroke="#7f1d1d" stroke-width="5" stroke-linecap="round"/> <path d="M14 34 C14 27, 20 26, 24 26 C27 16, 36 16, 39 26 C44 26, 47 22, 48 16 C49 12, 54 11, 57 14 C59 16, 57 20, 53 20 C51 28, 49 38, 44 43 C38 46, 22 46, 17 42 C14 39, 14 36, 14 34 Z" fill="#ef4444" stroke="#7f1d1d" stroke-width="3.5" stroke-linejoin="round"/> <path d="M14 33 L9 39" stroke="#7f1d1d" stroke-width="3.5" stroke-linecap="round"/> <circle cx="53" cy="15" r="2.2" fill="#ffffff"/> <path d="M27 25 Q31.5 29 36 25" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round"/> </g></g><path d="M40,12 Q55,14 54,28" fill="none" stroke="#78350f" stroke-width="7" stroke-linecap="round"/><path d="M40,12 Q55,14 54,28" fill="none" stroke="#f97316" stroke-width="3.5" stroke-linecap="round"/><polygon points="48,26 60,26 54,35" fill="#f97316" stroke="#78350f" stroke-width="2" stroke-linejoin="round"/><path d="M24,52 Q9,50 10,36" fill="none" stroke="#78350f" stroke-width="7" stroke-linecap="round"/><path d="M24,52 Q9,50 10,36" fill="none" stroke="#f97316" stroke-width="3.5" stroke-linecap="round"/><polygon points="16,38 4,38 10,29" fill="#f97316" stroke="#78350f" stroke-width="2" stroke-linejoin="round"/></svg></span></span>
         <span class="legend-item"><span class="legend-icon">⏳</span></span>
       </div>
     </div>
@@ -2457,7 +2460,7 @@
             <select class="event-picker-select" id="evCountOasis" data-ev="oasis" onchange="onEventDropdownChange('oasis')"></select>
           </div>
           <div class="event-picker-item">
-            <div class="event-picker-left"><span>🔄</span><span id="pickLblSwap">자리바꿈</span></div>
+            <div class="event-picker-left"><span><svg class="swap-ico" viewBox="0 0 64 64" overflow="visible" xmlns="http://www.w3.org/2000/svg" aria-label="swap"><circle cx="20" cy="20" r="15" fill="#fde68a" stroke="#78350f" stroke-width="3"/><g transform="translate(7,6) scale(0.4063)"> <path d="M18 44 L16 58 M24 44 L23 58 M40 44 L41 58 M46 44 L48 58" stroke="#ffffff" stroke-width="7.5" stroke-linecap="round"/> <path d="M14 34 C14 27, 20 26, 24 26 C27 16, 36 16, 39 26 C44 26, 47 22, 48 16 C49 12, 54 11, 57 14 C59 16, 57 20, 53 20 C51 28, 49 38, 44 43 C38 46, 22 46, 17 42 C14 39, 14 36, 14 34 Z" stroke="#ffffff" stroke-width="6.5" stroke-linejoin="round"/> <path d="M18 44 L16 58 M24 44 L23 58 M40 44 L41 58 M46 44 L48 58" stroke="#78350f" stroke-width="5" stroke-linecap="round"/> <path d="M14 34 C14 27, 20 26, 24 26 C27 16, 36 16, 39 26 C44 26, 47 22, 48 16 C49 12, 54 11, 57 14 C59 16, 57 20, 53 20 C51 28, 49 38, 44 43 C38 46, 22 46, 17 42 C14 39, 14 36, 14 34 Z" fill="#f59e0b" stroke="#78350f" stroke-width="3.5" stroke-linejoin="round"/> <path d="M14 33 L9 39" stroke="#78350f" stroke-width="3.5" stroke-linecap="round"/> <circle cx="53" cy="15" r="2.2" fill="#ffffff"/> <path d="M27 25 Q31.5 29 36 25" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round"/> </g><circle cx="44" cy="44" r="15" fill="#bfdbfe" stroke="#78350f" stroke-width="3"/><g transform="translate(31,30) scale(0.4063)"><g transform="translate(64,0) scale(-1,1)"> <path d="M18 44 L16 58 M24 44 L23 58 M40 44 L41 58 M46 44 L48 58" stroke="#ffffff" stroke-width="7.5" stroke-linecap="round"/> <path d="M14 34 C14 27, 20 26, 24 26 C27 16, 36 16, 39 26 C44 26, 47 22, 48 16 C49 12, 54 11, 57 14 C59 16, 57 20, 53 20 C51 28, 49 38, 44 43 C38 46, 22 46, 17 42 C14 39, 14 36, 14 34 Z" stroke="#ffffff" stroke-width="6.5" stroke-linejoin="round"/> <path d="M18 44 L16 58 M24 44 L23 58 M40 44 L41 58 M46 44 L48 58" stroke="#7f1d1d" stroke-width="5" stroke-linecap="round"/> <path d="M14 34 C14 27, 20 26, 24 26 C27 16, 36 16, 39 26 C44 26, 47 22, 48 16 C49 12, 54 11, 57 14 C59 16, 57 20, 53 20 C51 28, 49 38, 44 43 C38 46, 22 46, 17 42 C14 39, 14 36, 14 34 Z" fill="#ef4444" stroke="#7f1d1d" stroke-width="3.5" stroke-linejoin="round"/> <path d="M14 33 L9 39" stroke="#7f1d1d" stroke-width="3.5" stroke-linecap="round"/> <circle cx="53" cy="15" r="2.2" fill="#ffffff"/> <path d="M27 25 Q31.5 29 36 25" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round"/> </g></g><path d="M40,12 Q55,14 54,28" fill="none" stroke="#78350f" stroke-width="7" stroke-linecap="round"/><path d="M40,12 Q55,14 54,28" fill="none" stroke="#f97316" stroke-width="3.5" stroke-linecap="round"/><polygon points="48,26 60,26 54,35" fill="#f97316" stroke="#78350f" stroke-width="2" stroke-linejoin="round"/><path d="M24,52 Q9,50 10,36" fill="none" stroke="#78350f" stroke-width="7" stroke-linecap="round"/><path d="M24,52 Q9,50 10,36" fill="none" stroke="#f97316" stroke-width="3.5" stroke-linecap="round"/><polygon points="16,38 4,38 10,29" fill="#f97316" stroke="#78350f" stroke-width="2" stroke-linejoin="round"/></svg></span><span id="pickLblSwap">자리바꿈</span></div>
             <select class="event-picker-select" id="evCountSwap" data-ev="swap" onchange="onEventDropdownChange('swap')"></select>
           </div>
           <div class="event-picker-item" id="evPickerTimeMachine" style="grid-column: 1 / -1;">
@@ -4219,7 +4222,10 @@
   // 오아시스 아이콘 그림 (텐트 이모지 대신)
   const OASIS_ICON_INNER = '<ellipse cx="32" cy="50" rx="27" ry="8" fill="#38bdf8" stroke="#0369a1" stroke-width="2.6"/><ellipse cx="27" cy="48.5" rx="11" ry="2.2" fill="#bae6fd"/><path d="M24,49 Q19,32 25,16" fill="none" stroke="#78350f" stroke-width="5" stroke-linecap="round"/><path d="M45,50 Q49,38 44,26" fill="none" stroke="#78350f" stroke-width="4.2" stroke-linecap="round"/><g stroke="#14532d" stroke-width="2" stroke-linejoin="round"><path d="M25,16 Q12,11 4,20 Q15,13 25,17 Z" fill="#22c55e"/><path d="M25,16 Q38,9 46,17 Q36,12 25,17 Z" fill="#22c55e"/><path d="M25,16 Q19,4 9,5 Q20,8 25,16 Z" fill="#16a34a"/><path d="M25,16 Q32,3 42,5 Q31,8 25,16 Z" fill="#16a34a"/><path d="M44,26 Q35,22 29,29 Q37,24 44,27 Z" fill="#22c55e"/><path d="M44,26 Q53,21 61,28 Q52,23 44,27 Z" fill="#22c55e"/><path d="M44,26 Q40,17 33,18 Q41,20 44,26 Z" fill="#16a34a"/><path d="M44,26 Q49,16 57,17 Q49,20 44,26 Z" fill="#16a34a"/></g>';
   const OASIS_ICON_SVG = `<svg class="oasis-ico" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-label="oasis">${OASIS_ICON_INNER}</svg>`;
-  const EVENT_CYCLE_ICONS = ['🚀', '🌪️', OASIS_ICON_SVG, '🔄', '⏳'];
+  // 자리바꿈 아이콘 그림 (🔄 이모지 대신: 낙타 말판 둘이 화살표를 따라 자리를 바꿈)
+  const SWAP_ICON_INNER = '<circle cx="20" cy="20" r="15" fill="#fde68a" stroke="#78350f" stroke-width="3"/><g transform="translate(7,6) scale(0.4063)"> <path d="M18 44 L16 58 M24 44 L23 58 M40 44 L41 58 M46 44 L48 58" stroke="#ffffff" stroke-width="7.5" stroke-linecap="round"/> <path d="M14 34 C14 27, 20 26, 24 26 C27 16, 36 16, 39 26 C44 26, 47 22, 48 16 C49 12, 54 11, 57 14 C59 16, 57 20, 53 20 C51 28, 49 38, 44 43 C38 46, 22 46, 17 42 C14 39, 14 36, 14 34 Z" stroke="#ffffff" stroke-width="6.5" stroke-linejoin="round"/> <path d="M18 44 L16 58 M24 44 L23 58 M40 44 L41 58 M46 44 L48 58" stroke="#78350f" stroke-width="5" stroke-linecap="round"/> <path d="M14 34 C14 27, 20 26, 24 26 C27 16, 36 16, 39 26 C44 26, 47 22, 48 16 C49 12, 54 11, 57 14 C59 16, 57 20, 53 20 C51 28, 49 38, 44 43 C38 46, 22 46, 17 42 C14 39, 14 36, 14 34 Z" fill="#f59e0b" stroke="#78350f" stroke-width="3.5" stroke-linejoin="round"/> <path d="M14 33 L9 39" stroke="#78350f" stroke-width="3.5" stroke-linecap="round"/> <circle cx="53" cy="15" r="2.2" fill="#ffffff"/> <path d="M27 25 Q31.5 29 36 25" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round"/> </g><circle cx="44" cy="44" r="15" fill="#bfdbfe" stroke="#78350f" stroke-width="3"/><g transform="translate(31,30) scale(0.4063)"><g transform="translate(64,0) scale(-1,1)"> <path d="M18 44 L16 58 M24 44 L23 58 M40 44 L41 58 M46 44 L48 58" stroke="#ffffff" stroke-width="7.5" stroke-linecap="round"/> <path d="M14 34 C14 27, 20 26, 24 26 C27 16, 36 16, 39 26 C44 26, 47 22, 48 16 C49 12, 54 11, 57 14 C59 16, 57 20, 53 20 C51 28, 49 38, 44 43 C38 46, 22 46, 17 42 C14 39, 14 36, 14 34 Z" stroke="#ffffff" stroke-width="6.5" stroke-linejoin="round"/> <path d="M18 44 L16 58 M24 44 L23 58 M40 44 L41 58 M46 44 L48 58" stroke="#7f1d1d" stroke-width="5" stroke-linecap="round"/> <path d="M14 34 C14 27, 20 26, 24 26 C27 16, 36 16, 39 26 C44 26, 47 22, 48 16 C49 12, 54 11, 57 14 C59 16, 57 20, 53 20 C51 28, 49 38, 44 43 C38 46, 22 46, 17 42 C14 39, 14 36, 14 34 Z" fill="#ef4444" stroke="#7f1d1d" stroke-width="3.5" stroke-linejoin="round"/> <path d="M14 33 L9 39" stroke="#7f1d1d" stroke-width="3.5" stroke-linecap="round"/> <circle cx="53" cy="15" r="2.2" fill="#ffffff"/> <path d="M27 25 Q31.5 29 36 25" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round"/> </g></g><path d="M40,12 Q55,14 54,28" fill="none" stroke="#78350f" stroke-width="7" stroke-linecap="round"/><path d="M40,12 Q55,14 54,28" fill="none" stroke="#f97316" stroke-width="3.5" stroke-linecap="round"/><polygon points="48,26 60,26 54,35" fill="#f97316" stroke="#78350f" stroke-width="2" stroke-linejoin="round"/><path d="M24,52 Q9,50 10,36" fill="none" stroke="#78350f" stroke-width="7" stroke-linecap="round"/><path d="M24,52 Q9,50 10,36" fill="none" stroke="#f97316" stroke-width="3.5" stroke-linecap="round"/><polygon points="16,38 4,38 10,29" fill="#f97316" stroke="#78350f" stroke-width="2" stroke-linejoin="round"/>';
+  const SWAP_ICON_SVG = `<svg class="swap-ico" viewBox="0 0 64 64" overflow="visible" xmlns="http://www.w3.org/2000/svg" aria-label="swap">${SWAP_ICON_INNER}</svg>`;
+  const EVENT_CYCLE_ICONS = ['🚀', '🌪️', OASIS_ICON_SVG, SWAP_ICON_SVG, '⏳'];
   const ROLL_DICE_ICON = '🎲';
   let eventCycleTimer = null;
   let eventCycleIdx = 0;
@@ -7813,7 +7819,7 @@
         } else if (cellNum === goal) {
           innerHTML += `<div class="stand-shadow"></div><div class="cell-goal-art">${getPyramidSVG()}</div>`;
         } else if (eventsMap[cellNum]) {
-          const iconMap = { boost: '🚀', storm: '🌪️', oasis: OASIS_ICON_SVG, swap: '🔄', timemachine: '⏳' };
+          const iconMap = { boost: '🚀', storm: '🌪️', oasis: OASIS_ICON_SVG, swap: SWAP_ICON_SVG, timemachine: '⏳' };
           const hideRocket = eventsMap[cellNum].type === 'boost' && suppressedRocketCells.has(cellNum);
           const evIcon = hideRocket ? '' : iconMap[eventsMap[cellNum].type];
           if (evIcon) innerHTML += `<div class="stand-shadow"></div>`;
@@ -7917,7 +7923,7 @@
         icon.classList.forEach(c => { if (c.indexOf('ev-') === 0) el.classList.add(c); });
         el.style.left = `${pt.x.toFixed(1)}px`;
         el.style.top = `${pt.y.toFixed(1)}px`;
-        el.style.fontSize = `${(baseFont * pt.scale * (isSwap ? 0.7 : (isTimeMachine ? 0.77 : 1))).toFixed(1)}px`;
+        el.style.fontSize = `${(baseFont * pt.scale * (isSwap ? 0.9 : (isTimeMachine ? 0.77 : 1))).toFixed(1)}px`;
         el.style.zIndex = String(Math.round(pt.y));
         if (icon.querySelector('svg')) el.innerHTML = icon.innerHTML; else el.textContent = icon.textContent;
         // 로켓: 왼쪽/오른쪽 방향을 무작위로 (한 번 정하면 그 이벤트가 자리를 옮길 때까지 유지)
@@ -9318,7 +9324,7 @@
         sfxBad();
         const noSwapMsg = (L && L.evSwapNoTarget) ? L.evSwapNoTarget : getNoSwapTargetPhrase();
         announce(noSwapMsg, true, false);
-        showBigPopup('🔄', L.evSwapTitle, '—', noSwapMsg, 2500, () => nextTurn());
+        showBigPopup(SWAP_ICON_SVG, L.evSwapTitle, '—', noSwapMsg, 2500, () => nextTurn());
         return;
       }
       activeOthers.sort((a, b) => {
@@ -9330,7 +9336,7 @@
       sfxFanfare();
       const phrase = getEventPhrase('swap', p.name, target.name);
       announce(phrase, true, false);
-      showBigPopup('🔄', L.evSwapTitle, 'SWAP', phrase, 2500, async () => {
+      showBigPopup(SWAP_ICON_SVG, L.evSwapTitle, 'SWAP', phrase, 2500, async () => {
         await animateSwapStepByStep(p, target);
         await sleep(200);
         if (sessionAtStart !== gameSessionId) return;
@@ -10394,9 +10400,9 @@
         const cs = S / N;
         if (icon) {
           const f = P((u0 + u1) / 2, v0 + 0.58 / N);
-          const sz = cs * 0.62 * f.k * (icon === '🔄' ? 0.7 : (icon === '⏳' ? 0.77 : 1));
-          const icSvg = icon === '⛺'
-            ? `<svg x="${chF1(f.x - sz * 0.56)}" y="${chF1(f.y - sz * 1.05)}" width="${chF1(sz * 1.12)}" height="${chF1(sz * 1.12)}" viewBox="0 0 64 64">${OASIS_ICON_INNER}</svg>`
+          const sz = cs * 0.62 * f.k * (icon === '🔄' ? 0.9 : (icon === '⏳' ? 0.77 : 1));
+          const icSvg = (icon === '⛺' || icon === '🔄')
+            ? `<svg x="${chF1(f.x - sz * 0.56)}" y="${chF1(f.y - sz * 1.05)}" width="${chF1(sz * 1.12)}" height="${chF1(sz * 1.12)}" viewBox="0 0 64 64" overflow="visible">${icon === '⛺' ? OASIS_ICON_INNER : SWAP_ICON_INNER}</svg>`
             : `<text x="${chF1(f.x)}" y="${chF1(f.y)}" class="chm-base-ic" style="font-size:${chF1(sz)}px">${icon}</text>`;
           sprites.push({ y: f.y, svg: `<ellipse cx="${chF1(f.x)}" cy="${chF1(f.y)}" rx="${chF1(cs * 0.28 * f.k)}" ry="${chF1(cs * 0.09 * f.k)}" fill="rgba(60,30,0,0.32)"/>${icSvg}` });
         }
@@ -11113,7 +11119,7 @@
     add(84, 48, `<span style="display:inline-block;width:70px;height:70px">${getPyramidSVG()}</span>`, 0, 0.45);
     add(15, 50, `<span style="display:inline-block;width:60px;height:60px">${getPyramidSVG()}</span>`, 0, 0.4);
     [['🚀', 31, 16, 20], ['🌪️', 68, 18, -10], ['⛺', 30, 86, 0], ['🔄', 70, 84, 0], ['⏳', 6, 32, -12], ['🚀', 94, 30, -25], ['🌪️', 6, 66, 8], ['⛺', 95, 66, 0], ['⏳', 70, 36, 10]]
-      .forEach(([e, x, y, r]) => add(x, y, `<span class="sk-emo">${e === '⛺' ? OASIS_ICON_SVG : e}</span>`, r, 0.45));
+      .forEach(([e, x, y, r]) => add(x, y, `<span class="sk-emo">${e === '⛺' ? OASIS_ICON_SVG : (e === '🔄' ? SWAP_ICON_SVG : e)}</span>`, r, 0.45));
     return it.join('');
   }
   // 보여줄 연속 기록이 있으면 팝업을 띄우고 true (확인을 누르면 next 실행) — 하루 첫 판만
