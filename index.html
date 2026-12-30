@@ -4278,12 +4278,26 @@
     const keys = Object.keys(EVENT_SELECT_IDS);
     const dist = {};
     keys.forEach(k => { dist[k] = 0; });
-    for (let i = 0; i < cap; i++) {
-      const avail = keys.filter(k => dist[k] < getEventCapForBoard(k, n));
-      if (avail.length === 0) break;
-      const picked = avail[Math.floor(Math.random() * avail.length)];
-      dist[picked] += 1;
-    }
+    // 로켓+모래폭풍에 전체의 70%, 휴식·자리바꿈·타임머신에 30% (묶음 안에서는 무작위로 나눔)
+    const groupA = ['boost', 'storm'].filter(k => keys.includes(k));
+    const groupB = keys.filter(k => !groupA.includes(k));
+    const fill = (group, count) => {
+      let placed = 0;
+      for (let i = 0; i < count; i++) {
+        const avail = group.filter(k => dist[k] < getEventCapForBoard(k, n));
+        if (avail.length === 0) break;
+        dist[avail[Math.floor(Math.random() * avail.length)]] += 1;
+        placed++;
+      }
+      return placed;
+    };
+    const wantA = Math.round(cap * 0.7);
+    const placedA = fill(groupA, wantA);
+    const placedB = fill(groupB, cap - wantA);
+    // 한쪽 묶음이 한도에 걸려 다 못 넣었으면 남은 개수는 다른 묶음에 넣어 최대 개수를 채움
+    let left = cap - placedA - placedB;
+    if (left > 0) left -= fill(groupB, left);
+    if (left > 0) fill(groupA, left);
     return dist;
   }
 
